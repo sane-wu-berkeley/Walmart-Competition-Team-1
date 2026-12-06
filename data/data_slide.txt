@@ -1,0 +1,49 @@
+Gift Circles | Demo data
+
+• Catalog: 102 gift examples across 8 categories, all marked is_sample=true.
+  57 rows use amazon_products.parquet for product content and historical USD
+  prices, ratings and review counts. 45 are curated demo products (P001–P015,
+  P044 and P051–P079) with simulated prices and review metrics. Stock and
+  fulfillment estimates are simulated throughout. This is a sample assortment
+  for the Walmart demo.
+• Profiles: one fictional Circle with two recipients. Maya's mock Instagram
+  feed contains 20 synthetic posts across October–December 2026, with 6 about
+  film photography and 4 about hiking. Sam has sharing off and no feed.
+• Link metadata: 7 existing cached public product pages from Best Buy, B&H
+  and REI. The Paterson developing tank (Maya L5) is the sample assortment gap.
+• Trends: US daily Google Trends CSVs with an aligned 60-day analysis window,
+  Oct 7–Dec 5, 2026. Compare Oct 7–Nov 5 against Nov 6–Dec 5. Nine distinct
+  topics have complete data, including the corrected scented candles export.
+  Google Trends measures normalized US search interest.
+• Wikimedia: official Pageviews API, daily worldwide English Wikipedia
+  article views from human-classified traffic for the same dates. All nine
+  article series have 60 days of coverage. Articles are topic proxies.
+  Four topics rose in both series. All nine snapshots set illustrative=false.
+  Scented candles: US interest rose 31.82%; Candle article views fell 3.40%.
+
+Presenter notes
+
+The Google score is the rounded mean for the most recent 30 days on the
+export's normalized 0–100 scale. Each source's change is the percentage
+change in daily means between the two periods. Trend strength averages the
+available sources' nonnegative percentage changes, divides by 100 and caps
+at 1. Corroboration requires a positive change in both sources.
+
+The catalog CSV uses one column per Product field. Run
+python pipeline/csv_to_json.py and python pipeline/fetch_trends.py from 211.
+The converter uses pandas. The trends script reads the original CSV exports
+and reuses the daily observations in data/wikimedia_pageviews.json. Pass
+--refresh-wikimedia to request new observations for the same CSV window.
+Missing or invalid inputs are documented in source_note; an unavailable
+source's metric is null. There are no missing inputs in this snapshot.
+Google Trends is US-only; the article-level Wikimedia data has global scope.
+Raw inputs and the link cache are preserved.
+
+All catalog rows use /img/<product_id>.png placeholder paths for UX assets.
+The current data-only folder contains no product image files.
+
+Modeling handoff: fixtures/trend_match.json has interest labels and catalog
+IDs, with an empty ID list for the Paterson developing tank. The outdoors
+label covers general outdoor recreation; Maya's hiking label remains in the
+demo. fixtures/demo_cases.json identifies the seeded ranking cases.
+AI and Copy handoff: fixtures/hint_reader.json has 15 labeled wishes and links.

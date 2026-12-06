@@ -1,0 +1,173 @@
+[
+  {
+    "wish": {
+      "id": "W1",
+      "text": "I want to get back into film photography.",
+      "created": "2026-11-20"
+    },
+    "expected_tags": [
+      "photography"
+    ]
+  },
+  {
+    "wish": {
+      "id": "W2",
+      "text": "I want to hike more local trails next semester.",
+      "created": "2026-11-20"
+    },
+    "expected_tags": [
+      "hiking"
+    ]
+  },
+  {
+    "wish": {
+      "id": "W3",
+      "text": "I'd like a yoga mat to practice at home.",
+      "created": "2026-11-20"
+    },
+    "expected_tags": [
+      "fitness"
+    ]
+  },
+  {
+    "wish": {
+      "id": "W4",
+      "text": "I'd love a cookbook for weeknight meals.",
+      "created": "2026-11-20"
+    },
+    "expected_tags": [
+      "cooking"
+    ]
+  },
+  {
+    "wish": {
+      "id": "W5",
+      "text": "I'm looking for a gamepad for my Nintendo.",
+      "created": "2026-11-20"
+    },
+    "expected_tags": [
+      "gaming"
+    ]
+  },
+  {
+    "wish": {
+      "id": "W6",
+      "text": "I'd like a mystery novel for the break.",
+      "created": "2026-11-20"
+    },
+    "expected_tags": [
+      "reading"
+    ]
+  },
+  {
+    "wish": {
+      "id": "W7",
+      "text": "I'm comparing gentle skincare sets.",
+      "created": "2026-11-20"
+    },
+    "expected_tags": [
+      "beauty"
+    ]
+  },
+  {
+    "wish": {
+      "id": "W8",
+      "text": "I'd like to try a watercolor painting kit.",
+      "created": "2026-11-20"
+    },
+    "expected_tags": [
+      "art"
+    ]
+  },
+  {
+    "link": {
+      "id": "L1",
+      "url": "https://www.bestbuy.com/product/fujifilm-instax-mini-12-instant-film-camera-clay-white/J7929VCLJ2/sku/6536334",
+      "title": "Fujifilm - instax mini 12 Instant Film Camera - Clay White",
+      "description": "An easy-to-use instant camera with automatic exposure and flash control, close-up mode with parallax correction, and compatibility with Fujifilm instax mini film.",
+      "fetched": true,
+      "note": "Saw this at a party"
+    },
+    "expected_tags": [
+      "photography"
+    ]
+  },
+  {
+    "link": {
+      "id": "L2",
+      "url": "https://www.bhphotovideo.com/c/product/1714486-REG/reto_project_rk0103_reto_kodak_h35_half.html",
+      "title": "Kodak Ektar H35 Half Frame Film Camera (Sage)",
+      "description": "A compact 35mm half-frame film camera for color or black-and-white film, featuring a fixed-focus wide-angle lens and built-in flash.",
+      "fetched": true,
+      "note": "I like the half-frame format"
+    },
+    "expected_tags": [
+      "photography"
+    ]
+  },
+  {
+    "link": {
+      "id": "L3",
+      "url": "https://www.bhphotovideo.com/c/product/1171821-REG/fujifilm_16437396_instax_mini_film_twin.html",
+      "title": "FUJIFILM instax mini Instant Film (20 Exposures)",
+      "description": "A twin pack containing 20 sheets of color instant film for instax mini cameras, producing credit-card-sized prints.",
+      "fetched": true,
+      "note": "For printing little snapshots"
+    },
+    "expected_tags": [
+      "photography"
+    ]
+  },
+  {
+    "link": {
+      "id": "L4",
+      "url": "https://www.bestbuy.com/product/ilford-hp5-plus-black-and-white-negative-film-35mm-roll-film-36-exposures/J72X4HLKGF",
+      "title": "Ilford HP5 Plus Black and White Negative Film (35mm Roll Film, 36 Exposures)",
+      "description": "A versatile ISO 400 panchromatic black-and-white 35mm negative film with 36 exposures, wide exposure latitude, and medium contrast.",
+      "fetched": true,
+      "note": "For a black-and-white roll"
+    },
+    "expected_tags": [
+      "photography"
+    ]
+  },
+  {
+    "link": {
+      "id": "L5",
+      "url": "https://www.bhphotovideo.com/c/product/886586-REG/Paterson_Universal_Tank_with_Two.html",
+      "title": "Paterson Super System 4 Universal Developing Tank and Reels",
+      "description": "A film developing tank that accommodates up to two 35mm rolls or one 120/220 roll and includes two auto-load reels, a funnel, and a lid.",
+      "fetched": true,
+      "note": "Curious about developing negatives at home"
+    },
+    "expected_tags": [
+      "photography"
+    ]
+  },
+  {
+    "link": {
+      "id": "L6",
+      "url": "https://www.rei.com/product/245909/gregory-kiro-20-pack?color=MINERAL%2520TEAL",
+      "title": "Gregory Kiro 20 Pack",
+      "description": "A lightweight 20-liter daypack designed for everyday outings, featuring a flexible CloudControl hipbelt for comfortable movement.",
+      "fetched": true,
+      "note": "For day hikes"
+    },
+    "expected_tags": [
+      "hiking"
+    ]
+  },
+  {
+    "link": {
+      "id": "L7",
+      "url": "https://www.rei.com/product/C03246/rei-co-op-trailmade-trekking-poles-pair?color=WATERS%2520EDGE%2520ARMY%2520COT%2520GREEN",
+      "title": "REI Co-op Trailmade Trekking Poles - Pair",
+      "description": "An adjustable pair of trekking poles designed to add stability and balance on uneven hiking terrain.",
+      "fetched": true,
+      "note": "For steeper trails"
+    },
+    "expected_tags": [
+      "hiking"
+    ]
+  }
+]

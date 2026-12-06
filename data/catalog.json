@@ -1,0 +1,2268 @@
+[
+  {
+    "id":"P001",
+    "name":"Reusable Half-Frame 35mm Camera",
+    "category":"Electronics",
+    "tags":[
+      "photography"
+    ],
+    "description":"Fixed-focus film camera with a built-in flash.",
+    "price":39.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P001.png",
+    "is_sample":true
+  },
+  {
+    "id":"P002",
+    "name":"ISO 400 Black-and-White 35mm Film",
+    "category":"Electronics",
+    "tags":[
+      "photography"
+    ],
+    "description":"36 exposures for everyday film photography.",
+    "price":14.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P002.png",
+    "is_sample":true
+  },
+  {
+    "id":"P003",
+    "name":"Mini Instant Film Twin Pack",
+    "category":"Electronics",
+    "tags":[
+      "photography"
+    ],
+    "description":"Twenty credit-card-size prints for Instax Mini cameras.",
+    "price":19.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P003.png",
+    "is_sample":true
+  },
+  {
+    "id":"P004",
+    "name":"Mini Instant Photo Album",
+    "category":"Electronics",
+    "tags":[
+      "photography"
+    ],
+    "description":"Pocket sleeves for instant photos and a cloth cover.",
+    "price":17.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P004.png",
+    "is_sample":true
+  },
+  {
+    "id":"P005",
+    "name":"Padded Camera Shoulder Bag",
+    "category":"Electronics",
+    "tags":[
+      "photography"
+    ],
+    "description":"Adjustable padded insert for a small film camera.",
+    "price":24.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P005.png",
+    "is_sample":true
+  },
+  {
+    "id":"P006",
+    "name":"18 L Hiking Daypack",
+    "category":"Outdoors",
+    "tags":[
+      "hiking"
+    ],
+    "description":"Compact daypack with bottle pockets and a sternum strap.",
+    "price":34.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P006.png",
+    "is_sample":true
+  },
+  {
+    "id":"P007",
+    "name":"Collapsible Trekking Poles",
+    "category":"Outdoors",
+    "tags":[
+      "hiking"
+    ],
+    "description":"Pair of adjustable aluminum poles with trail baskets.",
+    "price":28.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P007.png",
+    "is_sample":true
+  },
+  {
+    "id":"P008",
+    "name":"Rechargeable Trail Headlamp",
+    "category":"Outdoors",
+    "tags":[
+      "hiking"
+    ],
+    "description":"Hands-free lighting with a red-light mode.",
+    "price":22.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P008.png",
+    "is_sample":true
+  },
+  {
+    "id":"P009",
+    "name":"Fujifilm Instax Mini 12 Instant Camera",
+    "category":"Electronics",
+    "tags":[
+      "photography"
+    ],
+    "description":"Instant camera with auto exposure and a close-up mode.",
+    "price":79.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P009.png",
+    "is_sample":true
+  },
+  {
+    "id":"P010",
+    "name":"35mm Film Camera Starter Set",
+    "category":"Electronics",
+    "tags":[
+      "photography"
+    ],
+    "description":"Reusable film camera with two film rolls and a strap.",
+    "price":64.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P010.png",
+    "is_sample":true
+  },
+  {
+    "id":"P011",
+    "name":"Gregory Kiro 20 Hiking Pack",
+    "category":"Outdoors",
+    "tags":[
+      "hiking"
+    ],
+    "description":"Lightweight 20-liter pack for day hikes.",
+    "price":69.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P011.png",
+    "is_sample":true
+  },
+  {
+    "id":"P012",
+    "name":"Color 35mm Film Three-Pack",
+    "category":"Electronics",
+    "tags":[
+      "photography"
+    ],
+    "description":"Three rolls of ISO 200 negative film for daylight.",
+    "price":29.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":0,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P012.png",
+    "is_sample":true
+  },
+  {
+    "id":"P013",
+    "name":"Trail Hydration Vest",
+    "category":"Outdoors",
+    "tags":[
+      "hiking"
+    ],
+    "description":"Light running and hiking vest with two soft flasks.",
+    "price":31.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":0,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P013.png",
+    "is_sample":true
+  },
+  {
+    "id":"P014",
+    "name":"Rechargeable LED Photo Light",
+    "category":"Electronics",
+    "tags":[
+      "photography"
+    ],
+    "description":"Pocket light with adjustable brightness and color temperature.",
+    "price":44.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":10,
+    "delivery_days":10,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P014.png",
+    "is_sample":true
+  },
+  {
+    "id":"P015",
+    "name":"Weatherproof Trail Blanket",
+    "category":"Outdoors",
+    "tags":[
+      "hiking"
+    ],
+    "description":"Packable fleece blanket with a water-resistant backing.",
+    "price":42.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":10,
+    "delivery_days":10,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P015.png",
+    "is_sample":true
+  },
+  {
+    "id":"P016",
+    "name":"iClever HS01 Food Grade Kids Headphones with Microphone, 85\/94dB Volume Limiter, Cat Ear Headphones for Kids Boys Girls, Wired Childrens Headphones for School\/Travel\/Tablet\/E-Learning\/iPad, Green",
+    "category":"Electronics",
+    "tags":[
+      "music",
+      "tech"
+    ],
+    "description":"The Safest Option - iClever Boostcare kids headphones are generously recommended to protect vulnerable and sensitive ears with adjustable 85dB\/94dB volume limiting. Study mode or travel mode, choose one you like. Built-in Microphone is another bonus. Hands-free call, no problem.",
+    "price":18.99,
+    "rating":4.5,
+    "review_count":15463,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P016.png",
+    "is_sample":true
+  },
+  {
+    "id":"P017",
+    "name":"Altec Lansing Mini H2O - Waterproof Bluetooth Speaker, IP67 Certified & Floats in Water, Compact & Portable Speaker for Hiking, Camping, Pool, and Beach",
+    "category":"Electronics",
+    "tags":[
+      "music",
+      "tech"
+    ],
+    "description":"COMPACT & LOUD: Our compact and portable bluetooth speakers are designed to deliver clear and loud audio with just the right highs and lows, making them the perfect companion for all your outdoor trips, travels, and adventures.",
+    "price":25.35,
+    "rating":4.4,
+    "review_count":15042,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P017.png",
+    "is_sample":true
+  },
+  {
+    "id":"P018",
+    "name":"Sony MDR-E9LPB Headphone",
+    "category":"Electronics",
+    "tags":[
+      "music",
+      "tech"
+    ],
+    "description":"Sony écouteurs E9 noirs",
+    "price":12.25,
+    "rating":4.2,
+    "review_count":9900,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P018.png",
+    "is_sample":true
+  },
+  {
+    "id":"P019",
+    "name":"MOSDART 32GB Metal USB 2.0 Flash Drive 2 Pack FAT32 Thumb Drive with Keychain 32 GB Wateproof Jump Drive 32G Memory Stick for Data Storage and Backup, Titan Gray",
+    "category":"Electronics",
+    "tags":[
+      "tech"
+    ],
+    "description":"Waterproof And Durable: This 32gb flash drive is completely resistant to water, you can dry and use it without a problem if accidentally fall it in into the water. With high-quality metal casing for durability, provides you the reliability as the metal casing provides you protection a",
+    "price":10.99,
+    "rating":4.5,
+    "review_count":8876,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P019.png",
+    "is_sample":true
+  },
+  {
+    "id":"P020",
+    "name":"Verbatim Slimline Wired Keyboard USB Plug-and-Play Numeric Keypad Adjustable Tilt Legs Corded Full-Size Computer Keyboard Compatible with PC, Laptop - Frustration Free Packaging Black 99201",
+    "category":"Electronics",
+    "tags":[
+      "tech"
+    ],
+    "description":"Affordable, corded keyboard featuring slim design and full numeric keypad",
+    "price":10.0,
+    "rating":4.4,
+    "review_count":8126,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P020.png",
+    "is_sample":true
+  },
+  {
+    "id":"P021",
+    "name":"JBL Tune 130NC TWS True Wireless In-Ear Noise Cancelling Headphones - Black, Small",
+    "category":"Electronics",
+    "tags":[
+      "music",
+      "tech"
+    ],
+    "description":"JBL Pure Bass Sound: Smartly designed 10mm drivers enhanced by the Dot form factor deliver JBL's Pure Bass Sound so you'll feel every pulsing beat.",
+    "price":99.95,
+    "rating":4.2,
+    "review_count":5929,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P021.png",
+    "is_sample":true
+  },
+  {
+    "id":"P022",
+    "name":"2 Packs-Apple Earbuds for iPhone Headphones Wired Earphones [Apple MFi Certified](Built-in Microphone & Volume Control) Noise Isolating Headsets for iPhone 13\/12\/11\/XR\/XS\/X\/8\/Support All iOS System",
+    "category":"Electronics",
+    "tags":[
+      "music",
+      "tech"
+    ],
+    "description":"【Headphones Excellent Compatibility】Compatible with all lightning connector devices, Headphone are widely compatible with iPhone 13\/13 Pro\/13 Pro Max\/13 Mini\/12 Mini\/12 Pro Max\/SE\/11 Pro Max\/11 Pro\/XS Max\/X\/XR\/8\/8 Plus\/7 Plus\/7. Designed specifically for mobile phones, with built-in d",
+    "price":22.79,
+    "rating":4.3,
+    "review_count":5628,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P022.png",
+    "is_sample":true
+  },
+  {
+    "id":"P023",
+    "name":"Skullcandy Jib True Wireless Earbud with Microphone \/ 22 Hour Battery Life \/ Use with iPhone and Android \/ Best for Gym, and Gaming \/ Bluetooth Earbud Headphones - Black\/Orange",
+    "category":"Electronics",
+    "tags":[
+      "music",
+      "tech"
+    ],
+    "description":"Supreme Sound - Powered by 6mm drivers the Jib features dynamic audio with gnarly bass and a wide sound range. The earbuds also feature bluetooth 5.0 for a strong signal making sure you can listen to your music or take phone calls interruption free.",
+    "price":28.79,
+    "rating":4.3,
+    "review_count":5412,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P023.png",
+    "is_sample":true
+  },
+  {
+    "id":"P024",
+    "name":"Patriot LX Series 64GB High Speed Micro SDXC Class 10 UHS-I Transfer Speeds For Action Cameras, Phones, Tablets, and PCs",
+    "category":"Electronics",
+    "tags":[
+      "tech"
+    ],
+    "description":"Class 10, UHS-1 performance allows fast and smooth continuous shooting, multiple frames per second and full HD Video capture.",
+    "price":19.99,
+    "rating":4.5,
+    "review_count":4977,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P024.png",
+    "is_sample":true
+  },
+  {
+    "id":"P025",
+    "name":"Mi in-Ear Headphones Basic (Silver)",
+    "category":"Electronics",
+    "tags":[
+      "music",
+      "tech"
+    ],
+    "description":"Mi In-Ear Headphones Basic (Silver)",
+    "price":14.99,
+    "rating":4.3,
+    "review_count":4575,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P025.png",
+    "is_sample":true
+  },
+  {
+    "id":"P026",
+    "name":"PNY 1TB PRO Elite Class 10 U3 V30 microSDXC Flash Memory Card - 100MB\/s, Class 10, U3, V30, A2, 4K UHD, Full HD, UHS-I, micro SD",
+    "category":"Electronics",
+    "tags":[
+      "tech"
+    ],
+    "description":"Class 10, U3, V30 speed class performance with read speeds up to 100MB\/s, and write speeds up to 90MB\/s for fast and smooth HD Photography and 4K Ultra HD Videography",
+    "price":109.99,
+    "rating":4.7,
+    "review_count":3380,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P026.png",
+    "is_sample":true
+  },
+  {
+    "id":"P027",
+    "name":"Skullcandy Riff Wired On-Ear Headphones - White\/Crimson",
+    "category":"Electronics",
+    "tags":[
+      "music",
+      "tech"
+    ],
+    "description":"Refined acoustics",
+    "price":24.95,
+    "rating":4.2,
+    "review_count":3123,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P027.png",
+    "is_sample":true
+  },
+  {
+    "id":"P028",
+    "name":"PNY 32GB Elite Class 10 U1 microSDHC Flash Memory Card 5-Pack - 100MB\/s, Class 10, U1, Full HD, UHS-I, Micro SD & PNY 64GB Elite-X Class 10 U3 V30 microSDXC Flash Memory Card 3-Pack-100MB\/s, Class 10",
+    "category":"Electronics",
+    "tags":[
+      "tech"
+    ],
+    "description":"Product 1: Perfect for everyday performance with a read speed of up to 100MB\/s",
+    "price":36.78,
+    "rating":4.6,
+    "review_count":2964,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P028.png",
+    "is_sample":true
+  },
+  {
+    "id":"P029",
+    "name":"Redragon M602 Griffin RGB Gaming Mouse, RGB Spectrum Backlit Ergonomic Mouse with 7 Programmable Backlight Modes up to 7200 DPI for Windows PC Gamers (White, Wired)",
+    "category":"Gaming",
+    "tags":[
+      "gaming"
+    ],
+    "description":"WIRED GAMING MOUSE; built for Gaming Computers - Ergonomic Redragon M602-RGB “Griffin” RGB Backlit Gaming PC Mouse up to 7200 DPI (user adjustable 800\/1200\/1600\/2400\/7200 DPI), 10G acceleration. The High-Precision Sensor delivers Pinpoint Accuracy while the Gaming Grade Micro Switches",
+    "price":19.99,
+    "rating":4.7,
+    "review_count":30052,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P029.png",
+    "is_sample":true
+  },
+  {
+    "id":"P030",
+    "name":"PowerA Wired Controller for Nintendo Switch: GameCube Style - Black",
+    "category":"Gaming",
+    "tags":[
+      "gaming"
+    ],
+    "description":"The preferred gamepad for Super Smash Bros Ultimate",
+    "price":24.88,
+    "rating":4.5,
+    "review_count":24853,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P030.png",
+    "is_sample":true
+  },
+  {
+    "id":"P031",
+    "name":"Logitech G305 LIGHTSPEED Wireless Gaming Mouse, Hero 12K Sensor, 12,000 DPI, Lightweight, 6 Programmable Buttons, 250h Battery Life, On-Board Memory, PC\/Mac - Blue",
+    "category":"Gaming",
+    "tags":[
+      "gaming"
+    ],
+    "description":"HERO Gaming Sensor: Next-gen HERO mouse sensor delivers up to 10x the power efficiency over other gaming mice with exceptional accuracy and responsiveness thanks to 400 IPS precision and up to 12000 DPI sensitivity",
+    "price":37.99,
+    "rating":4.7,
+    "review_count":24093,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P031.png",
+    "is_sample":true
+  },
+  {
+    "id":"P032",
+    "name":"PowerA Enhanced Wireless Controller for Nintendo Switch - Mario Silhouette",
+    "category":"Gaming",
+    "tags":[
+      "gaming"
+    ],
+    "description":"Bluetooth wireless freedom",
+    "price":67.61,
+    "rating":4.6,
+    "review_count":19492,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P032.png",
+    "is_sample":true
+  },
+  {
+    "id":"P033",
+    "name":"PowerA Enhanced Wired Controller for Nintendo Switch - Power-Up Mario",
+    "category":"Gaming",
+    "tags":[
+      "gaming"
+    ],
+    "description":"3.5mm audio jack",
+    "price":17.19,
+    "rating":4.6,
+    "review_count":15700,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P033.png",
+    "is_sample":true
+  },
+  {
+    "id":"P034",
+    "name":"Redragon K552 Mechanical Gaming Keyboard RGB LED Backlit Wired with Anti-Dust Proof Switches for Windows PC (White, 87 Key Red Switches)",
+    "category":"Gaming",
+    "tags":[
+      "gaming"
+    ],
+    "description":"87 Key small compact TKL Mechanical Gaming Keyboard the Custom Red Switches are Linear switches with quiet click sound, fast action with minimal resistance without a tactile bump feel, for ultimate gaming performance",
+    "price":48.99,
+    "rating":4.7,
+    "review_count":14504,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P034.png",
+    "is_sample":true
+  },
+  {
+    "id":"P035",
+    "name":"HyperX Cloud Stinger S – Gaming Headset, for PC, Virtual 7.1 Surround Sound, Lightweight, Memory Foam, Soft Leatherette, Durable Steel Sliders, Swivel-to-Mute Noise-Cancelling Microphone, Black",
+    "category":"Gaming",
+    "tags":[
+      "gaming"
+    ],
+    "description":"Virtual 7.1 surround sound via HyperX Ngenuity: Get more immersion and better positional audio with the virtual 7.1 surround sound provided by HyperX Ngenuity software.",
+    "price":44.98,
+    "rating":4.4,
+    "review_count":12835,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P035.png",
+    "is_sample":true
+  },
+  {
+    "id":"P036",
+    "name":"Razer Goliathus Extended Chroma Gaming Mouse Pad: Customizable Chroma RGB Lighting - Soft, Cloth Material - Balanced Control & Speed - Non-Slip Rubber Base - Mercury White",
+    "category":"Gaming",
+    "tags":[
+      "gaming"
+    ],
+    "description":"Ultimate Personalization & Gaming Immersion with Razer Chroma: Fully syncs with popular games, Razer hardware, Philips Hue, and gear from 30+ partners; supports 16.8 million colors",
+    "price":59.99,
+    "rating":4.8,
+    "review_count":11426,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P036.png",
+    "is_sample":true
+  },
+  {
+    "id":"P037",
+    "name":"Logitech G203 Wired Gaming Mouse, 8,000 DPI, Rainbow Optical Effect LIGHTSYNC RGB, 6 Programmable Buttons, On-Board Memory, Screen Mapping, PC\/Mac Computer and Laptop Compatible - Black",
+    "category":"Gaming",
+    "tags":[
+      "gaming"
+    ],
+    "description":"Selling Gaming Gear Brand - Based on independent aggregated sales data (FEB ‘19 - FEB’20) of Gaming Keyboard, Mice, and PC Headset in units from: US, CA, CN, JP, KR, TW, TH, ID, DE, FR, RU, UK, SE, TR",
+    "price":27.99,
+    "rating":4.7,
+    "review_count":10099,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P037.png",
+    "is_sample":true
+  },
+  {
+    "id":"P038",
+    "name":"Pink Gaming Headset for Nintendo Switch, Xbox One, PS4,PS5, Bass Surround and Noise Cancelling with Flexible Mic, 3.5mm Wired Adjustable Over-Ear Headphones for Laptop PC iPad Smartphones",
+    "category":"Gaming",
+    "tags":[
+      "gaming"
+    ],
+    "description":"【Multiple Platform Compatibility】 This gaming headset employs a 3.5mm 4Pin audio jack that perfectly Compatible with Nintendo Switch, PlayStation 4, PS5, New Xbox One, PC, Laptop, PSP, Tablet, Mobile Phone, Computer. (3.5mm Splitter Cable Included)",
+    "price":22.99,
+    "rating":4.3,
+    "review_count":9523,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P038.png",
+    "is_sample":true
+  },
+  {
+    "id":"P039",
+    "name":"Razer Kraken Kitty RGB USB Gaming Headset: THX 7.1 Spatial Surround Sound - Chroma RGB Lighting - Retractable Active Noise Cancelling Mic - Lightweight Aluminum Frame - for PC - Classic Black",
+    "category":"Gaming",
+    "tags":[
+      "gaming"
+    ],
+    "description":"Stream-Responsive RGB Lighting: Features Razer Chroma lighting on kitty ear and triple-headed snake logo areas, able to interact with audience emoticons and alerts midstream via the Razer Streamer Companion app",
+    "price":119.99,
+    "rating":4.5,
+    "review_count":8843,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P039.png",
+    "is_sample":true
+  },
+  {
+    "id":"P040",
+    "name":"HyperX Cloud Flight - Wireless Gaming Headset, Long Lasting Battery up to 30 Hours, Detachable Noise Cancelling Microphone, Red LED Light, Comfortable Memory Foam, Works with PC, PS4 & PS5",
+    "category":"Gaming",
+    "tags":[
+      "gaming"
+    ],
+    "description":"Gaming grade 2.4GHz wireless connection, with up to 30 hours of battery life",
+    "price":69.99,
+    "rating":4.5,
+    "review_count":8743,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P040.png",
+    "is_sample":true
+  },
+  {
+    "id":"P041",
+    "name":"PDP Gaming Faceoff Deluxe+ Wired Switch Pro Controller - Officially Licensed by Nintendo - Customizable buttons, sticks, triggers, and paddles - Ergonomic Controllers - Purple Camo \/ Camouflage",
+    "category":"Gaming",
+    "tags":[
+      "gaming"
+    ],
+    "description":"CUSTOMIZABLE PRO CONTROLLER LAYOUT - Change gamepad faceplates and joysticks \/ thumbsticks for the perfect layout",
+    "price":27.99,
+    "rating":4.5,
+    "review_count":7488,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P041.png",
+    "is_sample":true
+  },
+  {
+    "id":"P042",
+    "name":"Fused in Fire (Demon Days, Vampire Nights World)",
+    "category":"Books",
+    "tags":[
+      "reading"
+    ],
+    "description":"I thought the threat from Seattle was finished. That we showed up in time and took care of business.I hate being wrong. It really ruins my day.When Roger, the alpha of the North American pack, shows up at my door with the news that a demon has made it to the Underworld with knowledge ",
+    "price":12.99,
+    "rating":4.6,
+    "review_count":13451,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P042.png",
+    "is_sample":true
+  },
+  {
+    "id":"P043",
+    "name":"The Host: A Novel",
+    "category":"Books",
+    "tags":[
+      "reading"
+    ],
+    "description":"Now in the trade paperback edition: New Bonus Chapter and Reading Group Guide, including Stephenie Meyer's Annotated Playlist for the book.Melanie Stryder refuses to fade away. The earth has been invaded by a species that take over the minds of human hosts while leaving their bodies i",
+    "price":18.9,
+    "rating":4.6,
+    "review_count":13245,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P043.png",
+    "is_sample":true
+  },
+  {
+    "id":"P044",
+    "name":"Compact Camera Tripod",
+    "category":"Electronics",
+    "tags":[
+      "photography"
+    ],
+    "description":"Tabletop tripod with a standard camera mount.",
+    "price":21.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P044.png",
+    "is_sample":true
+  },
+  {
+    "id":"P045",
+    "name":"Death Masks (The Dresden Files, Book 5)",
+    "category":"Books",
+    "tags":[
+      "reading"
+    ],
+    "description":"The Dresden Files have taken the genre of paranormal mystery to a new level of action, excitement, and hard-hitting magical muscle. Now, in",
+    "price":9.99,
+    "rating":4.6,
+    "review_count":11075,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P045.png",
+    "is_sample":true
+  },
+  {
+    "id":"P046",
+    "name":"Roses Are Red (Alex Cross)",
+    "category":"Books",
+    "tags":[
+      "reading"
+    ],
+    "description":"The Mastermind orchestrates a series of bank robberies that are notable for their precise demandsand their explosive violence when the demands are not met exactly. Detective Alex Cross takes on the case and recognizes that a particular kind of criminal mind is at work. Crosss investig",
+    "price":15.52,
+    "rating":4.6,
+    "review_count":9285,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P046.png",
+    "is_sample":true
+  },
+  {
+    "id":"P047",
+    "name":"Past Reason Hated: An Inspector Banks Mystery",
+    "category":"Books",
+    "tags":[
+      "reading"
+    ],
+    "description":"Chief Inspector Alan Banks pairs up with newly promoted detective Susan Gay to investigate a picture-perfect Yuletide murder of a victim with a secret, violent past",
+    "price":28.13,
+    "rating":4.2,
+    "review_count":5707,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P047.png",
+    "is_sample":true
+  },
+  {
+    "id":"P048",
+    "name":"Kitty Confidential (Pet Whisperer P.I.)",
+    "category":"Books",
+    "tags":[
+      "reading"
+    ],
+    "description":"This talking cat has a murder to solve... But will his new human agree to play Watson to his Sherlock?",
+    "price":24.5,
+    "rating":4.3,
+    "review_count":5381,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P048.png",
+    "is_sample":true
+  },
+  {
+    "id":"P049",
+    "name":"Apocalypse (The Wasteland Chronicles)",
+    "category":"Books",
+    "tags":[
+      "reading"
+    ],
+    "description":"Alex Keener has lived all of his sixteen years underground in U.S. Bunker 108. When he goes on his first recon into the Wasteland, he will find out exactly why.Outside, Alex discovers a harsh landscape twisted by the impact of the meteor Ragnarok in 2030. Besides Raiders, dust storms,",
+    "price":15.99,
+    "rating":4.1,
+    "review_count":4602,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P049.png",
+    "is_sample":true
+  },
+  {
+    "id":"P050",
+    "name":"The Killing Room (China Thrillers)",
+    "category":"Books",
+    "tags":[
+      "reading"
+    ],
+    "description":"\"A SKILLED STORYTELLER WHO KNOWS HOW TO SERVE UP VIVID NARRATIVES, ROMANTIC ADVENTURES, COMPELLING CHARACTERIZATIONS, RIVETING PLOTS AND INTRIGUING VIEWS OF MODERN DAY CHINA.\" --",
+    "price":11.32,
+    "rating":4.4,
+    "review_count":4375,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P050.png",
+    "is_sample":true
+  },
+  {
+    "id":"P051",
+    "name":"Insulated Trail Bottle",
+    "category":"Outdoors",
+    "tags":[
+      "hiking",
+      "outdoors"
+    ],
+    "description":"Stainless steel bottle with a carry loop.",
+    "price":19.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P051.png",
+    "is_sample":true
+  },
+  {
+    "id":"P052",
+    "name":"Merino Hiking Socks",
+    "category":"Outdoors",
+    "tags":[
+      "hiking",
+      "outdoors"
+    ],
+    "description":"Cushioned crew socks for trail shoes.",
+    "price":17.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P052.png",
+    "is_sample":true
+  },
+  {
+    "id":"P053",
+    "name":"Trail First Aid Pouch",
+    "category":"Outdoors",
+    "tags":[
+      "hiking",
+      "outdoors"
+    ],
+    "description":"Compact pouch with bandages and blister care.",
+    "price":15.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P053.png",
+    "is_sample":true
+  },
+  {
+    "id":"P054",
+    "name":"Packable Hiking Seat Pad Set",
+    "category":"Outdoors",
+    "tags":[
+      "hiking",
+      "outdoors"
+    ],
+    "description":"Folding foam pads for trail breaks.",
+    "price":27.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P054.png",
+    "is_sample":true
+  },
+  {
+    "id":"P055",
+    "name":"Waterproof Dry Bag Set",
+    "category":"Outdoors",
+    "tags":[
+      "hiking",
+      "travel",
+      "outdoors"
+    ],
+    "description":"Roll-top dry bags for keeping spare layers dry.",
+    "price":23.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P055.png",
+    "is_sample":true
+  },
+  {
+    "id":"P056",
+    "name":"Hydrating Skincare Gift Set",
+    "category":"Beauty",
+    "tags":[
+      "beauty"
+    ],
+    "description":"Travel-size gentle cleanser, moisturizer and lip balm.",
+    "price":26.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P056.png",
+    "is_sample":true
+  },
+  {
+    "id":"P057",
+    "name":"Hand Cream Discovery Set",
+    "category":"Beauty",
+    "tags":[
+      "beauty"
+    ],
+    "description":"Three small tubes of hand cream in a gift carton.",
+    "price":18.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P057.png",
+    "is_sample":true
+  },
+  {
+    "id":"P058",
+    "name":"Lip Balm Trio",
+    "category":"Beauty",
+    "tags":[
+      "beauty"
+    ],
+    "description":"Three fragrance-free lip balms for daily use.",
+    "price":14.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P058.png",
+    "is_sample":true
+  },
+  {
+    "id":"P059",
+    "name":"Fragrance-Free Facial Care Set",
+    "category":"Beauty",
+    "tags":[
+      "beauty"
+    ],
+    "description":"Gentle facial cleanser and daily face lotion.",
+    "price":24.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P059.png",
+    "is_sample":true
+  },
+  {
+    "id":"P060",
+    "name":"Travel Skincare Kit",
+    "category":"Beauty",
+    "tags":[
+      "beauty",
+      "travel"
+    ],
+    "description":"Reusable pouch with mini cleanser and moisturizer.",
+    "price":21.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P060.png",
+    "is_sample":true
+  },
+  {
+    "id":"P061",
+    "name":"Reusable Cleansing Pads",
+    "category":"Beauty",
+    "tags":[
+      "beauty"
+    ],
+    "description":"Washable soft facial pads with a mesh laundry bag.",
+    "price":16.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P061.png",
+    "is_sample":true
+  },
+  {
+    "id":"P062",
+    "name":"Nighttime Moisture Gift Set",
+    "category":"Beauty",
+    "tags":[
+      "beauty"
+    ],
+    "description":"Facial moisturizer and hydrating hand cream.",
+    "price":29.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P062.png",
+    "is_sample":true
+  },
+  {
+    "id":"P063",
+    "name":"Textured Yoga Mat",
+    "category":"Fitness",
+    "tags":[
+      "fitness"
+    ],
+    "description":"Six millimeter exercise mat with carry strap.",
+    "price":22.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P063.png",
+    "is_sample":true
+  },
+  {
+    "id":"P064",
+    "name":"Cork Yoga Mat",
+    "category":"Fitness",
+    "tags":[
+      "fitness"
+    ],
+    "description":"Cork-top mat with a textured rubber base.",
+    "price":32.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P064.png",
+    "is_sample":true
+  },
+  {
+    "id":"P065",
+    "name":"Yoga Block and Strap Set",
+    "category":"Fitness",
+    "tags":[
+      "fitness"
+    ],
+    "description":"Two foam blocks and a cotton stretching strap.",
+    "price":16.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P065.png",
+    "is_sample":true
+  },
+  {
+    "id":"P066",
+    "name":"Resistance Band Set",
+    "category":"Fitness",
+    "tags":[
+      "fitness"
+    ],
+    "description":"Five loop bands with different resistance levels.",
+    "price":18.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P066.png",
+    "is_sample":true
+  },
+  {
+    "id":"P067",
+    "name":"Compact Foam Roller",
+    "category":"Fitness",
+    "tags":[
+      "fitness"
+    ],
+    "description":"Textured roller sized for home workouts.",
+    "price":23.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P067.png",
+    "is_sample":true
+  },
+  {
+    "id":"P068",
+    "name":"Pilates Grip Socks",
+    "category":"Fitness",
+    "tags":[
+      "fitness"
+    ],
+    "description":"Two pairs of non-slip studio socks.",
+    "price":13.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P068.png",
+    "is_sample":true
+  },
+  {
+    "id":"P069",
+    "name":"Adjustable Jump Rope Kit",
+    "category":"Fitness",
+    "tags":[
+      "fitness"
+    ],
+    "description":"Length-adjustable rope and a small storage pouch.",
+    "price":34.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P069.png",
+    "is_sample":true
+  },
+  {
+    "id":"P070",
+    "name":"Watercolor Painting Starter Set",
+    "category":"Arts & Crafts",
+    "tags":[
+      "art"
+    ],
+    "description":"Palette, watercolor paper and three brushes.",
+    "price":25.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P070.png",
+    "is_sample":true
+  },
+  {
+    "id":"P071",
+    "name":"Cold-Pressed Watercolor Paper Pad",
+    "category":"Arts & Crafts",
+    "tags":[
+      "art"
+    ],
+    "description":"Twelve heavy sheets for watercolor painting.",
+    "price":16.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P071.png",
+    "is_sample":true
+  },
+  {
+    "id":"P072",
+    "name":"Round Watercolor Brush Set",
+    "category":"Arts & Crafts",
+    "tags":[
+      "art"
+    ],
+    "description":"Six synthetic brushes in graduated sizes.",
+    "price":19.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P072.png",
+    "is_sample":true
+  },
+  {
+    "id":"P073",
+    "name":"Travel Watercolor Pocket Palette",
+    "category":"Arts & Crafts",
+    "tags":[
+      "art",
+      "travel"
+    ],
+    "description":"Compact tin with watercolor pans and mixing wells.",
+    "price":29.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P073.png",
+    "is_sample":true
+  },
+  {
+    "id":"P074",
+    "name":"Hardbound Drawing Sketchbook",
+    "category":"Arts & Crafts",
+    "tags":[
+      "art"
+    ],
+    "description":"Textured pages for pencil drawings and ink.",
+    "price":17.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P074.png",
+    "is_sample":true
+  },
+  {
+    "id":"P075",
+    "name":"Gouache Color Set",
+    "category":"Arts & Crafts",
+    "tags":[
+      "art"
+    ],
+    "description":"Twelve opaque paint colors for illustration.",
+    "price":22.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P075.png",
+    "is_sample":true
+  },
+  {
+    "id":"P076",
+    "name":"Graphite Drawing Pencil Set",
+    "category":"Arts & Crafts",
+    "tags":[
+      "art"
+    ],
+    "description":"Eight graphite grades and a kneaded eraser.",
+    "price":14.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P076.png",
+    "is_sample":true
+  },
+  {
+    "id":"P077",
+    "name":"Vanilla Scented Soy Candle",
+    "category":"Home & Kitchen",
+    "tags":[
+      "home"
+    ],
+    "description":"Lidded jar candle with a vanilla fragrance.",
+    "price":18.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P077.png",
+    "is_sample":true
+  },
+  {
+    "id":"P078",
+    "name":"Cedar and Amber Scented Candle",
+    "category":"Home & Kitchen",
+    "tags":[
+      "home"
+    ],
+    "description":"Amber glass candle with a cedar fragrance.",
+    "price":21.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P078.png",
+    "is_sample":true
+  },
+  {
+    "id":"P079",
+    "name":"Digital Kitchen Scale and Bowl",
+    "category":"Home & Kitchen",
+    "tags":[
+      "cooking"
+    ],
+    "description":"Tare-enabled kitchen scale with removable bowl.",
+    "price":35.99,
+    "rating":4.4,
+    "review_count":86,
+    "stock":14,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P079.png",
+    "is_sample":true
+  },
+  {
+    "id":"P080",
+    "name":"Crosley CR8005DP-TQ1 Cruiser Plus Vintage 3-Speed Bluetooth in\/Out Suitcase Vinyl Record Player Turntable, Turquoise",
+    "category":"Electronics",
+    "tags":[
+      "music",
+      "tech"
+    ],
+    "description":"Bluetooth connectivity lets you easily play your vinyl on your favorite wireless speaker, or stream your music wirelessly to the Cruiser's built-in speakers",
+    "price":64.95,
+    "rating":4.3,
+    "review_count":2370,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P080.png",
+    "is_sample":true
+  },
+  {
+    "id":"P081",
+    "name":"Sony Extra Bass Bluetooth Headphones, Best Wireless Sports Earbuds with Mic\/Microphone, IPX4 Splashproof Stereo Comfort Gym Running Workout up to 8.5 Hour Battery, Black (International Version)",
+    "category":"Electronics",
+    "tags":[
+      "music",
+      "tech"
+    ],
+    "description":"Connect wirelessly - Bluetooth connectivity lets you listen for up to 8. 5 hours without wires getting in your way.",
+    "price":39.99,
+    "rating":4.0,
+    "review_count":932,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P081.png",
+    "is_sample":true
+  },
+  {
+    "id":"P082",
+    "name":"Skullcandy Grind True Wireless In-Ear Bluetooth Earbuds Compatible with iPhone and Android \/ Charging Case and Microphone \/ Great for Gym, Sports, and Gaming, IP55 Water Dust Resistant - Grey\/Blue",
+    "category":"Electronics",
+    "tags":[
+      "music",
+      "tech"
+    ],
+    "description":"Note : If the size of the earbud tips does not match the size of your ear canals or the headset is not worn properly in your ears, you may not obtain the correct sound qualities or call performance. Change the earbud tips to ones that fit more snugly in your ear",
+    "price":49.99,
+    "rating":4.1,
+    "review_count":1963,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P082.png",
+    "is_sample":true
+  },
+  {
+    "id":"P083",
+    "name":"DASH Tasti-Crisp™ Electric Air Fryer Oven Cooker with Temperature Control, Non-Stick Fry Basket, Recipe Guide + Auto Shut Off Feature, 1000-Watt, 2.6Qt, Black",
+    "category":"Home & Kitchen",
+    "tags":[
+      "cooking"
+    ],
+    "description":"HEALTHIER FRIED FOOD: Dash Tasti-Crisp Air Fryer uses AirCrisp Technology instead of oil to reduce added fat by 70-80% without sacrificing the flavor of your fried food.",
+    "price":59.99,
+    "rating":4.5,
+    "review_count":30602,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P083.png",
+    "is_sample":true
+  },
+  {
+    "id":"P084",
+    "name":"GoWISE USA GW22966 Fryer & Dehydrator Electric Air Fryer with Digital Touchscreen + Recipe Book, 5-Qt, Black\/Silver",
+    "category":"Home & Kitchen",
+    "tags":[
+      "cooking"
+    ],
+    "description":"The single basket and crisper tray Give you 5 quarts of cooking space, The perfect size for feeding a 1-2 person household or to whip up some snacks for a party. Easily and quickly cook two 8 OZ steaks or 12 wings with a touch of a button without heating up the house.",
+    "price":52.95,
+    "rating":4.7,
+    "review_count":15586,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P084.png",
+    "is_sample":true
+  },
+  {
+    "id":"P085",
+    "name":"Tattered Loyalties (Talon Pack)",
+    "category":"Books",
+    "tags":[
+      "reading"
+    ],
+    "description":"When the great war between the Redwoods and the Centrals occurred three decades ago, the Talon Pack risked their lives for the side of good. After tragedy struck, Gideon Brentwood became the Alpha of the Talons. But the Pack’s stability is threatened, and he’s forced to take mate—only",
+    "price":14.24,
+    "rating":4.3,
+    "review_count":3824,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P085.png",
+    "is_sample":true
+  },
+  {
+    "id":"P086",
+    "name":"Meat Eater: Adventures from the Life of an American Hunter",
+    "category":"Books",
+    "tags":[
+      "cooking",
+      "reading"
+    ],
+    "description":"“Revelatory . . . With every chapter, you get a history lesson, a hunting lesson, a nature lesson and a cooking lesson. . . .",
+    "price":49.0,
+    "rating":4.8,
+    "review_count":2998,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P086.png",
+    "is_sample":true
+  },
+  {
+    "id":"P087",
+    "name":"Blood, Bones & Butter: The Inadvertent Education of a Reluctant Chef",
+    "category":"Books",
+    "tags":[
+      "cooking",
+      "reading"
+    ],
+    "description":"NEW YORK TIMES",
+    "price":13.85,
+    "rating":4.3,
+    "review_count":2362,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P087.png",
+    "is_sample":true
+  },
+  {
+    "id":"P088",
+    "name":"Polity Agent (Ian Cormac, Book 4)",
+    "category":"Books",
+    "tags":[
+      "reading"
+    ],
+    "description":"From eight hundred years in the future, a runcible gate is opened into the Polity and those coming through it have been sent specially to take the alien maker back to its home civilization in the Small Magellanic cloud. Once these refugees are safely through, the gate itself is rapidl",
+    "price":22.41,
+    "rating":4.5,
+    "review_count":1827,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P088.png",
+    "is_sample":true
+  },
+  {
+    "id":"P089",
+    "name":"Sababa: Fresh, Sunny Flavors From My Israeli Kitchen: A Cookbook",
+    "category":"Books",
+    "tags":[
+      "cooking",
+      "reading"
+    ],
+    "description":"\"We should all be cooking like Adeena Sussman.\"",
+    "price":19.99,
+    "rating":4.8,
+    "review_count":1669,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P089.png",
+    "is_sample":true
+  },
+  {
+    "id":"P090",
+    "name":"RTIC 40 oz Insulated Tumbler Stainless Steel Coffee Travel Mug with Lid, Spill Proof, Hot Beverage and Cold, Portable Thermal Cup for Car, Camping",
+    "category":"Home & Kitchen",
+    "tags":[
+      "home"
+    ],
+    "description":"THE IDEAL TRAVEL COMPANION – Our insulated tumblers are made for drinks on the go. A stainless steel tumbler with lid that comes in 20oz, 30oz, and 40oz sizes in an assortment of colors.",
+    "price":39.99,
+    "rating":4.7,
+    "review_count":31724,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P090.png",
+    "is_sample":true
+  },
+  {
+    "id":"P091",
+    "name":"opux Lunch Box Insulated Lunch Bag for Women | Dual Compartment Double Deck Large Lunch Cooler Bag Tote, Leakproof Soft Cooler Lunch Box for Adults Work Office",
+    "category":"Home & Kitchen",
+    "tags":[
+      "cooking"
+    ],
+    "description":"LARGE CAPACITY DOUBLE DECK LUNCH COOLER: Dual compartment insulated lunch pail allows you to pack hot and cold foods separately. 2 isolated compartments with pockets allows you to separate meals, lunch boxes into the lower deck, and snacks, beverage cans on the upper deck. Large botto",
+    "price":17.99,
+    "rating":4.6,
+    "review_count":11648,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P091.png",
+    "is_sample":true
+  },
+  {
+    "id":"P092",
+    "name":"Contigo Huron Vacuum-Insulated Stainless Steel Travel Mug with Leak-Proof Lid, Keeps Drinks Hot or Cold for Hours, Fits Most Cup Holders and Brewers, 20oz 2-Pack, Spirulina & Polished Concrete",
+    "category":"Home & Kitchen",
+    "tags":[
+      "home"
+    ],
+    "description":"SEAL IT IN: Leak-proof lid (when closed) for on-the-go convenience",
+    "price":31.99,
+    "rating":4.7,
+    "review_count":10815,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P092.png",
+    "is_sample":true
+  },
+  {
+    "id":"P093",
+    "name":"IRON °FLASK Nomad Tumbler - 28 Oz, 2 Lids (Straw\/Flip), Vacuum Insulated Stainless Steel Bottle, Double Walled, Thermo Coffee Travel Mug, Water Metal Canteen (Dark Rainbow)",
+    "category":"Home & Kitchen",
+    "tags":[
+      "home"
+    ],
+    "description":"NOMAD TUMBLER: Goodbye sweat! The double wall insulation makes the Iron Flask Tumbler sweat-free! It keeps your drink COLD for up to 20 hours, and HOT for up to 5 hours (depending on size). Our tumblers fit in most standard cup holders.",
+    "price":26.95,
+    "rating":4.7,
+    "review_count":8860,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P093.png",
+    "is_sample":true
+  },
+  {
+    "id":"P094",
+    "name":"Silver Buffalo Disney Lilo and Stitch Angel Coconut Flowers 2 Pack Color Change Plastic Tumbler, 24-Ounce",
+    "category":"Home & Kitchen",
+    "tags":[
+      "home"
+    ],
+    "description":"PLASTIC TUMBLER: Our plastic tumbler holds 24-ounces of your favorite beverage, so you can hang-loose and catch a boost before you hit life’s beach",
+    "price":23.99,
+    "rating":4.6,
+    "review_count":8853,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P094.png",
+    "is_sample":true
+  },
+  {
+    "id":"P095",
+    "name":"ArtToFrames 15x32 inch Satin Black Picture Frame, 2WOMFRBW26079-15x32",
+    "category":"Home & Kitchen",
+    "tags":[
+      "home"
+    ],
+    "description":"Comes with Plexi Glass and a wire hanging set for wall mounting",
+    "price":44.4,
+    "rating":4.5,
+    "review_count":8497,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P095.png",
+    "is_sample":true
+  },
+  {
+    "id":"P096",
+    "name":"DBTAC Tactical Lunch Bag for Men Women, 12 Cans Insulated Lunch Box for Adult | 9L Leakproof Lunch Cooler Tote for Work Office Outdoor Travel | Soft Easy To Clean Liner x2, Blue",
+    "category":"Home & Kitchen",
+    "tags":[
+      "cooking"
+    ],
+    "description":"✔ BIG SZIE TO HOLD UP ALL YOUR MEALS - DBTAC lunch bag has great capacity (main compartment dimension: 11\"x7.5\"x8\") fits 2-3 large & different shaped meal prep containers, or 12 soda cans (12 Fl Oz). Also plenty of room for water bottles, meds and stuff by the sides and front pockets.",
+    "price":25.99,
+    "rating":4.5,
+    "review_count":8283,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P096.png",
+    "is_sample":true
+  },
+  {
+    "id":"P097",
+    "name":"Amersun Kids Lunch Box[Patent Design],Durable Insulated School Lunch Bag with Padded Liner Keeps Food Hot Cold for Long Time,Thermal Travel Lunch Cooler for Girls Boys-2 Pocket,Light Blue Rose",
+    "category":"Home & Kitchen",
+    "tags":[
+      "cooking"
+    ],
+    "description":"Lifetime warranty! Insulated Lunch Bag: The exterior of the Lunch Box is constructed out of dirt-proof Oxford fabric for reusable and durable, easy cleaning. The interior lining was made of food grade aluminum foil and padded with 4mm Sponge. can keep food cold or warm for a few hours",
+    "price":20.99,
+    "rating":4.6,
+    "review_count":7087,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P097.png",
+    "is_sample":true
+  },
+  {
+    "id":"P098",
+    "name":"Tervis Vermont Catamounts Tumbler with Emblem and Hunter Green Lid 16oz, Clear",
+    "category":"Home & Kitchen",
+    "tags":[
+      "home"
+    ],
+    "description":"Tervis tumblers feature double-wall insulated construction that keeps drinks hot or cold longer and reduces condensation to prevent rings on your table.",
+    "price":11.49,
+    "rating":4.8,
+    "review_count":4648,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P098.png",
+    "is_sample":true
+  },
+  {
+    "id":"P099",
+    "name":"MIHOSI Custom Blanket Customized Blankets with Photos Personalized Picture Blankets for Adults and Kids Personalized Memorial Gift for Best Friend 60\"x90\"",
+    "category":"Home & Kitchen",
+    "tags":[
+      "home"
+    ],
+    "description":"Custom Blankets with Photos - Click Customize Now to upload photos of family, friends or pets. Let us print your well-designed effect perfectly on the blanket.",
+    "price":55.99,
+    "rating":4.7,
+    "review_count":4043,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P099.png",
+    "is_sample":true
+  },
+  {
+    "id":"P100",
+    "name":"Sunbeam Heated Blanket | Velvet Plush, 10 Heat Settings, Slate, Full - BSV9GFS-R825-12A44",
+    "category":"Home & Kitchen",
+    "tags":[
+      "home"
+    ],
+    "description":"Thermo fine technology",
+    "price":56.78,
+    "rating":4.3,
+    "review_count":2386,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P100.png",
+    "is_sample":true
+  },
+  {
+    "id":"P101",
+    "name":"Golden State Art, 8X10 Black Aluminum Metal Frame - Ivory Mat Included - Fits Two 4X6 Photos\/Pictures - Easel Stand - Swivel Tabs - Table Top\/Wall Display - Landscape\/Portrait - Real Glass",
+    "category":"Home & Kitchen",
+    "tags":[
+      "home"
+    ],
+    "description":"Brand New Black Aluminum 8x10 Frame with Ivory Mat and Easel Stand",
+    "price":16.49,
+    "rating":4.7,
+    "review_count":2014,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P101.png",
+    "is_sample":true
+  },
+  {
+    "id":"P102",
+    "name":"Elite Home 108 x 90 Inch 100 Percent Organic Cotton Throw Blanket with Diagonal Herringbone Weave for Couch, Sofa, or Bed, King, White",
+    "category":"Home & Kitchen",
+    "tags":[
+      "home"
+    ],
+    "description":"Our softest, coziest blanket yet! This organic cotton throw blanket is designed to keep you snuggled up all through the night.",
+    "price":69.99,
+    "rating":4.4,
+    "review_count":1723,
+    "stock":12,
+    "pickup_days":1,
+    "delivery_days":3,
+    "occasions":[
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url":"\/img\/P102.png",
+    "is_sample":true
+  }
+]

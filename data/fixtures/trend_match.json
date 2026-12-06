@@ -1,0 +1,102 @@
+[
+  {
+    "trend": "air fryer",
+    "acceptable_product_ids": [
+      "P083",
+      "P084"
+    ],
+    "interest": "cooking"
+  },
+  {
+    "trend": "hiking backpack",
+    "acceptable_product_ids": [
+      "P006",
+      "P011"
+    ],
+    "interest": "hiking"
+  },
+  {
+    "trend": "instant camera",
+    "acceptable_product_ids": [
+      "P009"
+    ],
+    "interest": "photography"
+  },
+  {
+    "trend": "scented candles",
+    "acceptable_product_ids": [
+      "P077",
+      "P078"
+    ],
+    "interest": "home"
+  },
+  {
+    "trend": "skincare gift set",
+    "acceptable_product_ids": [
+      "P056",
+      "P059",
+      "P060",
+      "P062"
+    ],
+    "interest": "beauty"
+  },
+  {
+    "trend": "vinyl record player",
+    "acceptable_product_ids": [
+      "P080"
+    ],
+    "interest": "music"
+  },
+  {
+    "trend": "watercolor painting starter kit",
+    "acceptable_product_ids": [
+      "P070",
+      "P073"
+    ],
+    "interest": "art"
+  },
+  {
+    "trend": "wireless earbuds",
+    "acceptable_product_ids": [
+      "P021",
+      "P023",
+      "P081",
+      "P082"
+    ],
+    "interest": "music"
+  },
+  {
+    "trend": "yoga mat",
+    "acceptable_product_ids": [
+      "P063",
+      "P064"
+    ],
+    "interest": "fitness"
+  },
+  {
+    "trend": "black and white 35mm negative film",
+    "acceptable_product_ids": [
+      "P002"
+    ],
+    "interest": "photography"
+  },
+  {
+    "trend": "instax mini film 20 exposures",
+    "acceptable_product_ids": [
+      "P003"
+    ],
+    "interest": "photography"
+  },
+  {
+    "trend": "adjustable aluminum trekking poles",
+    "acceptable_product_ids": [
+      "P007"
+    ],
+    "interest": "hiking"
+  },
+  {
+    "trend": "Paterson Super System 4 Universal Developing Tank and Reels",
+    "acceptable_product_ids": [],
+    "interest": "photography"
+  }
+]

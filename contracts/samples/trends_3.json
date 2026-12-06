@@ -1,0 +1,38 @@
+[
+  {
+    "topic": "instant camera",
+    "category": "Electronics",
+    "google_trends_score": 78,
+    "wikimedia_pageviews_change_pct": -4.0,
+    "trend_strength": 0.41,
+    "corroborated": false,
+    "region": "US",
+    "window": "2026-10-07 to 2026-12-05",
+    "source_note": "Illustrative Day 1 contract stand-in; seeded example values.",
+    "illustrative": true
+  },
+  {
+    "topic": "hiking backpack",
+    "category": "Outdoors",
+    "google_trends_score": 63,
+    "wikimedia_pageviews_change_pct": -8.0,
+    "trend_strength": 0.32,
+    "corroborated": false,
+    "region": "US",
+    "window": "2026-10-07 to 2026-12-05",
+    "source_note": "Illustrative Day 1 contract stand-in; seeded example values.",
+    "illustrative": true
+  },
+  {
+    "topic": "air fryer",
+    "category": "Home & Kitchen",
+    "google_trends_score": 69,
+    "wikimedia_pageviews_change_pct": -5.0,
+    "trend_strength": 0.37,
+    "corroborated": false,
+    "region": "US",
+    "window": "2026-10-07 to 2026-12-05",
+    "source_note": "Illustrative Day 1 contract stand-in; seeded example values.",
+    "illustrative": true
+  }
+]

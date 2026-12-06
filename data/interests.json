@@ -1,0 +1,106 @@
+{
+  "photography": [
+    "camera",
+    "film",
+    "photo",
+    "instax",
+    "lens",
+    "polaroid",
+    "35mm"
+  ],
+  "hiking": [
+    "trail",
+    "hike",
+    "backpack",
+    "summit",
+    "camping",
+    "trekking"
+  ],
+  "music": [
+    "vinyl",
+    "headphones",
+    "concert",
+    "guitar",
+    "playlist",
+    "earbuds"
+  ],
+  "fitness": [
+    "yoga",
+    "pilates",
+    "workout",
+    "exercise",
+    "resistance band",
+    "gym"
+  ],
+  "cooking": [
+    "air fryer",
+    "cookbook",
+    "baking",
+    "recipes",
+    "kitchen",
+    "meal prep"
+  ],
+  "gaming": [
+    "video games",
+    "gamepad",
+    "esports",
+    "nintendo",
+    "playstation",
+    "xbox"
+  ],
+  "reading": [
+    "book",
+    "novel",
+    "fiction",
+    "memoir",
+    "paperback",
+    "mystery"
+  ],
+  "beauty": [
+    "skincare",
+    "serum",
+    "facial",
+    "moisturizer",
+    "cleansing",
+    "lip balm"
+  ],
+  "home": [
+    "candle",
+    "decor",
+    "throw blanket",
+    "aromatherapy",
+    "bedding",
+    "picture frame"
+  ],
+  "art": [
+    "watercolor",
+    "painting",
+    "sketchbook",
+    "brushes",
+    "gouache",
+    "drawing"
+  ],
+  "travel": [
+    "luggage",
+    "packing cubes",
+    "passport",
+    "flight",
+    "suitcase",
+    "carry-on"
+  ],
+  "tech": [
+    "bluetooth",
+    "charger",
+    "usb",
+    "keyboard",
+    "tablet",
+    "electronics"
+  ],
+  "outdoors": [
+    "outdoor recreation",
+    "campfire",
+    "tent",
+    "picnic",
+    "day trips"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "recipient_id": "R1",
+  "platform": "instagram_mock",
+  "handle": "@maya.shoots",
+  "synthetic": true,
+  "posts": [
+    {
+      "id": "post_01",
+      "date": "2026-10-02",
+      "caption": "The first roll of 35mm film came back today. The fog looked better than I remembered.",
+      "hashtags": [
+        "filmphotography",
+        "35mm"
+      ]
+    },
+    {
+      "id": "post_02",
+      "date": "2026-10-06",
+      "caption": "Found a quiet desk on the third floor before class.",
+      "hashtags": [
+        "campus"
+      ]
+    },
+    {
+      "id": "post_03",
+      "date": "2026-10-09",
+      "caption": "Took the ridge trail before the wind picked up. The last mile was all uphill.",
+      "hashtags": [
+        "hiking",
+        "trail"
+      ]
+    },
+    {
+      "id": "post_04",
+      "date": "2026-10-12",
+      "caption": "Dumplings with the roommates after a long Tuesday.",
+      "hashtags": [
+        "food"
+      ]
+    },
+    {
+      "id": "post_05",
+      "date": "2026-10-16",
+      "caption": "Used the Instax at the flea market and gave away most of the prints.",
+      "hashtags": [
+        "filmphotography",
+        "instax"
+      ]
+    }
+  ]
+}

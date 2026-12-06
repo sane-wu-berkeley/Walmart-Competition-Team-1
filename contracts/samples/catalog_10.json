@@ -1,0 +1,222 @@
+[
+  {
+    "id": "P001",
+    "name": "Reusable Half-Frame 35mm Camera",
+    "category": "Electronics",
+    "tags": [
+      "photography"
+    ],
+    "description": "Fixed-focus film camera with a built-in flash.",
+    "price": 39.99,
+    "rating": 4.4,
+    "review_count": 86,
+    "stock": 14,
+    "pickup_days": 1,
+    "delivery_days": 3,
+    "occasions": [
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url": "/img/P001.png",
+    "is_sample": true
+  },
+  {
+    "id": "P002",
+    "name": "ISO 400 Black-and-White 35mm Film",
+    "category": "Electronics",
+    "tags": [
+      "photography"
+    ],
+    "description": "36 exposures for everyday film photography.",
+    "price": 14.99,
+    "rating": 4.4,
+    "review_count": 86,
+    "stock": 14,
+    "pickup_days": 1,
+    "delivery_days": 3,
+    "occasions": [
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url": "/img/P002.png",
+    "is_sample": true
+  },
+  {
+    "id": "P003",
+    "name": "Mini Instant Film Twin Pack",
+    "category": "Electronics",
+    "tags": [
+      "photography"
+    ],
+    "description": "Twenty credit-card-size prints for Instax Mini cameras.",
+    "price": 19.99,
+    "rating": 4.4,
+    "review_count": 86,
+    "stock": 14,
+    "pickup_days": 1,
+    "delivery_days": 3,
+    "occasions": [
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url": "/img/P003.png",
+    "is_sample": true
+  },
+  {
+    "id": "P004",
+    "name": "Mini Instant Photo Album",
+    "category": "Electronics",
+    "tags": [
+      "photography"
+    ],
+    "description": "Pocket sleeves for instant photos and a cloth cover.",
+    "price": 17.99,
+    "rating": 4.4,
+    "review_count": 86,
+    "stock": 14,
+    "pickup_days": 1,
+    "delivery_days": 3,
+    "occasions": [
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url": "/img/P004.png",
+    "is_sample": true
+  },
+  {
+    "id": "P005",
+    "name": "Padded Camera Shoulder Bag",
+    "category": "Electronics",
+    "tags": [
+      "photography"
+    ],
+    "description": "Adjustable padded insert for a small film camera.",
+    "price": 24.99,
+    "rating": 4.4,
+    "review_count": 86,
+    "stock": 14,
+    "pickup_days": 1,
+    "delivery_days": 3,
+    "occasions": [
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url": "/img/P005.png",
+    "is_sample": true
+  },
+  {
+    "id": "P006",
+    "name": "18 L Hiking Daypack",
+    "category": "Outdoors",
+    "tags": [
+      "hiking"
+    ],
+    "description": "Compact daypack with bottle pockets and a sternum strap.",
+    "price": 34.99,
+    "rating": 4.4,
+    "review_count": 86,
+    "stock": 14,
+    "pickup_days": 1,
+    "delivery_days": 3,
+    "occasions": [
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url": "/img/P006.png",
+    "is_sample": true
+  },
+  {
+    "id": "P007",
+    "name": "Collapsible Trekking Poles",
+    "category": "Outdoors",
+    "tags": [
+      "hiking"
+    ],
+    "description": "Pair of adjustable aluminum poles with trail baskets.",
+    "price": 28.99,
+    "rating": 4.4,
+    "review_count": 86,
+    "stock": 14,
+    "pickup_days": 1,
+    "delivery_days": 3,
+    "occasions": [
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url": "/img/P007.png",
+    "is_sample": true
+  },
+  {
+    "id": "P008",
+    "name": "Rechargeable Trail Headlamp",
+    "category": "Outdoors",
+    "tags": [
+      "hiking"
+    ],
+    "description": "Hands-free lighting with a red-light mode.",
+    "price": 22.99,
+    "rating": 4.4,
+    "review_count": 86,
+    "stock": 14,
+    "pickup_days": 1,
+    "delivery_days": 3,
+    "occasions": [
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url": "/img/P008.png",
+    "is_sample": true
+  },
+  {
+    "id": "P009",
+    "name": "Fujifilm Instax Mini 12 Instant Camera",
+    "category": "Electronics",
+    "tags": [
+      "photography"
+    ],
+    "description": "Instant camera with auto exposure and a close-up mode.",
+    "price": 79.99,
+    "rating": 4.4,
+    "review_count": 86,
+    "stock": 14,
+    "pickup_days": 1,
+    "delivery_days": 3,
+    "occasions": [
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url": "/img/P009.png",
+    "is_sample": true
+  },
+  {
+    "id": "P044",
+    "name": "Compact Camera Tripod",
+    "category": "Electronics",
+    "tags": [
+      "photography"
+    ],
+    "description": "Tabletop tripod with a standard camera mount.",
+    "price": 21.99,
+    "rating": 4.4,
+    "review_count": 86,
+    "stock": 14,
+    "pickup_days": 1,
+    "delivery_days": 3,
+    "occasions": [
+      "graduation",
+      "birthday",
+      "holiday"
+    ],
+    "image_url": "/img/P044.png",
+    "is_sample": true
+  }
+]

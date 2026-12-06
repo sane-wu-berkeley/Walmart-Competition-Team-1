@@ -1,0 +1,36 @@
+{
+  "recipient_id": "R1",
+  "demo_today": "2026-12-10",
+  "need_by": "2026-12-18",
+  "budget": 50,
+  "eligible_under_budget": [
+    "P001",
+    "P002",
+    "P003",
+    "P004",
+    "P005",
+    "P006",
+    "P007",
+    "P008"
+  ],
+  "strong_match_over_budget": [
+    "P009",
+    "P010",
+    "P011"
+  ],
+  "out_of_stock": [
+    "P012",
+    "P013"
+  ],
+  "arrives_after_need_by": [
+    "P014",
+    "P015"
+  ],
+  "previously_gifted": [
+    "P044"
+  ],
+  "assortment_gap": {
+    "link_id": "L5",
+    "acceptable_product_ids": []
+  }
+}

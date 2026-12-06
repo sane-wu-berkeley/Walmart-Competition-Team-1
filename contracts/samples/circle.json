@@ -1,0 +1,128 @@
+{
+  "circle_id": "C1",
+  "name": "Lee Family",
+  "giver": {
+    "id": "U1",
+    "name": "Jordan"
+  },
+  "recipients": [
+    {
+      "id": "R1",
+      "name": "Maya",
+      "relationship": "niece",
+      "age_range": "18-24",
+      "sharing_enabled": true,
+      "sources_enabled": {
+        "manual": true,
+        "wishes_links": true,
+        "social": true
+      },
+      "wishes": [
+        {
+          "id": "W1",
+          "text": "I want to get back into film photography",
+          "created": "2026-11-20"
+        }
+      ],
+      "links": [
+        {
+          "id": "L1",
+          "url": "https://www.bestbuy.com/product/fujifilm-instax-mini-12-instant-film-camera-clay-white/J7929VCLJ2/sku/6536334",
+          "title": "Fujifilm - instax mini 12 Instant Film Camera - Clay White",
+          "description": "An easy-to-use instant camera with automatic exposure and flash control, close-up mode with parallax correction, and compatibility with Fujifilm instax mini film.",
+          "fetched": true,
+          "note": "Saw this at a party"
+        }
+      ],
+      "social": {
+        "platform": "instagram_mock",
+        "handle": "@maya.shoots",
+        "linked": true,
+        "feed_file": "contracts/samples/social_R1_5posts.json"
+      },
+      "hint_tags": [
+        {
+          "id": "T1",
+          "tag": "photography",
+          "source": "wish",
+          "source_id": "W1",
+          "evidence": "Saved wish: get back into film photography",
+          "confidence": 0.9,
+          "hidden": false
+        },
+        {
+          "id": "T2",
+          "tag": "photography",
+          "source": "link",
+          "source_id": "L1",
+          "evidence": "Linked page: Instax Mini 12 Instant Film Camera",
+          "confidence": 0.8,
+          "hidden": false
+        },
+        {
+          "id": "T3",
+          "tag": "hiking",
+          "source": "social",
+          "source_id": "instagram_mock",
+          "evidence": "1 of 5 sample posts mentions hiking trails",
+          "confidence": 0.6,
+          "hidden": false
+        },
+        {
+          "id": "T4",
+          "tag": "brand:Fujifilm",
+          "source": "manual",
+          "source_id": null,
+          "evidence": "Added by Maya",
+          "confidence": 1.0,
+          "hidden": false
+        }
+      ],
+      "occasions": [
+        {
+          "type": "graduation",
+          "date": "2026-12-18"
+        }
+      ],
+      "gift_history": [
+        {
+          "product_id": "P044",
+          "date": "2025-12-20",
+          "occasion": "holiday"
+        }
+      ],
+      "memories": [
+        {
+          "id": "M1",
+          "text": "Our road trip to Big Sur",
+          "giver_approved": true
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "name": "Sam",
+      "relationship": "nephew",
+      "age_range": "18-24",
+      "sharing_enabled": false,
+      "sources_enabled": {
+        "manual": false,
+        "wishes_links": false,
+        "social": false
+      },
+      "wishes": [],
+      "links": [],
+      "social": {
+        "platform": "instagram_mock",
+        "handle": "",
+        "linked": false,
+        "feed_file": ""
+      },
+      "hint_tags": [],
+      "occasions": [],
+      "gift_history": [],
+      "memories": []
+    }
+  ],
+  "private_selections": []
+}

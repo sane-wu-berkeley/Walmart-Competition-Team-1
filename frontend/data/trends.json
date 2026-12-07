@@ -1,0 +1,110 @@
+[
+  {
+    "topic": "air fryer",
+    "category": "Home & Kitchen",
+    "google_trends_score": 64,
+    "wikimedia_pageviews_change_pct": 25.4,
+    "trend_strength": 0.2254,
+    "corroborated": true,
+    "region": "US",
+    "window": "2026-10-07 to 2026-12-05",
+    "source_note": "US Google Trends CSV; latest 30-day mean 64/100; 30d vs prior 30d +19.69%. English Wikipedia global Pageviews (Air_fryer, all-access user traffic), fetched 2026-12-05.",
+    "illustrative": false
+  },
+  {
+    "topic": "hiking backpack",
+    "category": "Outdoors",
+    "google_trends_score": 41,
+    "wikimedia_pageviews_change_pct": -3.04,
+    "trend_strength": 0.5625,
+    "corroborated": false,
+    "region": "US",
+    "window": "2026-10-07 to 2026-12-05",
+    "source_note": "US Google Trends CSV; latest 30-day mean 41/100; 30d vs prior 30d +112.50%. English Wikipedia global Pageviews (Backpack, all-access user traffic), fetched 2026-12-05.",
+    "illustrative": false
+  },
+  {
+    "topic": "instant camera",
+    "category": "Electronics",
+    "google_trends_score": 57,
+    "wikimedia_pageviews_change_pct": -2.5,
+    "trend_strength": 0.3265,
+    "corroborated": false,
+    "region": "US",
+    "window": "2026-10-07 to 2026-12-05",
+    "source_note": "US Google Trends CSV; latest 30-day mean 57/100; 30d vs prior 30d +65.30%. English Wikipedia global Pageviews (Instant_camera, all-access user traffic), fetched 2026-12-05.",
+    "illustrative": false
+  },
+  {
+    "topic": "scented candles",
+    "category": "Home & Kitchen",
+    "google_trends_score": 60,
+    "wikimedia_pageviews_change_pct": -3.4,
+    "trend_strength": 0.1591,
+    "corroborated": false,
+    "region": "US",
+    "window": "2026-10-07 to 2026-12-05",
+    "source_note": "US Google Trends CSV; latest 30-day mean 60/100; 30d vs prior 30d +31.82%. English Wikipedia global Pageviews (Candle, all-access user traffic), fetched 2026-12-05.",
+    "illustrative": false
+  },
+  {
+    "topic": "skincare gift set",
+    "category": "Beauty",
+    "google_trends_score": 58,
+    "wikimedia_pageviews_change_pct": -4.31,
+    "trend_strength": 1,
+    "corroborated": false,
+    "region": "US",
+    "window": "2026-10-07 to 2026-12-05",
+    "source_note": "US Google Trends CSV; latest 30-day mean 58/100; 30d vs prior 30d +618.44%. English Wikipedia global Pageviews (Skin_care, all-access user traffic), fetched 2026-12-05.",
+    "illustrative": false
+  },
+  {
+    "topic": "vinyl record player",
+    "category": "Electronics",
+    "google_trends_score": 52,
+    "wikimedia_pageviews_change_pct": 2.3,
+    "trend_strength": 0.421,
+    "corroborated": true,
+    "region": "US",
+    "window": "2026-10-07 to 2026-12-05",
+    "source_note": "US Google Trends CSV; latest 30-day mean 52/100; 30d vs prior 30d +81.89%. English Wikipedia global Pageviews (Phonograph, all-access user traffic), fetched 2026-12-05.",
+    "illustrative": false
+  },
+  {
+    "topic": "watercolor painting",
+    "category": "Arts & Crafts",
+    "google_trends_score": 49,
+    "wikimedia_pageviews_change_pct": 11.49,
+    "trend_strength": 0.286,
+    "corroborated": true,
+    "region": "US",
+    "window": "2026-10-07 to 2026-12-05",
+    "source_note": "US Google Trends CSV; latest 30-day mean 49/100; 30d vs prior 30d +45.71%. English Wikipedia global Pageviews (Watercolor_painting, all-access user traffic), fetched 2026-12-05.",
+    "illustrative": false
+  },
+  {
+    "topic": "wireless earbuds",
+    "category": "Electronics",
+    "google_trends_score": 66,
+    "wikimedia_pageviews_change_pct": -2.64,
+    "trend_strength": 0.3363,
+    "corroborated": false,
+    "region": "US",
+    "window": "2026-10-07 to 2026-12-05",
+    "source_note": "US Google Trends CSV; latest 30-day mean 66/100; 30d vs prior 30d +67.26%. English Wikipedia global Pageviews (Headphones, all-access user traffic), fetched 2026-12-05.",
+    "illustrative": false
+  },
+  {
+    "topic": "yoga mat",
+    "category": "Fitness",
+    "google_trends_score": 64,
+    "wikimedia_pageviews_change_pct": 19.05,
+    "trend_strength": 0.6047,
+    "corroborated": true,
+    "region": "US",
+    "window": "2026-10-07 to 2026-12-05",
+    "source_note": "US Google Trends CSV; latest 30-day mean 64/100; 30d vs prior 30d +101.90%. English Wikipedia global Pageviews (Yoga_mat, all-access user traffic), fetched 2026-12-05.",
+    "illustrative": false
+  }
+]

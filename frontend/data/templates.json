@@ -1,0 +1,27 @@
+{
+    "reasons": {
+        "hint_match": "Matches {recipient_name}'s shared hint: {hint}",
+        "interest": "Fits an interest in {interest}",
+        "rating": "Rated {rating} by {review_count}+ shoppers",
+        "eta": "{method} ready {eta}, before {need_by}",
+        "trend": "Trending in {category} this season",
+        "wish_match": "From a wish {name} saved",
+        "link_match": "Like the {title} {name} linked",
+        "social_match": "{name} posts a lot about {interest}"
+    },
+    "notes": {
+        "graduation": {
+            "warm": "Congratulations, {recipient_name}! Wishing you happiness and success in your next chapter.",
+            "funny": "Congratulations, {recipient_name}! Time to trade homework for new adventures."
+        },
+        "birthday": {
+            "warm": "Happy Birthday, {recipient_name}! Wishing you a wonderful day and a year filled with happiness.",
+            "funny": "Happy Birthday, {recipient_name}! Another year older, another excuse to eat more cake."
+        },
+        "holiday": {
+            "warm": "Happy Holidays, {recipient_name}! Wishing you a season filled with warmth and joy.",
+            "funny": "Happy Holidays, {recipient_name}! May your days be merry and your snacks be unlimited."
+        }
+    },
+    "memory_sentence": "Thinking of this special memory we share: {memory}."
+}

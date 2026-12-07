@@ -1,0 +1,178 @@
+{
+  "recipient_id": "R1",
+  "platform": "instagram_mock",
+  "handle": "@maya.shoots",
+  "synthetic": true,
+  "posts": [
+    {
+      "id": "post_01",
+      "date": "2026-10-02",
+      "caption": "The first roll of 35mm film came back today. The fog looked better than I remembered.",
+      "hashtags": [
+        "filmphotography",
+        "35mm"
+      ]
+    },
+    {
+      "id": "post_02",
+      "date": "2026-10-06",
+      "caption": "Found a quiet desk on the third floor before class.",
+      "hashtags": [
+        "campus"
+      ]
+    },
+    {
+      "id": "post_03",
+      "date": "2026-10-09",
+      "caption": "Took the ridge trail before the wind picked up. The last mile was all uphill.",
+      "hashtags": [
+        "hiking",
+        "trail"
+      ]
+    },
+    {
+      "id": "post_04",
+      "date": "2026-10-12",
+      "caption": "Dumplings with the roommates after a long Tuesday.",
+      "hashtags": [
+        "food"
+      ]
+    },
+    {
+      "id": "post_05",
+      "date": "2026-10-16",
+      "caption": "Used the Instax at the flea market and gave away most of the prints.",
+      "hashtags": [
+        "filmphotography",
+        "instax"
+      ]
+    },
+    {
+      "id": "post_06",
+      "date": "2026-10-20",
+      "caption": "Three birthdays and one very crowded dinner table.",
+      "hashtags": [
+        "friends"
+      ]
+    },
+    {
+      "id": "post_07",
+      "date": "2026-10-25",
+      "caption": "The creek trail was muddy, but the overlook was worth it.",
+      "hashtags": [
+        "hiking",
+        "trail"
+      ]
+    },
+    {
+      "id": "post_08",
+      "date": "2026-10-30",
+      "caption": "Submitted the group assignment right before the library closed.",
+      "hashtags": [
+        "school"
+      ]
+    },
+    {
+      "id": "post_09",
+      "date": "2026-11-03",
+      "caption": "Trying black-and-white 35mm film on the bus ride home.",
+      "hashtags": [
+        "filmphotography",
+        "35mm"
+      ]
+    },
+    {
+      "id": "post_10",
+      "date": "2026-11-07",
+      "caption": "Split a huge bowl of noodles after class.",
+      "hashtags": [
+        "food"
+      ]
+    },
+    {
+      "id": "post_11",
+      "date": "2026-11-11",
+      "caption": "Packed an extra layer for the summit hike and actually needed it.",
+      "hashtags": [
+        "hiking",
+        "trail"
+      ]
+    },
+    {
+      "id": "post_12",
+      "date": "2026-11-15",
+      "caption": "Sunday picnic with the old roomies.",
+      "hashtags": [
+        "friends"
+      ]
+    },
+    {
+      "id": "post_13",
+      "date": "2026-11-19",
+      "caption": "Practiced loading a roll of film without touching the frames.",
+      "hashtags": [
+        "filmphotography",
+        "film"
+      ]
+    },
+    {
+      "id": "post_14",
+      "date": "2026-11-23",
+      "caption": "Finally booked the cap and gown pickup.",
+      "hashtags": [
+        "school"
+      ]
+    },
+    {
+      "id": "post_15",
+      "date": "2026-11-26",
+      "caption": "There were more pies than people at dinner.",
+      "hashtags": [
+        "food"
+      ]
+    },
+    {
+      "id": "post_16",
+      "date": "2026-11-29",
+      "caption": "Picked up the latest negatives. The corner-store neon came out surprisingly sharp.",
+      "hashtags": [
+        "filmphotography",
+        "35mm"
+      ]
+    },
+    {
+      "id": "post_17",
+      "date": "2026-12-01",
+      "caption": "Short trail loop before finals. No one else at the viewpoint.",
+      "hashtags": [
+        "hiking",
+        "trail"
+      ]
+    },
+    {
+      "id": "post_18",
+      "date": "2026-12-03",
+      "caption": "Last group presentation is in the bag.",
+      "hashtags": [
+        "school"
+      ]
+    },
+    {
+      "id": "post_19",
+      "date": "2026-12-06",
+      "caption": "Slipped a few Instax photos into handwritten cards.",
+      "hashtags": [
+        "filmphotography",
+        "instax"
+      ]
+    },
+    {
+      "id": "post_20",
+      "date": "2026-12-08",
+      "caption": "Everyone brought a snack to our end-of-term get-together.",
+      "hashtags": [
+        "friends"
+      ]
+    }
+  ]
+}

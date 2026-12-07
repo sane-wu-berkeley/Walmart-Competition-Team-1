@@ -18,11 +18,13 @@ Open **http://127.0.0.1:5174**. Mock preferences and Python API state are indepe
 
 ## Four-minute walkthrough
 
-1. **0:00–0:40** · As Jordan on **Find a gift**, use Maya, Graduation, $50, Dec 18 and photography. Click **Find 3 gifts**, then **Under $35**. Check the budget field and refreshed prices.
-2. **0:40–1:30** · Switch to **Maya recipient**. Save “I would love a camera for film photography.” Paste the [Instax film sample URL](https://www.bhphotovideo.com/c/product/1171821-REG/fujifilm_16437396_instax_mini_film_twin.html) and enter a new note. The URL is seeded, so this updates the saved link. Click **Unlink**, **Connect**, then **Connect demo account**. Click **My Circle** and **Find 3 gifts** to show the shared hints and wish-based explanation.
-3. **1:30–2:15** · Back on Maya's Hint Board, turn off **Social interests**, then **Share hints with my Circle**. Return to **My Circle** and refresh the picks. Maya's personalization disappears. Click **Sam** and run the same search to show his sharing-off state. Return to Maya's Hint Board, restore global sharing, then click **My Circle**.
-4. **2:15–3:00** · Open the saved **Fujifilm Instax Mini 12** link to show the $79.99 match and explicit budget change button. Go **Back to gifts** to keep $35. Open the **Paterson Developing Tank** link to show the assortment gap, then return to gifts.
-5. **3:00–4:00** · Click **Find 3 gifts**, choose **Mini Instant Film Twin Pack ($19.99)**, select a note tone and optionally tick **Add a shared memory**. Click **Use this note**, **Store pickup**, **Place order (mock)**. Show **MOCK-1001** after a fresh reset. Switch to **Maya recipient** to show the gift and order are absent. Click **Reset demo** and confirm.
+1. **0:00–0:40** · Start with **Reset demo**. As Jordan, select Maya, Graduation, $50, Dec 18, and photography. Click **Find 3 gifts**, then **Under $35**.
+2. **0:40–1:25** · Open **My Circle** with Maya selected. Add **Music** alongside **Photography**, keeping the $35 budget and Dec 18 deadline. Click **Find 3 gifts**. The first pick is **ISO 400 Black-and-White 35mm Film** (P002, $14.99). Point out **Using Maya’s shared hints** and the wish-based reason on the film.
+3. **1:25–2:10** · Switch to Maya and turn off **Share hints with my Circle**. Return to **My Circle** and rerun exactly the same search without changing Maya, $35, Dec 18, or the two interests. **iClever HS01 Kids Headphones** (P016, $18.99) now ranks first. Point out **Using only your answers** and the music-based reason. Turn sharing back on before continuing.
+4. **2:10–3:00** · Open the saved **Fujifilm Instax Mini 12** link and show the $79.99 match and budget-change button. Go **Back to gifts** to keep $35. Open the **Paterson Developing Tank** link and show **No close match in this assortment**.
+5. **3:00–4:00** · Return to gifts, click **Find 3 gifts**, and choose **Mini Instant Film Twin Pack** ($19.99). Choose a note tone, optionally add the Big Sur memory, then click **Use this note → Store pickup → Place order (mock)**. Show **Pickup ready Dec 11** and **MOCK-1001**. Switch back to Maya to show the order is private. Finish with **Reset demo**.
+
+For a separate link-note check, paste the [cached Instax film URL](https://www.bhphotovideo.com/c/product/1171821-REG/fujifilm_16437396_instax_mini_film_twin.html) on Maya's Hint Board, enter “I also like hiking,” and click **Add link**. Save the same URL with an empty note to remove its note-only hiking tag while keeping the page-supported photography tag.
 
 ## Day 2 HTTP sample
 
@@ -36,7 +38,7 @@ Observed response: `eligible_count: 83`, `matching_count: 6`, `active_hint_count
 
 ## Verification
 
-The frontend suite passed 16 tests and the Python HTTP suite passed 6 tests. The full Playwright walkthrough passed in Microsoft Edge, including Python network responses for recommendations, sharing and checkout, order `MOCK-1001`, recipient privacy, reset, and a simulated HTTP 503. The standalone Mock browser check rendered three cards with zero API requests.
+The frontend suite passed 16 tests and the Python HTTP suite passed 8 tests. The full Playwright walkthrough passed in Microsoft Edge, including Python network responses for recommendations, sharing and checkout, order `MOCK-1001`, recipient privacy, reset, a lost checkout response retried with the same request ID, and a simulated HTTP 503. The standalone Mock browser check rendered three cards with zero API requests.
 
 ```bash
 npm --prefix frontend test

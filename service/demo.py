@@ -53,8 +53,15 @@ def boolean(value, label):
 def visible_links(recipient):
     if not recipient["sharing_enabled"] or not recipient["sources_enabled"]["wishes_links"]:
         return []
-    hidden = {h["source_id"] for h in recipient["hint_tags"] if h["source"] == "link" and h["hidden"]}
+    hidden = {
+        h["source_id"] for h in recipient["hint_tags"]
+        if h["source"] == "link" and (h["hidden"] or h.get("deleted"))
+    }
     return [link for link in recipient["links"] if link["id"] not in hidden]
+
+
+def public_link(link):
+    return {key: link[key] for key in ("id", "url", "title", "description", "note", "fetched")}
 
 
 def visible_hints(recipient):
@@ -92,7 +99,7 @@ def project_giver(recipient):
             {**hint, "evidence": "From a saved wish"} if hint["source"] == "wish" else hint
             for hint in visible_hints(recipient)
         ],
-        links=visible_links(recipient),
+        links=[public_link(link) for link in visible_links(recipient)],
         memories=approved_memories(recipient),
     )
     return result
@@ -101,8 +108,10 @@ def project_giver(recipient):
 def project_recipient(recipient):
     result = {key: recipient[key] for key in (
         "id", "name", "relationship", "age_range", "sharing_enabled",
-        "sources_enabled", "wishes", "links", "hint_tags",
+        "sources_enabled", "wishes",
     )}
+    result["links"] = [public_link(link) for link in recipient["links"]]
+    result["hint_tags"] = [hint for hint in recipient["hint_tags"] if not hint.get("deleted")]
     result["social"] = {key: recipient["social"][key] for key in ("platform", "handle", "linked")}
     return result
 
@@ -123,6 +132,7 @@ class Demo:
     def reset(self):
         self.circle = deepcopy(self.seed)
         self.orders = []
+        self.checkout_requests = {}
         self.gaps = set()
         return self.bootstrap()
 
@@ -190,9 +200,43 @@ class Demo:
             self.add_tags(recipient, value, "wish", wish_id)
         return {}
 
+    def refresh_link_tags(self, recipient, link):
+        link_id = link["id"]
+        page = f'{link["title"]}\n{link["description"]}'
+        page_hints = {
+            hint["tag"]: hint
+            for hint in read_hints(page, "link", link_id, self.reader_interests)
+        } if link["fetched"] else {}
+        note_hints = {
+            hint["tag"]: hint
+            for hint in read_hints(link["note"], "link", link_id, self.reader_interests)
+        }
+        existing = {
+            hint["tag"]: hint for hint in recipient["hint_tags"]
+            if hint["source"] == "link" and hint["source_id"] == link_id
+        }
+        preferences = link.get("_hint_preferences", {})
+        refreshed = []
+        for tag in dict.fromkeys([*page_hints, *note_hints]):
+            hint = page_hints.get(tag) or {**note_hints[tag], "evidence": "From a saved link note"}
+            previous = existing.get(tag)
+            preference = preferences.get(tag)
+            hint.update(
+                id=previous["id"] if previous else uuid4().hex,
+                hidden=preference == "hide",
+                supported_by=[source for source, hints in (("page", page_hints), ("note", note_hints)) if tag in hints],
+            )
+            if preference == "delete":
+                hint["deleted"] = True
+            refreshed.append(hint)
+        recipient["hint_tags"] = [
+            hint for hint in recipient["hint_tags"]
+            if not (hint["source"] == "link" and hint["source_id"] == link_id)
+        ] + refreshed
+
     def add_link(self, recipient, body):
         value = text(body.get("url"), "Link", 4000)
-        note = text(body.get("note", ""), "Link note", 300)
+        note = text(body["note"], "Link note", 300) if "note" in body else None
         try:
             url = urlsplit(value)
         except ValueError:
@@ -203,13 +247,13 @@ class Demo:
         if link is None:
             metadata = self.link_cache.get(value)
             link = {"id": f"L-{uuid4().hex}", "url": value, "title": url.hostname,
-                    "description": "", **(metadata or {}), "note": note, "fetched": metadata is not None}
+                    "description": "", **(metadata or {}), "note": note or "", "fetched": metadata is not None}
             recipient["links"].append(link)
-            if metadata:
-                self.add_tags(recipient, f'{link["title"]}\n{link["description"]}\n{note}', "link", link["id"])
-        elif note:
+            self.refresh_link_tags(recipient, link)
+        elif note is not None:
             link["note"] = note
-        return {"link": link, "cached": link["fetched"]}
+            self.refresh_link_tags(recipient, link)
+        return {"link": public_link(link), "cached": link["fetched"]}
 
     def sharing(self, recipient, body):
         key = choice(body.get("key"), ("sharing_enabled", "manual", "wishes_links", "social"), "sharing preference")
@@ -223,17 +267,23 @@ class Demo:
     def tag(self, recipient, body):
         action = choice(body.get("action"), ("hide", "show", "delete"), "hint action")
         hints = recipient["hint_tags"]
-        hint = next((h for h in hints if h["id"] == body.get("tag_id")), None)
+        hint = next((h for h in hints if h["id"] == body.get("tag_id") and not h.get("deleted")), None)
         if hint is None:
             raise ApiError("Hint not found.", 404)
+        source, source_id = hint["source"], hint["source_id"]
+        if source == "link":
+            link = next(link for link in recipient["links"] if link["id"] == source_id)
+            link.setdefault("_hint_preferences", {})[hint["tag"]] = action
+            hint["hidden"] = action == "hide"
+            if action == "delete":
+                hint["deleted"] = True
+            return {}
         if action != "delete":
             hint["hidden"] = action == "hide"
             return {}
         hints.remove(hint)
-        source, source_id = hint["source"], hint["source_id"]
-        collection = {"wish": "wishes", "link": "links"}.get(source)
-        if collection and not any(h["source"] == source and h["source_id"] == source_id for h in hints):
-            recipient[collection] = [item for item in recipient[collection] if item["id"] != source_id]
+        if source == "wish" and not any(h["source"] == source and h["source_id"] == source_id for h in hints):
+            recipient["wishes"] = [wish for wish in recipient["wishes"] if wish["id"] != source_id]
         return {}
 
     def connect(self, recipient, body):
@@ -268,7 +318,7 @@ class Demo:
             history = {gift["product_id"] for gift in gift_history(recipient)}
             match["previously_gifted"] = product["id"] in history
             match["options"] = ranking.options(product, request, self.today)
-        return {"link": link, "match": match, "gap_logged": gap, "metadata_available": link["fetched"]}
+        return {"link": public_link(link), "match": match, "gap_logged": gap, "metadata_available": link["fetched"]}
 
     def note(self, body):
         mode = choice(body.get("mode", "quick"), MODES, "search mode")
@@ -288,6 +338,17 @@ class Demo:
         return draft
 
     def checkout(self, body):
+        request_id = None
+        if "request_id" in body:
+            request_id = text(body["request_id"], "Checkout request ID", 100)
+            if not request_id:
+                raise ApiError("Provide a checkout request ID.")
+            previous = self.checkout_requests.get(request_id)
+            if previous:
+                original, order = previous
+                if body != original:
+                    raise ApiError("This checkout request ID already belongs to a different order.", 409)
+                return order
         request, recipient = self.request(body.get("request"))
         product = self.products.get(text(body.get("product_id"), "Product ID", 100))
         history = {gift["product_id"] for gift in gift_history(recipient)}
@@ -305,6 +366,8 @@ class Demo:
             "private_gift": boolean(body.get("private_gift", True), "Private gift"), "is_mock": True,
         }
         self.orders.append(order)
+        if request_id is not None:
+            self.checkout_requests[request_id] = (deepcopy(body), order)
         return order
 
 

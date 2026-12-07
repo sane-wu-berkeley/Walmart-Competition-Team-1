@@ -34,14 +34,14 @@ The Python API runs with `python3 -m service.demo` from the repository root. Suc
 | POST `/api/social/connection` | `{recipient_id, connected: boolean}` | `{recipient}` |
 | POST `/api/link-match` | `{recipient_id, link_id, request: CommonRequest}` | `{link, match, gap_logged, metadata_available}` |
 | POST `/api/notes` | `{mode, recipient_id, recipient_name, occasion, tone, include_memory}` | `{note: string, source: "template"}` |
-| POST `/api/checkout` | `{product_id, request: CommonRequest, fulfillment: "pickup", note, private_gift}` | Order response below |
+| POST `/api/checkout` | `{product_id, request: CommonRequest, fulfillment: "pickup", note, private_gift, request_id?}` | Order response below |
 | POST `/api/demo/reset` | `{}` | Bootstrap response |
 
 The `circle` retains the supplied `circle_id`, `name`, `giver`, `recipients` structure. Recipient hint records retain `id`, `tag`, `source`, `source_id`, `evidence`, `confidence`, `hidden`. Giver projections omit raw wish text, social posts, hidden tags and hidden-link metadata. They include enabled sources and approved memories if global sharing is on. Recipient bootstrap returns only Maya/R1 and her own Hint Board data. Private selections and orders are excluded from both bootstrap projections.
 
 Recipient writes require `X-Demo-Actor: recipient` and `recipient_id: R1`. Giver shopping routes accept the default actor or `X-Demo-Actor: giver`. Bootstrap takes the actor from its query parameter. These caller-controlled roles support a local, single-session demo. Production access requires authentication and identity-based authorization.
 
-The backend fixes `demo_today` to the repository fixture and ignores any client-supplied demo date. Requests share in-memory state until reset or process restart. Re-saving an existing URL updates its note when a note is supplied. Repeating the same social connection preserves the existing tag and sharing preferences; unlinking clears derived tags and reconnecting rebuilds them from the synthetic feed.
+The backend fixes `demo_today` to the repository fixture and ignores any client-supplied demo date. Requests share in-memory state until reset or process restart. Re-saving an existing URL with an omitted `note` leaves it unchanged. An explicit empty string clears it. Link hints report `supported_by` as page, note, or both. A hidden or deleted hint cannot be republished by editing a note. While content still supports a hidden or deleted hint, the link and its hints are withheld from givers. The recipient can still edit the saved link. Repeating the same social connection preserves the existing tag and sharing preferences; unlinking clears derived tags and reconnecting rebuilds them from the synthetic feed.
 
 ## Recommendation response
 
@@ -80,4 +80,4 @@ Order response:
 {"id":"MOCK-1001","product":{},"recipient_name":"Maya","fulfillment":{"method":"pickup","eta":"2026-12-11"},"note":"Congratulations, Maya!","private_gift":true,"is_mock":true}
 ```
 
-`product` is the full supplied product object. Checkout rechecks stock, price versus budget, prior-gift policy and the requested fulfillment deadline. Production should add a real idempotency key and recheck authoritative prices/availability. This version intentionally performs no real payment, delivery booking, account linking or invitation sending.
+`product` is the full supplied product object. Checkout rechecks stock, price versus budget, prior-gift policy and the requested fulfillment deadline. The optional `request_id` binds a successful request body to its original mock order until Demo Reset. Retrying the same body returns that order. Reusing the ID with a different body returns HTTP 409. Production checkout would require durable idempotency and authoritative prices and availability. This version intentionally performs no real payment, delivery booking, account linking or invitation sending.

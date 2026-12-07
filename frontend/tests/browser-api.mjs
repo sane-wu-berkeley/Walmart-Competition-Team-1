@@ -70,18 +70,29 @@ try {
   await page.getByLabel('Your wish').fill('I would love a camera for film photography.');
   await api('wishes', () => button('Save wish').click());
   await visible(page.getByText('Saved wish: I would love a camera for film photography.', { exact: true }));
-  await page.getByLabel('Product link').fill('https://www.bhphotovideo.com/c/product/1171821-REG/fujifilm_16437396_instax_mini_film_twin.html');
-  await page.getByLabel('A little context').fill('For graduation snapshots');
-  const link = await api('links', () => button('Add link').click());
-  assert(link.body.cached);
-  assert.equal(link.body.link.note, 'For graduation snapshots');
+  const cachedUrl = 'https://www.bhphotovideo.com/c/product/1171821-REG/fujifilm_16437396_instax_mini_film_twin.html';
+  async function saveLinkNote(note) {
+    await page.getByLabel('Product link').fill(cachedUrl);
+    await page.getByLabel('A little context').fill(note);
+    const { body } = await api('links', () => button('Add link').click());
+    assert.equal(body.link.note, note);
+    assert(body.cached);
+    return body.recipient.hint_tags.filter(hint => hint.source_id === body.link.id);
+  }
+  const edited = await saveLinkNote('I also like hiking');
+  assert.deepEqual(edited.find(hint => hint.tag === 'hiking').supported_by, ['note']);
+  const cleared = await saveLinkNote('');
+  assert(!cleared.some(hint => hint.tag === 'hiking'));
+  assert.deepEqual(cleared.find(hint => hint.tag === 'photography').supported_by, ['page']);
   await api('social/connection', () => button('Unlink').click());
   await button('Connect').click();
   const social = await api('social/connection', () => button('Connect demo account').click());
   assert(social.body.recipient.hint_tags.some(h => h.source === 'social'));
 
   await action('circle').click();
+  await button('music').click();
   const shared = await findGifts();
+  assert.equal(shared.body.picks[0].product.id, 'P002');
   assert(shared.body.active_hint_count > 0);
   await visible(page.getByText('From a wish Maya saved', { exact: true }).first());
 
@@ -95,6 +106,9 @@ try {
   await switchSharing('sharing_enabled');
   await action('circle').click();
   const mayaOff = await findGifts();
+  assert.deepEqual(mayaOff.request, socialOff.request);
+  assert.equal(socialOff.body.picks[0].product.id, 'P002');
+  assert.equal(mayaOff.body.picks[0].product.id, 'P016');
   assert.equal(mayaOff.body.active_hint_count, 0);
   assert.equal(await page.locator('.shared-tags').count(), 0);
   assert.equal(await page.getByText('From a wish Maya saved', { exact: true }).count(), 0);
@@ -129,7 +143,22 @@ try {
   assert.match(memory.body.note, /Big Sur/);
   await button('Use this note').click();
   await page.getByText('Store pickup', { exact: true }).click();
+  let pendingRoute;
+  let firstCheckout;
+  await page.route('**/api/checkout', async route => {
+    pendingRoute = route;
+    firstCheckout = route.request().postDataJSON();
+    const accepted = await route.fetch();
+    assert.equal((await accepted.json()).id, 'MOCK-1001');
+    // Hold the response after Python has accepted the order.
+  }, { times: 1 });
+  await button('Place order (mock)').click();
+  await page.getByText('The backend took too long. Please try again.', { exact: true })
+    .waitFor({ state: 'visible', timeout: 18000 });
+  assert(firstCheckout.request_id);
+  await pendingRoute.abort().catch(() => {});
   const order = await api('checkout', () => button('Place order (mock)').click());
+  assert.equal(order.request.request_id, firstCheckout.request_id);
   assert.equal(order.request.request.budget, 35);
   assert.equal(order.body.fulfillment.method, 'pickup');
   assert.equal(order.body.id, 'MOCK-1001');

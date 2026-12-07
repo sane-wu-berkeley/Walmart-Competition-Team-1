@@ -150,9 +150,56 @@ class DemoHttpTests(unittest.TestCase):
             self.assertEqual(any(h["id"] == "T2" for h in giver["hint_tags"]), action == "show")
         relink = self.mutate("links", {"url": camera["link"]["url"]})
         self.assertTrue(relink["cached"])
-        self.assertTrue(any(h["source_id"] == relink["link"]["id"] for h in relink["recipient"]["hint_tags"]))
+        self.assertEqual(relink["link"]["id"], "L1")
+        self.assertFalse(any(h["id"] == "T2" for h in relink["recipient"]["hint_tags"]))
+        match("L1", status=404)
         self.sharing("sharing_enabled", False)
         match(gap_id, status=404)
+
+    def test_edit_link_note_recalculates_support_and_preserves_privacy(self):
+        url = load("circle")["recipients"][0]["links"][2]["url"]
+        link_id = "L3"
+
+        def tags(recipient):
+            return {h["tag"]: h for h in recipient["hint_tags"] if h["source_id"] == link_id}
+
+        def giver():
+            return self.call("bootstrap")["circle"]["recipients"][0]
+
+        def edit(note):
+            return self.mutate("links", {"url": url, "note": note})["recipient"]
+
+        saved = tags(edit("I also like hiking"))
+        self.assertEqual(saved["photography"]["supported_by"], ["page"])
+        self.assertEqual(saved["hiking"]["supported_by"], ["note"])
+        self.assertIn("hiking", tags(giver()))
+        self.assertIn("hiking", tags(self.mutate("links", {"url": url})["recipient"]))
+        cleared = edit("")
+        self.assertEqual(next(link for link in cleared["links"] if link["id"] == link_id)["note"], "")
+        self.assertEqual(tags(cleared)["photography"]["id"], saved["photography"]["id"])
+        self.assertNotIn("hiking", tags(giver()))
+        self.assertIn("photography", tags(giver()))
+
+        both = tags(edit("I also like hiking and photography"))
+        self.assertEqual(both["photography"]["supported_by"], ["page", "note"])
+        self.mutate("hints", {"tag_id": both["hiking"]["id"], "action": "hide"}, "PATCH")
+        self.assertTrue(tags(edit("I also like hiking"))["hiking"]["hidden"])
+        self.assertNotIn(link_id, [link["id"] for link in giver()["links"]])
+        self.assertNotIn("hiking", tags(edit("")))
+        hidden_again = tags(edit("I also like hiking"))["hiking"]
+        self.assertTrue(hidden_again["hidden"])
+        self.mutate("hints", {"tag_id": hidden_again["id"], "action": "show"}, "PATCH")
+        self.assertIn("hiking", tags(giver()))
+
+        self.mutate("hints", {"tag_id": hidden_again["id"], "action": "delete"}, "PATCH")
+        edit("")
+        final = edit("I also like hiking")
+        self.assertNotIn("hiking", tags(final))
+        self.assertNotIn(link_id, [link["id"] for link in giver()["links"]])
+        self.assertNotIn("I also like hiking", json.dumps(giver()))
+        self.assertNotIn("_hint_preferences", json.dumps(final))
+        edit("")
+        self.assertIn("photography", tags(giver()))
 
     def test_notes_require_opt_in_and_approval(self):
         body = {"mode": "circle", "recipient_id": "R1", "occasion": "graduation"}
@@ -171,6 +218,20 @@ class DemoHttpTests(unittest.TestCase):
         with self.server.state_lock:
             self.server.demo.recipient("R1")["memories"][0]["giver_approved"] = False
         self.assertNotIn("Big Sur", self.call("notes", {**body, "include_memory": True})["note"])
+
+    def test_checkout_retry_reuses_original_order(self):
+        body = {
+            "request_id": "test-checkout-1", "request": {**self.request, "budget": 35},
+            "product_id": "P005", "fulfillment": "pickup", "note": "Congrats!",
+        }
+        first = self.call("checkout", body)
+        self.assertEqual(self.call("checkout", body), first)
+        self.call("checkout", {**body, "note": "Different checkout"}, status=409)
+        self.assertEqual(first["id"], "MOCK-1001")
+        self.assertEqual(self.call("checkout", {**body, "request_id": "test-checkout-2"})["id"], "MOCK-1002")
+        self.assertEqual(len(self.server.demo.orders), 2)
+        self.call("demo/reset", {})
+        self.assertEqual(self.call("checkout", {**body, "note": "After reset"})["note"], "After reset")
 
     def test_checkout_revalidation_private_and_reset(self):
         body = {"request": {**self.request, "budget": 35}, "fulfillment": "pickup", "note": "Congrats!"}

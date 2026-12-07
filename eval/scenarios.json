@@ -1,0 +1,253 @@
+[
+  {
+    "id": "S01",
+    "request": {
+      "mode": "quick",
+      "recipient_id": null,
+      "relationship": "niece",
+      "occasion": "graduation",
+      "budget": 50,
+      "need_by": "2026-12-18",
+      "interests": [
+        "photography"
+      ]
+    },
+    "recipient_id": null,
+    "acceptable_ids": [
+      "P001",
+      "P005"
+    ]
+  },
+  {
+    "id": "S02",
+    "request": {
+      "mode": "quick",
+      "recipient_id": null,
+      "relationship": "friend",
+      "occasion": "birthday",
+      "budget": 20,
+      "need_by": "2026-12-11",
+      "interests": [
+        "music"
+      ]
+    },
+    "recipient_id": null,
+    "acceptable_ids": [
+      "P018",
+      "P025"
+    ]
+  },
+  {
+    "id": "S03",
+    "request": {
+      "mode": "quick",
+      "recipient_id": null,
+      "relationship": "brother",
+      "occasion": "holiday",
+      "budget": 30,
+      "need_by": "2026-12-18",
+      "interests": [
+        "hiking"
+      ]
+    },
+    "recipient_id": null,
+    "acceptable_ids": [
+      "P007",
+      "P008",
+      "P051",
+      "P052",
+      "P053"
+    ]
+  },
+  {
+    "id": "S04",
+    "request": {
+      "mode": "quick",
+      "recipient_id": null,
+      "relationship": "friend",
+      "occasion": "birthday",
+      "budget": 35,
+      "need_by": "2026-12-16",
+      "interests": [
+        "art"
+      ]
+    },
+    "recipient_id": null,
+    "acceptable_ids": [
+      "P070",
+      "P071",
+      "P072",
+      "P073"
+    ]
+  },
+  {
+    "id": "S05",
+    "request": {
+      "mode": "quick",
+      "recipient_id": null,
+      "relationship": "sister",
+      "occasion": "holiday",
+      "budget": 70,
+      "need_by": "2026-12-17",
+      "interests": [
+        "cooking"
+      ]
+    },
+    "recipient_id": null,
+    "acceptable_ids": [
+      "P079",
+      "P083",
+      "P084",
+      "P089"
+    ]
+  },
+  {
+    "id": "S06",
+    "request": {
+      "mode": "quick",
+      "recipient_id": null,
+      "relationship": "nephew",
+      "occasion": "birthday",
+      "budget": 20,
+      "need_by": "2026-12-10",
+      "interests": [
+        "gaming"
+      ]
+    },
+    "recipient_id": null,
+    "acceptable_ids": []
+  },
+  {
+    "id": "S07",
+    "request": {
+      "mode": "quick",
+      "recipient_id": null,
+      "relationship": "friend",
+      "occasion": "birthday",
+      "budget": 60,
+      "need_by": "2026-12-18",
+      "interests": [
+        "fitness"
+      ],
+      "refine_text": "under $35"
+    },
+    "recipient_id": null,
+    "acceptable_ids": [
+      "P063",
+      "P064",
+      "P065",
+      "P066",
+      "P067"
+    ]
+  },
+  {
+    "id": "S08",
+    "request": {
+      "mode": "circle",
+      "recipient_id": "R1",
+      "relationship": "niece",
+      "occasion": "graduation",
+      "budget": 50,
+      "need_by": "2026-12-18",
+      "interests": [
+        "photography"
+      ]
+    },
+    "recipient_id": "R1",
+    "acceptable_ids": [
+      "P001",
+      "P005"
+    ]
+  },
+  {
+    "id": "S09",
+    "request": {
+      "mode": "circle",
+      "recipient_id": "R1",
+      "relationship": "niece",
+      "occasion": "graduation",
+      "budget": 100,
+      "need_by": "2026-12-18",
+      "interests": [
+        "photography"
+      ]
+    },
+    "recipient_id": "R1",
+    "acceptable_ids": [
+      "P009",
+      "P001",
+      "P010"
+    ]
+  },
+  {
+    "id": "S10",
+    "request": {
+      "mode": "circle",
+      "recipient_id": "R1",
+      "relationship": "niece",
+      "occasion": "birthday",
+      "budget": 50,
+      "need_by": "2026-12-18",
+      "interests": [
+        "photography"
+      ]
+    },
+    "recipient_id": "R1",
+    "acceptable_ids": [
+      "P001",
+      "P005",
+      "P006",
+      "P007",
+      "P008",
+      "P051",
+      "P052",
+      "P053"
+    ]
+  },
+  {
+    "id": "S11",
+    "request": {
+      "mode": "circle",
+      "recipient_id": "R1",
+      "relationship": "niece",
+      "occasion": "holiday",
+      "budget": 35,
+      "need_by": "2026-12-18",
+      "interests": [
+        "hiking"
+      ]
+    },
+    "recipient_id": "R1",
+    "acceptable_ids": [
+      "P006",
+      "P007",
+      "P008",
+      "P051",
+      "P052",
+      "P053"
+    ]
+  },
+  {
+    "id": "S12",
+    "request": {
+      "mode": "circle",
+      "recipient_id": "R2",
+      "relationship": "nephew",
+      "occasion": "birthday",
+      "budget": 45,
+      "need_by": "2026-12-18",
+      "interests": [
+        "gaming"
+      ]
+    },
+    "recipient_id": "R2",
+    "acceptable_ids": [
+      "P029",
+      "P030",
+      "P031",
+      "P033",
+      "P037",
+      "P041"
+    ]
+  }
+]

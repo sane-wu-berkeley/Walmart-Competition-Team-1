@@ -1,12 +1,12 @@
 import { createApi } from './api.js';
 import { CONFIG } from './config.js';
-import { DEMO_TODAY, money, formatDate, visibleHints, fulfillmentOptions } from './core.js';
+import { DEMO_TODAY, money, formatDate } from './core.js';
 import { icon, spark, productArt } from './illustrations.js';
 
 const $ = selector => document.querySelector(selector);
 const root = $('#app');
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const initialRequest = () => ({ mode: 'quick', recipient_id: 'R1', recipient_name: '', relationship: 'niece', occasion: 'graduation', budget: 50, need_by: '2026-12-18', interests: ['photography'], fulfillment: 'either', demo_today: DEMO_TODAY });
+const initialRequest = () => ({ mode: 'quick', recipient_id: 'R1', recipient_name: 'Maya', relationship: 'niece', occasion: 'graduation', budget: 50, need_by: '2026-12-18', interests: ['photography'], fulfillment: 'either', demo_today: DEMO_TODAY });
 const s = { actor: 'giver', view: 'gift', request: initialRequest(), bootstrap: null, result: null, selected: null, note: '', tone: 'warm', memory: false,
   method: 'pickup', privateGift: true, order: null, busy: false, recommending: false, dirty: false, connectModal: false, match: null, messages: [], seq: 0 };
 let api;
@@ -22,7 +22,7 @@ function invalidate() { s.seq++; s.result = null; s.messages = []; s.dirty = fal
 async function refresh() { s.bootstrap = await api.bootstrap(s.actor); }
 function navButton(label, action, active, ico) { return `<button class="nav-item ${active ? 'active' : ''}" data-action="${action}" ${active ? 'aria-current="page"' : ''}>${icon(ico)}${label}</button>`; }
 function header() {
-  return `<header class="topbar"><div class="topbar-inner"><a href="#" class="brand" data-action="quick" aria-label="Gift Circles home"><span class="walmart-word">Walmart</span>${spark}<span class="brand-rule"></span><span class="brand-product">Gift Circles</span></a><div class="top-actions"><span class="prototype-label">Prototype</span><button class="reset-button" data-action="reset" title="Reset the sample data">${icon('refresh', 16)}<span>Reset demo</span></button></div></div></header>
+  return `<header class="topbar"><div class="topbar-inner"><a href="#" class="brand" data-action="quick" aria-label="Gift Circles home"><span class="walmart-word">Walmart</span>${spark}<span class="brand-rule"></span><span class="brand-product">Gift Circles</span></a><div class="top-actions"><span class="prototype-label">${CONFIG.mode === 'api' ? 'API demo' : 'Mock demo'}</span><button class="reset-button" data-action="reset" title="Reset the sample data">${icon('refresh', 16)}<span>Reset demo</span></button></div></div></header>
   <div class="nav-wrap"><nav class="nav-inner" aria-label="Main navigation"><div class="nav-links">${navButton('Find a gift', 'quick', s.view === 'gift' && s.request.mode === 'quick' && s.actor === 'giver', 'gift')}${navButton('My Circle', 'circle', s.view === 'gift' && s.request.mode === 'circle' && s.actor === 'giver', 'users')}${navButton('Hint board', 'hints', s.actor === 'recipient', 'heart')}</div><div class="view-switch" aria-label="Demo perspective"><button data-action="giver" class="${s.actor === 'giver' ? 'selected' : ''}"><span class="mini-avatar jordan">J</span>Jordan <span class="role">giver</span></button><button data-action="hints" class="${s.actor === 'recipient' ? 'selected' : ''}"><span class="mini-avatar maya">M</span>Maya <span class="role">recipient</span></button></div></nav></div>`;
 }
 function footer() { return `<footer class="footer"><span>${icon('lock', 14)}Thoughtful gifts. Your surprise stays yours.</span><span>Sample assortment · Simulated fulfillment · Demo date: Dec 10, 2026</span></footer>`; }
@@ -41,6 +41,7 @@ function giftView() {
   ${circle ? `<div class="circle-strip"><div class="circle-title">${icon('users')}<strong>Your Circle</strong><span class="muted">${esc(s.bootstrap.circle.name)}</span></div><div class="recipient-list">${s.bootstrap.circle.recipients.map(p => `<button class="recipient-card ${r.id === p.id ? 'selected' : ''}" data-action="recipient" data-id="${esc(p.id)}"><span class="avatar ${p.id === 'R1' ? 'maya' : 'sam'}">${esc(p.name[0])}</span><span><strong>${esc(p.name)}</strong><small>${p.sharing_enabled ? `${p.hint_tags.length} shared hints` : 'Sharing off'}</small></span>${r.id === p.id ? icon('check', 18) : ''}</button>`).join('')}</div><div class="sharing-banner ${r?.sharing_enabled ? '' : 'off'}">${icon(r?.sharing_enabled ? 'heart' : 'lock', 18)}<span>${r?.sharing_enabled ? `${esc(r.name)} is sharing ${hints.length} hints. A little inspiration, with their permission.` : `${esc(r?.name)} isn’t sharing hints. Picks use only the details you enter.`}</span></div>${hints.length ? `<div class="shared-tags">${hints.slice(0, 4).map(h => `<span title="${esc(sourceName(h.source))}">${icon(h.source === 'social' ? 'instagram' : h.source === 'link' ? 'link' : 'heart', 13)}${esc(h.tag.replace('brand:', ''))}</span>`).join('')}</div>` : ''}</div>` : ''}
   <div class="panel form-panel"><div class="section-title"><span class="step-badge">${icon('gift', 20)}</span><div><h2>Tell us a little about them</h2><p>A few details. Three thoughtful picks.</p></div></div>
   <form id="gift-form" data-form="gifts"><div class="form-grid">
+  ${circle ? '' : `<label>Recipient<input name="recipient_name" maxlength="100" value="${esc(s.request.recipient_name)}"></label>`}
   <label>Relationship<select name="relationship">${['niece', 'nephew', 'friend', 'partner', 'parent', 'sibling', 'coworker'].map(v => `<option ${s.request.relationship === v ? 'selected' : ''} value="${v}">${v[0].toUpperCase() + v.slice(1)}</option>`).join('')}</select></label>
   <label>Occasion<select name="occasion">${['graduation', 'birthday', 'holiday'].map(v => `<option ${s.request.occasion === v ? 'selected' : ''} value="${v}">${v[0].toUpperCase() + v.slice(1)}</option>`).join('')}</select></label>
   <label>Budget<div class="input-affix"><span>$</span><input type="number" name="budget" min="0.01" step="0.01" value="${esc(s.request.budget)}" required inputmode="decimal" aria-label="Budget in US dollars"></div></label>
@@ -73,14 +74,14 @@ function hintsView() {
 function backButton(label = 'Back to gifts', action = 'back-gifts') { return `<button class="back-button" data-action="${action}">${icon('back', 16)}${label}</button>`; }
 function linkView() {
   const result = s.match; if (!result) return '';
-  const p = result.match?.product; const over = p && p.price > Number(s.request.budget); const viable = p?.stock > 0 && result.match.options.length > 0;
-  return `${backButton()}${hero('FROM INSPIRATION TO A GIFT', 'Link to <span class="blue">shelf.</span>', 'A saved idea, matched against the sample assortment.')}<div class="link-match-layout"><section class="panel inspiration"><span class="eyebrow">SAVED BY ${esc(name()).toUpperCase()}</span><span class="inspiration-icon">${icon('link', 36)}</span><h2>${esc(result.link.title)}</h2><p>${esc(result.link.description)}</p><a class="source-url" href="${esc(result.link.url)}" target="_blank" rel="noopener noreferrer">${esc(new URL(result.link.url).hostname)}</a>${result.link.note ? `<blockquote>“${esc(result.link.note)}”</blockquote>` : ''}</section><section class="panel match-panel"><span class="eyebrow">${p ? 'CLOSEST SAMPLE MATCH' : 'ROOM FOR SOMETHING NEW'}</span>${p ? `<div class="match-product-image">${productArt(p)}</div><h2>${esc(p.name)}</h2><div class="match-price">${money(p.price)}</div><div class="badges"><span class="badge ${over ? 'warning' : 'green'}">${over ? `Over your ${money(s.request.budget)} budget` : 'Within your budget'}</span><span class="badge">${p.stock > 0 ? 'In stock · sample' : 'Out of stock'}</span></div><p class="muted">${viable ? `${result.match.options[0].method === 'pickup' ? 'Pickup ready' : 'Delivery arrives'} ${formatDate(result.match.options[0].eta)}` : 'No fulfillment option meets your date.'}</p><button class="primary" data-action="choose-link" ${!viable ? 'disabled' : ''}>${over ? `Set budget to ${money(p.price)} and choose` : 'Choose this gift'}</button><p class="fine-print">${over ? 'This explicitly updates your budget before selecting the item.' : 'Sample item. Price and availability are for demonstration.'}</p>` : `<div class="gap-art">${icon(result.metadata_available ? 'bag' : 'link', 64)}</div><h2>${result.metadata_available ? 'No close match in this assortment' : 'This link isn’t in the demo cache'}</h2><p>${result.metadata_available ? 'We won’t suggest an unrelated item just to fill the space. This assortment gap is recorded for this demo.' : 'Your link is saved. This prototype can read the seven preloaded product pages; it does not fetch new websites.'}</p>${result.gap_logged ? '<span class="badge green">Assortment gap noted · demo</span>' : ''}<button class="secondary" data-action="back-gifts">Explore other gifts</button>`}</section></div>`;
+  const p = result.match?.product; const over = p && p.price > Number(s.request.budget); const viable = p?.stock > 0 && !result.match.previously_gifted && result.match.options.length > 0;
+  return `${backButton()}${hero('FROM INSPIRATION TO A GIFT', 'Link to <span class="blue">shelf.</span>', 'A saved idea, matched against the sample assortment.')}<div class="link-match-layout"><section class="panel inspiration"><span class="eyebrow">SAVED BY ${esc(name()).toUpperCase()}</span><span class="inspiration-icon">${icon('link', 36)}</span><h2>${esc(result.link.title)}</h2><p>${esc(result.link.description)}</p><a class="source-url" href="${esc(result.link.url)}" target="_blank" rel="noopener noreferrer">${esc(new URL(result.link.url).hostname)}</a>${result.link.note ? `<blockquote>“${esc(result.link.note)}”</blockquote>` : ''}</section><section class="panel match-panel"><span class="eyebrow">${p ? 'CLOSEST SAMPLE MATCH' : 'ROOM FOR SOMETHING NEW'}</span>${p ? `<div class="match-product-image">${productArt(p)}</div><h2>${esc(p.name)}</h2><div class="match-price">${money(p.price)}</div><div class="badges"><span class="badge ${over ? 'warning' : 'green'}">${over ? `Over your ${money(s.request.budget)} budget` : 'Within your budget'}</span><span class="badge">${p.stock > 0 ? 'In stock · sample' : 'Out of stock'}</span></div><p class="muted">${viable ? `${result.match.options[0].method === 'pickup' ? 'Pickup ready' : 'Delivery arrives'} ${formatDate(result.match.options[0].eta)}` : result.match.previously_gifted ? 'This item was previously gifted.' : 'No fulfillment option is available for this request.'}</p><button class="primary" data-action="choose-link" ${!viable ? 'disabled' : ''}>${over ? `Set budget to ${money(p.price)} and choose` : 'Choose this gift'}</button><p class="fine-print">${over ? 'This explicitly updates your budget before selecting the item.' : 'Sample item. Price and availability are for demonstration.'}</p>` : `<div class="gap-art">${icon(result.metadata_available ? 'bag' : 'link', 64)}</div><h2>${result.metadata_available ? 'No close match in this assortment' : 'This link isn’t in the demo cache'}</h2><p>${result.metadata_available ? 'We won’t suggest an unrelated item just to fill the space. This assortment gap is recorded for this demo.' : 'Your link is saved. This prototype can read the seven preloaded product pages; it does not fetch new websites.'}</p>${result.gap_logged ? '<span class="badge green">Assortment gap noted · demo</span>' : ''}<button class="secondary" data-action="back-gifts">Explore other gifts</button>`}</section></div>`;
 }
 function progress(active) { return `<div class="checkout-progress" aria-label="Gift progress">${['Choose a gift', 'Make it personal', 'Checkout'].map((v, i) => `<span class="${i === active ? 'active' : i < active ? 'complete' : ''}">${i < active ? icon('check', 15) : `<i>${i + 1}</i>`}${v}</span>`).join('')}</div>`; }
 function orderSummary() {
   if (!s.selected) return '';
   const p = s.selected.product;
-  return `<aside class="panel order-summary"><div class="order-image">${productArt(p)}</div><p class="product-category">${esc(p.category)}</p><h2>${esc(p.name)}</h2><strong class="summary-price">${money(p.price)}</strong><div class="summary-rule"></div><dl><div><dt>For</dt><dd>${esc(name())}</dd></div><div><dt>Occasion</dt><dd>${esc(s.request.occasion)}</dd></div><div><dt>Need by</dt><dd>${formatDate(s.request.need_by)}</dd></div></dl><p class="fine-print">Illustration is a placeholder. Sample item and simulated availability.</p></aside>`;
+  return `<aside class="panel order-summary"><div class="order-image">${productArt(p)}</div><p class="product-category">${esc(p.category)}</p><h2>${esc(p.name)}</h2><strong class="summary-price">${money(p.price)}</strong><div class="summary-rule"></div><dl><div><dt>For</dt><dd>${esc(name())}</dd></div><div><dt>Budget</dt><dd>${money(s.request.budget)}</dd></div><div><dt>Occasion</dt><dd>${esc(s.request.occasion)}</dd></div><div><dt>Need by</dt><dd>${formatDate(s.request.need_by)}</dd></div></dl><p class="fine-print">Illustration is a placeholder. Sample item and simulated availability.</p></aside>`;
 }
 function noteView() {
   const memories = s.request.mode === 'circle' ? recipient()?.memories || [] : [];
@@ -88,7 +89,7 @@ function noteView() {
 }
 function checkoutView() {
   if (!s.selected) return '';
-  const options = fulfillmentOptions(s.selected.product, s.request);
+  const options = s.selected.options;
   return `${backButton('Back to gift note', 'back-note')}${progress(2)}${hero('ONE LAST LITTLE DETAIL', 'Ready to <span class="blue">make their day?</span>', 'Review your gift and try the simulated checkout.')}<div class="checkout-layout"><section class="checkout-main"><div class="panel"><div class="section-title small"><span class="step-badge pale">${icon('truck')}</span><div><h2>How would you like it?</h2><p>Only options that meet your date are shown.</p></div></div><div class="fulfillment-options">${options.map(o => `<label class="fulfillment-option ${s.method === o.method ? 'selected' : ''}"><input type="radio" name="fulfillment" value="${o.method}" ${s.method === o.method ? 'checked' : ''}><span class="fulfillment-icon">${icon(o.method === 'pickup' ? 'bag' : 'truck', 25)}</span><span><strong>${o.method === 'pickup' ? 'Store pickup' : 'Delivery'}</strong><small>${o.method === 'pickup' ? 'Ready' : 'Arrives'} ${formatDate(o.eta)} · simulated</small></span></label>`).join('')}</div></div><div class="panel private-panel">${icon('lock', 24)}<div><h2>Keep the surprise</h2><p>Private gifts stay out of the recipient’s hint board.</p></div><label class="standalone-switch"><input type="checkbox" id="private-gift" role="switch" aria-label="Private gift" ${s.privateGift ? 'checked' : ''}><span class="switch-ui"></span></label></div><div class="panel"><div class="section-title small"><span class="step-badge pale">${icon('note')}</span><div><h2>Your note</h2><p>For ${esc(name())}</p></div><button class="text-button push-right" data-action="back-note">Edit</button></div><div class="note-preview">${esc(s.note || 'No gift message added.').replaceAll('\n', '<br>')}<br><br>${esc(s.bootstrap.circle.giver.name)}</div></div><div class="checkout-action"><p>${icon('info', 16)}Demo only. No payment, charge or real order.</p><button class="primary large-button" data-action="place-order" ${s.busy ? 'disabled' : ''}>${s.busy ? '<span class="spinner small"></span> Placing…' : 'Place order (mock)'}</button></div></section>${orderSummary()}</div>`;
 }
 function confirmationView() {
@@ -118,14 +119,17 @@ async function draft() {
 }
 async function choose(product, options) {
   if (!options?.length) return toast('This gift cannot meet your date.', true);
-  s.selected = { product }; s.method = options.find(o => s.request.fulfillment === 'either' || s.request.fulfillment === o.method)?.method || options[0].method;
+  options = options.filter(o => s.request.fulfillment === 'either' || s.request.fulfillment === o.method);
+  if (!options.length) return toast('This gift cannot meet your fulfillment preference.', true);
+  s.selected = { product, options }; s.method = options[0].method;
   s.tone = 'warm'; s.memory = false; await draft(); s.view = 'note'; window.scrollTo(0, 0);
 }
 async function setPerspective(actor, view, mode = s.request.mode) {
-  invalidate(); s.actor = actor; s.view = view; s.request.mode = mode;
+  const bootstrap = await api.bootstrap(actor);
+  invalidate(); s.bootstrap = bootstrap; s.actor = actor; s.view = view; s.request.mode = mode;
   if (actor === 'recipient') s.request.recipient_id = 'R1';
-  await refresh(); if (mode === 'circle') { s.request.relationship = recipient().relationship; s.request.recipient_name = recipient().name; }
-  else s.request.recipient_name = '';
+  if (mode === 'circle') { s.request.relationship = recipient().relationship; s.request.recipient_name = recipient().name; }
+  else s.request.recipient_name = initialRequest().recipient_name;
   window.scrollTo(0, 0);
 }
 function markDirty() {
@@ -159,7 +163,7 @@ root.addEventListener('change', async e => {
     const target = key === 'sharing_enabled' ? r : r.sources_enabled;
     const previous = target[key]; target[key] = enabled;
     await run(async () => {
-      try { await api.sharing({ recipient_id: 'R1', key, enabled }); invalidate(); await refresh(); toast('Sharing preferences updated.'); }
+      try { await api.sharing({ recipient_id: 'R1', key, enabled }, s.actor); invalidate(); await refresh(); toast('Sharing preferences updated.'); }
       catch (error) { target[key] = previous; throw error; }
     });
   } else if (e.target.id === 'memory-check') { s.memory = e.target.checked; await run(draft); }
@@ -171,8 +175,8 @@ root.addEventListener('submit', async e => {
   const form = e.target.closest('form'); if (!form) return; e.preventDefault(); const data = Object.fromEntries(new FormData(form));
   if (form.dataset.form === 'gifts') { Object.assign(s.request, data, { budget: Number(data.budget) }); await getPicks(); }
   if (form.dataset.form === 'chat') await refine(data.message);
-  if (form.dataset.form === 'wish') await run(async () => { const result = await api.saveWish({ recipient_id: 'R1', text: data.text }); invalidate(); await refresh(); toast(result.recipient.hint_tags.some(h => h.evidence.includes(data.text)) ? 'Wish saved. Your tags are ready.' : 'Wish saved. No recognized interest tags yet.'); });
-  if (form.dataset.form === 'link') await run(async () => { const result = await api.addLink({ recipient_id: 'R1', ...data }); invalidate(); await refresh(); toast(result.cached ? 'Link saved and interest tags updated.' : 'Link saved. This URL is outside the demo’s saved page cache.'); });
+  if (form.dataset.form === 'wish') await run(async () => { const result = await api.saveWish({ recipient_id: 'R1', text: data.text }, s.actor); invalidate(); await refresh(); toast(result.recipient.hint_tags.some(h => h.evidence.includes(data.text)) ? 'Wish saved. Your tags are ready.' : 'Wish saved. No recognized interest tags yet.'); });
+  if (form.dataset.form === 'link') await run(async () => { const result = await api.addLink({ recipient_id: 'R1', ...data }, s.actor); invalidate(); await refresh(); toast(result.cached ? 'Cached link saved.' : 'Link saved. This URL is outside the demo’s saved page cache.'); });
 });
 root.addEventListener('click', async e => {
   const button = e.target.closest('[data-action]'); if (!button || button.disabled) return;
@@ -190,13 +194,13 @@ root.addEventListener('click', async e => {
   if (action === 'refine') return refine(button.dataset.value);
   if (action === 'choose') { if (s.dirty) return; const pick = s.result?.picks.find(p => p.product.id === button.dataset.id); if (pick) return run(() => choose(pick.product, pick.options)); }
   if (action === 'match-link') return run(async () => { s.match = await api.match({ recipient_id: s.request.recipient_id, link_id: button.dataset.id, request: s.request }); s.view = 'link'; window.scrollTo(0, 0); });
-  if (action === 'choose-link' && s.match?.match) return run(async () => { const p = s.match.match.product; if (p.price > Number(s.request.budget)) { s.request.budget = p.price; s.dirty = !!s.result; } await choose(p, fulfillmentOptions(p, s.request)); });
+  if (action === 'choose-link' && s.match?.match) return run(async () => { const p = s.match.match.product; if (p.price > Number(s.request.budget)) { s.request.budget = p.price; s.dirty = !!s.result; } await choose(p, s.match.match.options); });
   if (action === 'back-gifts') { s.view = 'gift'; s.selected = null; s.order = null; s.note = ''; render(); window.scrollTo(0, 0); return; }
-  if (action === 'tag') return run(async () => { await api.tag({ recipient_id: 'R1', tag_id: button.dataset.id, action: button.dataset.value }); invalidate(); await refresh(); toast('Interest tag updated.'); });
-  if (action === 'unlink') return run(async () => { await api.connect({ recipient_id: 'R1', connected: false }); invalidate(); await refresh(); toast('Demo account unlinked. Social hints removed.'); });
+  if (action === 'tag') return run(async () => { await api.tag({ recipient_id: 'R1', tag_id: button.dataset.id, action: button.dataset.value }, s.actor); invalidate(); await refresh(); toast('Interest tag updated.'); });
+  if (action === 'unlink') return run(async () => { await api.connect({ recipient_id: 'R1', connected: false }, s.actor); invalidate(); await refresh(); toast('Demo account unlinked. Social hints removed.'); });
   if (action === 'open-connect') { s.connectModal = true; render(); return; }
   if (action === 'close-connect' || action === 'close-modal-backdrop' && e.target === button) { s.connectModal = false; render(); $('.account-row button')?.focus(); return; }
-  if (action === 'confirm-connect') return run(async () => { await api.connect({ recipient_id: 'R1', connected: true }); invalidate(); s.connectModal = false; await refresh(); toast('Demo account connected. Only interest tags are shared.'); });
+  if (action === 'confirm-connect') return run(async () => { await api.connect({ recipient_id: 'R1', connected: true }, s.actor); invalidate(); s.connectModal = false; await refresh(); toast('Demo account connected. Only interest tags are shared.'); });
   if (action === 'tone') { s.tone = button.dataset.value; return run(draft); }
   if (action === 'regenerate') return run(draft);
   if (action === 'to-checkout') { s.view = 'checkout'; render(); window.scrollTo(0, 0); return; }

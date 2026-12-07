@@ -8,13 +8,17 @@ BRANDS = [
 ]
 
 
+def _normalized(text: str) -> str:
+    return " " + " ".join(re.findall(r"\b\w+\b", text.casefold())) + " "
+
+
 def read_hints(text: str, source: str, source_id: str,
                interests: dict) -> list[dict]:
 
     if source not in ("wish", "link"):
         return []
 
-    words = set(re.findall(r"\b\w+\b", text.lower()))
+    normalized = _normalized(text)
     tags = []
 
     confidence = 0.9 if source == "wish" else 0.8
@@ -25,11 +29,11 @@ def read_hints(text: str, source: str, source_id: str,
         evidence = f"Linked page: {text.splitlines()[0]}" if text.strip() else ""
 
     for interest, synonyms in interests.items():
-        if any(word.lower() in words for word in synonyms):
+        if any(_normalized(term) in normalized for term in synonyms):
             tags.append(interest)
 
     for brand in BRANDS:
-        if brand.lower() in words:
+        if _normalized(brand) in normalized:
             tags.append(f"brand:{brand}")
 
     return [
@@ -58,7 +62,7 @@ def read_social(feed: dict, interests: dict,
 
     for interest, synonyms in interests.items():
         matches = 0
-        keywords = {word.lower() for word in synonyms}
+        keywords = {_normalized(term) for term in synonyms}
 
         for post in posts:
             text = " ".join([
@@ -66,9 +70,9 @@ def read_social(feed: dict, interests: dict,
                 " ".join(post.get("hashtags", []))
             ])
 
-            words = set(re.findall(r"\b\w+\b", text.lower()))
+            normalized = _normalized(text)
 
-            if words & keywords:
+            if any(keyword in normalized for keyword in keywords):
                 matches += 1
 
         if matches >= min_posts:

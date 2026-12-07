@@ -14,8 +14,8 @@ export async function createApi() {
   return Object.fromEntries(['bootstrap', 'recommend', 'saveWish', 'addLink', 'sharing', 'tag', 'connect', 'match', 'note', 'checkout', 'reset'].map(name => [name, async (...args) => { await pause(); return service[name](...args); }]));
 }
 class HttpApi {
-  async call(path, body, method = 'POST') {
-    const response = await fetch(`${CONFIG.baseUrl}${path}`, { method, headers: { 'Content-Type': 'application/json' },
+  async call(path, body, method = 'POST', actor = 'giver') {
+    const response = await fetch(`${CONFIG.baseUrl}${path}`, { method, headers: { 'Content-Type': 'application/json', 'X-Demo-Actor': actor },
       body: method === 'GET' ? undefined : JSON.stringify(body), signal: AbortSignal.timeout(CONFIG.timeoutMs) });
     let result; try { result = await response.json(); } catch { throw new Error('The backend returned an unreadable response.'); }
     if (!response.ok) throw new Error(result.error || `Request failed (${response.status}).`);
@@ -23,11 +23,11 @@ class HttpApi {
   }
   bootstrap(actor = 'giver') { return this.call(`/bootstrap?actor=${encodeURIComponent(actor)}`, null, 'GET'); }
   recommend(body) { return this.call('/recommendations', body); }
-  saveWish(body) { return this.call('/wishes', body); }
-  addLink(body) { return this.call('/links', body); }
-  sharing(body) { return this.call('/sharing', body, 'PATCH'); }
-  tag(body) { return this.call('/hints', body, 'PATCH'); }
-  connect(body) { return this.call('/social/connection', body); }
+  saveWish(body, actor) { return this.call('/wishes', body, 'POST', actor); }
+  addLink(body, actor) { return this.call('/links', body, 'POST', actor); }
+  sharing(body, actor) { return this.call('/sharing', body, 'PATCH', actor); }
+  tag(body, actor) { return this.call('/hints', body, 'PATCH', actor); }
+  connect(body, actor) { return this.call('/social/connection', body, 'POST', actor); }
   match(body) { return this.call('/link-match', body); }
   note(body) { return this.call('/notes', body); }
   checkout(body) { return this.call('/checkout', body); }

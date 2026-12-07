@@ -1,6 +1,6 @@
-# Proposed frontend/backend contract
+# Gift Circles frontend/backend contract
 
-These routes are a proposal for the backend builder. The uploaded snapshot did not include an HTTP service. All JSON success payloads below are returned directly, not wrapped in `data`. Failed requests return a non-2xx response and `{ "error": "Human-readable message" }`. ISO dates use YYYY-MM-DD. Money is numeric USD. The HTTP adapter sends a 12-second timeout and does not fall back to mock.
+The Python API runs with `python3 -m service.demo` from the repository root. Successful calls return JSON directly. Errors return a non-2xx response with `{"error":"Human-readable message"}`. Dates use YYYY-MM-DD and money is numeric USD. The HTTP adapter uses a 12-second timeout and shows API failures.
 
 ## Common request
 
@@ -37,7 +37,11 @@ These routes are a proposal for the backend builder. The uploaded snapshot did n
 | POST `/api/checkout` | `{product_id, request: CommonRequest, fulfillment: "pickup", note, private_gift}` | Order response below |
 | POST `/api/demo/reset` | `{}` | Bootstrap response |
 
-The `circle` retains the supplied `circle_id`, `name`, `giver`, `recipients` structure. Recipient hint records retain `id`, `tag`, `source`, `source_id`, `evidence`, `confidence`, `hidden`. Giver projections omit raw wishes, social posts, hidden tags and hidden-link metadata; they include only enabled sources. Recipient responses omit all private selections and orders. Bootstrap in recipient mode currently represents Maya/R1; a production implementation needs authenticated identity, not caller-controlled roles.
+The `circle` retains the supplied `circle_id`, `name`, `giver`, `recipients` structure. Recipient hint records retain `id`, `tag`, `source`, `source_id`, `evidence`, `confidence`, `hidden`. Giver projections omit raw wish text, social posts, hidden tags and hidden-link metadata. They include enabled sources and approved memories if global sharing is on. Recipient bootstrap returns only Maya/R1 and her own Hint Board data. Private selections and orders are excluded from both bootstrap projections.
+
+Recipient writes require `X-Demo-Actor: recipient` and `recipient_id: R1`. Giver shopping routes accept the default actor or `X-Demo-Actor: giver`. Bootstrap takes the actor from its query parameter. These caller-controlled roles support a local, single-session demo. Production access requires authentication and identity-based authorization.
+
+The backend fixes `demo_today` to the repository fixture and ignores any client-supplied demo date. Requests share in-memory state until reset or process restart. Re-saving an existing URL updates its note when a note is supplied. Repeating the same social connection preserves the existing tag and sharing preferences; unlinking clears derived tags and reconnecting rebuilds them from the synthetic feed.
 
 ## Recommendation response
 
@@ -57,18 +61,18 @@ The `circle` retains the supplied `circle_id`, `name`, `giver`, `recipients` str
   "matching_count": 9,
   "active_hint_count": 3,
   "general_fallback": false,
-  "ranking_source": "frontend-demo-heuristic",
+  "ranking_source": "python-demo-heuristic",
   "demo_today": "2026-12-10"
 }
 ```
 
 The scores/counts above illustrate the schema; calculate actual values for every request. `eligible_count` is all products meeting hard constraints; `matching_count` is the interest/hint-matching subset. Up to three picks may be returned. Return an empty list for no candidates. The frontend labels eligible alternatives if no relevant matches remain. A non-null `trend` is the supplied verified/corroborated matching snapshot with `source_note`; do not apply generic category badges to every product.
 
-For a match, return `{link, match:{product, similarity, options}, gap_logged:false, metadata_available:true}`. For no close equivalent, use `match:null`; do not substitute a vaguely related product. Unknown URLs have `metadata_available:false`. The frontend can explicitly increase the request budget before selecting an over-budget match.
+For a match, return `{link, match:{product, similarity, options}, gap_logged:false, metadata_available:true}`. For no close equivalent, use `match:null`; do not substitute a vaguely related product. Unknown URLs have `metadata_available:false`. The frontend can explicitly increase the request budget before selecting an over-budget match. Match options obey the requested fulfillment method and deadline. Matches also include `previously_gifted` so the UI can disable selection when the prior-gift rule applies. A cached gap returns `gap_logged:true` on repeat calls while recording one gap per recipient/link pair.
 
 ## Notes and orders
 
-Tones: warm, funny, short. The provided Python only supports warm/funny, so confirm the short extension before integrating. Memories require `include_memory:true` and `giver_approved:true`, plus permission to use that source. Generated notes must not invent memories or personal facts.
+Supported tones are warm, funny and short. Short uses the greeting from the occasion’s warm template and appends the approved memory when requested. Memories require `include_memory:true` and `giver_approved:true`, plus permission to use that source. Generated notes must not invent memories or personal facts.
 
 Order response:
 

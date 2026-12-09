@@ -1,0 +1,23 @@
+# Gift Circles judge Q&A sheet
+
+One owner per question. Keep answers under 30 seconds and point to the appendix slide when it helps.
+
+| # | Likely question | Owner | Short answer | Backup |
+|---|---|---|---|---|
+| 1 | Why would Walmart build this when Sparky already suggests gifts? | Sane | Sparky starts from what the shopper types. Gift Circles adds what the recipient chose to share, and keeps it for the next occasion, so repeat gifting gets easier each time. | Slide 2, slide 9 |
+| 2 | How does this fit inside Sparky? | Sane | It's a Sparky skill: Quick Start is a gift intent inside the chat, and the Circle adds a hint board, reminders and invites. Sparky has no public API, so we built a Sparky-style panel. | Slide 9 |
+| 3 | What can the giver see? | Bevis | Interest tags with their source, like "from Maya's wishes", and a short reason. Never posts, captions, wish text from hidden tags, or browsing. Tests check giver responses for raw text. | Slide 4 |
+| 4 | What happens when the recipient unlinks or turns sharing off? | Bevis | Social-derived tags are removed and the next search drops them. With all sharing off, picks match Quick Start exactly (eval case S12). | Slide 11 |
+| 5 | Is the social linking real? What would it take? | Bevis, Laura | No, it uses 20 synthetic posts. Instagram's personal API closed in Dec 2024; TikTok and Pinterest need app review and scoped consent. Real linking needs a platform agreement, consent and revocation, and retention rules, so the pilot starts with wishes and links. | Slide 4, business/sources.md |
+| 6 | How good is the ranker, really? | Mehreen | 6 of 11 pre-labeled cases had an acceptable gift in the top 3, versus 1 of 11 for a rating-only baseline, with zero budget, stock or deadline violations. Weights were not tuned. It's a small scripted test, so the pilot is the real measure. | Slides 5 and 11 |
+| 7 | Why does the demo ranker score 11/11 but you report 6/11? | Mehreen | The demo's rules-based ranker was built alongside these demo cases, so 11/11 isn't independent evidence. We report the untuned ranker. | Slide 11 |
+| 8 | Do the hints actually change recommendations? | Mehreen | Yes. In the demo, turning sharing off moves the top pick from film to headphones. In the eval, with the giver's interest blank, Maya's hints move picks from beauty items to photography products. On the scored cases the giver already typed "photography", so hints didn't change hit@3. | Slide 11 |
+| 9 | Could the AI make up facts in the reasons or gift note? | Yashi | Reasons and notes are filled from templates using only catalog fields and approved hints, offline by default. An optional LLM path falls back to the template on any error or any number or brand not in the input. | — |
+| 10 | Where does the data come from? | Sane | Product names, prices and ratings from a public Amazon dataset on Hugging Face, plus curated items; US Google Trends and Wikimedia pageviews for trends; 7 hand-cached product pages. Stock, fulfillment and Maya's posts are simulated and labeled. | Slide 10 |
+| 11 | How do you handle trends from other sites? | Sane | Trends are matched to catalog products by text similarity. If nothing is close, we log an assortment gap, like Maya's film-developing tank, which becomes a Marketplace sourcing signal. | Slides 7 and 10 |
+| 12 | Your base case loses money. Why should Walmart do it? | Laura | The model uses only 1 million eligible sessions and conservative assumptions. The decision rule is the break-even: a 1.33 pp lift among users. The pilot measures that directly before any scale-up. | Slide 6 |
+| 13 | How big and how long is the pilot? | Laura | About 70,000 shoppers per arm for 28 days, sized to detect a 0.5 pp lift at 80% power. Guardrails are 30-day returns and on-time fulfillment. Sample size gets recalculated with Walmart traffic. | Slide 7, business/pilot_plan.md |
+| 14 | How do you know shoppers want this? | Laura | Survey evidence shows choice overload and last-minute buying. We haven't tested with real shoppers yet; the pilot tracks recipient adoption and time to shortlist. | Slide 2 |
+| 15 | What does it cost to run? | Laura | The model assumes $25K to build and about $10K a year to operate in the base case. The prototype itself cost $0: free data, offline templates, no paid APIs. | Slide 6 |
+| 16 | What about Sam, who doesn't want to share anything? | Jessica | Sam's sharing is off, so Jordan gets Quick Start picks from his own answers. Nothing breaks for recipients who never join. | Slide 3 |
+| 17 | Is the checkout real? Does the recipient find out? | Ruoyu | It's a mock order with simulated pickup. The order stays on the giver's side and never appears on Maya's hint board. | Slide 8 |

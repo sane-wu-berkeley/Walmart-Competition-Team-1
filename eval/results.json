@@ -1,0 +1,740 @@
+{
+ "scenarios": [
+  {
+   "id": "S01",
+   "mode": "quick",
+   "labeled": true,
+   "ranker_picks": [
+    "P002",
+    "P004",
+    "P003"
+   ],
+   "baseline_picks": [
+    "P098",
+    "P089",
+    "P086"
+   ],
+   "ranker_hit": false,
+   "baseline_hit": false,
+   "eligible_count": 83,
+   "ranker_violations": [],
+   "baseline_violations": [],
+   "hints_used": []
+  },
+  {
+   "id": "S02",
+   "mode": "quick",
+   "labeled": true,
+   "ranker_picks": [
+    "P018",
+    "P025",
+    "P016"
+   ],
+   "baseline_picks": [
+    "P098",
+    "P089",
+    "P101"
+   ],
+   "ranker_hit": true,
+   "baseline_hit": false,
+   "eligible_count": 37,
+   "ranker_violations": [],
+   "baseline_violations": [],
+   "hints_used": []
+  },
+  {
+   "id": "S03",
+   "mode": "quick",
+   "labeled": true,
+   "ranker_picks": [
+    "P053",
+    "P052",
+    "P051"
+   ],
+   "baseline_picks": [
+    "P098",
+    "P089",
+    "P101"
+   ],
+   "ranker_hit": true,
+   "baseline_hit": false,
+   "eligible_count": 68,
+   "ranker_violations": [],
+   "baseline_violations": [],
+   "hints_used": []
+  },
+  {
+   "id": "S04",
+   "mode": "quick",
+   "labeled": true,
+   "ranker_picks": [
+    "P076",
+    "P071",
+    "P074"
+   ],
+   "baseline_picks": [
+    "P098",
+    "P089",
+    "P101"
+   ],
+   "ranker_hit": true,
+   "baseline_hit": false,
+   "eligible_count": 72,
+   "ranker_violations": [],
+   "baseline_violations": [],
+   "hints_used": []
+  },
+  {
+   "id": "S05",
+   "mode": "quick",
+   "labeled": true,
+   "ranker_picks": [
+    "P091",
+    "P097",
+    "P096"
+   ],
+   "baseline_picks": [
+    "P098",
+    "P089",
+    "P086"
+   ],
+   "ranker_hit": false,
+   "baseline_hit": true,
+   "eligible_count": 94,
+   "ranker_violations": [],
+   "baseline_violations": [],
+   "hints_used": []
+  },
+  {
+   "id": "S06",
+   "mode": "quick",
+   "labeled": false,
+   "ranker_picks": [],
+   "baseline_picks": [],
+   "ranker_hit": null,
+   "baseline_hit": null,
+   "eligible_count": 0,
+   "ranker_violations": [],
+   "baseline_violations": [],
+   "hints_used": []
+  },
+  {
+   "id": "S07",
+   "mode": "quick",
+   "labeled": true,
+   "ranker_picks": [
+    "P068",
+    "P065",
+    "P066"
+   ],
+   "baseline_picks": [
+    "P098",
+    "P089",
+    "P101"
+   ],
+   "ranker_hit": true,
+   "baseline_hit": false,
+   "eligible_count": 72,
+   "ranker_violations": [],
+   "baseline_violations": [],
+   "hints_used": []
+  },
+  {
+   "id": "S08",
+   "mode": "circle",
+   "labeled": true,
+   "ranker_picks": [
+    "P002",
+    "P004",
+    "P003"
+   ],
+   "baseline_picks": [
+    "P098",
+    "P089",
+    "P086"
+   ],
+   "ranker_hit": false,
+   "baseline_hit": false,
+   "eligible_count": 83,
+   "ranker_violations": [],
+   "baseline_violations": [],
+   "hints_used": [
+    "T1",
+    "T2"
+   ]
+  },
+  {
+   "id": "S09",
+   "mode": "circle",
+   "labeled": true,
+   "ranker_picks": [
+    "P002",
+    "P004",
+    "P003"
+   ],
+   "baseline_picks": [
+    "P098",
+    "P089",
+    "P086"
+   ],
+   "ranker_hit": false,
+   "baseline_hit": false,
+   "eligible_count": 96,
+   "ranker_violations": [],
+   "baseline_violations": [],
+   "hints_used": [
+    "T1",
+    "T2"
+   ]
+  },
+  {
+   "id": "S10",
+   "mode": "circle",
+   "labeled": true,
+   "ranker_picks": [
+    "P002",
+    "P004",
+    "P003"
+   ],
+   "baseline_picks": [
+    "P098",
+    "P089",
+    "P086"
+   ],
+   "ranker_hit": false,
+   "baseline_hit": false,
+   "eligible_count": 83,
+   "ranker_violations": [],
+   "baseline_violations": [],
+   "hints_used": [
+    "T1",
+    "T2"
+   ]
+  },
+  {
+   "id": "S11",
+   "mode": "circle",
+   "labeled": true,
+   "ranker_picks": [
+    "P053",
+    "P052",
+    "P051"
+   ],
+   "baseline_picks": [
+    "P098",
+    "P089",
+    "P101"
+   ],
+   "ranker_hit": true,
+   "baseline_hit": false,
+   "eligible_count": 72,
+   "ranker_violations": [],
+   "baseline_violations": [],
+   "hints_used": [
+    "T3"
+   ]
+  },
+  {
+   "id": "S12",
+   "mode": "circle",
+   "labeled": true,
+   "ranker_picks": [
+    "P023",
+    "P033",
+    "P029"
+   ],
+   "baseline_picks": [
+    "P098",
+    "P089",
+    "P101"
+   ],
+   "ranker_hit": true,
+   "baseline_hit": false,
+   "eligible_count": 80,
+   "ranker_violations": [],
+   "baseline_violations": [],
+   "hints_used": []
+  }
+ ],
+ "ablation": [
+  {
+   "id": "S08",
+   "quick": {
+    "picks": [
+     "P002",
+     "P004",
+     "P003"
+    ],
+    "hit": false,
+    "hints_used": []
+   },
+   "wishes_links": {
+    "picks": [
+     "P002",
+     "P004",
+     "P003"
+    ],
+    "hit": false,
+    "hints_used": [
+     "T1",
+     "T2"
+    ]
+   },
+   "all": {
+    "picks": [
+     "P002",
+     "P004",
+     "P003"
+    ],
+    "hit": false,
+    "hints_used": [
+     "T1",
+     "T2"
+    ]
+   }
+  },
+  {
+   "id": "S09",
+   "quick": {
+    "picks": [
+     "P002",
+     "P004",
+     "P003"
+    ],
+    "hit": false,
+    "hints_used": []
+   },
+   "wishes_links": {
+    "picks": [
+     "P002",
+     "P004",
+     "P003"
+    ],
+    "hit": false,
+    "hints_used": [
+     "T1",
+     "T2"
+    ]
+   },
+   "all": {
+    "picks": [
+     "P002",
+     "P004",
+     "P003"
+    ],
+    "hit": false,
+    "hints_used": [
+     "T1",
+     "T2"
+    ]
+   }
+  },
+  {
+   "id": "S10",
+   "quick": {
+    "picks": [
+     "P002",
+     "P004",
+     "P003"
+    ],
+    "hit": false,
+    "hints_used": []
+   },
+   "wishes_links": {
+    "picks": [
+     "P002",
+     "P004",
+     "P003"
+    ],
+    "hit": false,
+    "hints_used": [
+     "T1",
+     "T2"
+    ]
+   },
+   "all": {
+    "picks": [
+     "P002",
+     "P004",
+     "P003"
+    ],
+    "hit": false,
+    "hints_used": [
+     "T1",
+     "T2"
+    ]
+   }
+  },
+  {
+   "id": "S11",
+   "quick": {
+    "picks": [
+     "P053",
+     "P052",
+     "P051"
+    ],
+    "hit": true,
+    "hints_used": []
+   },
+   "wishes_links": {
+    "picks": [
+     "P053",
+     "P052",
+     "P051"
+    ],
+    "hit": true,
+    "hints_used": []
+   },
+   "all": {
+    "picks": [
+     "P053",
+     "P052",
+     "P051"
+    ],
+    "hit": true,
+    "hints_used": [
+     "T3"
+    ]
+   }
+  }
+ ],
+ "checks": {
+  "S10_before": {
+   "top": "P002",
+   "hints_used": [
+    "T1",
+    "T2"
+   ]
+  },
+  "S10_after_unlink": {
+   "top": "P002",
+   "hints_used": [
+    "T1",
+    "T2"
+   ],
+   "T3_gone": true
+  },
+  "S10_top_changed": false,
+  "S11_no_wish_link_hints": true,
+  "S12_zero_hints": true,
+  "S12_equals_quick": true
+ },
+ "hit_at_3": {
+  "n": 11,
+  "ranker": 6,
+  "baseline": 1
+ },
+ "s06_empty_pass": true,
+ "constraint_violations": {
+  "ranker": 0,
+  "baseline": 0,
+  "ranker_all_runs": 0
+ },
+ "ablation_hit": {
+  "quick": 1,
+  "wishes_links": 1,
+  "all": 1
+ },
+ "ablation_n": 4,
+ "ablation_no_giver_interests": [
+  {
+   "id": "S08",
+   "quick": {
+    "picks": [
+     "P058",
+     "P061",
+     "P057"
+    ],
+    "hit": false,
+    "hints_used": []
+   },
+   "wishes_links": {
+    "picks": [
+     "P002",
+     "P004",
+     "P003"
+    ],
+    "hit": false,
+    "hints_used": [
+     "T1",
+     "T2"
+    ]
+   },
+   "all": {
+    "picks": [
+     "P002",
+     "P004",
+     "P003"
+    ],
+    "hit": false,
+    "hints_used": [
+     "T1",
+     "T2"
+    ]
+   }
+  },
+  {
+   "id": "S09",
+   "quick": {
+    "picks": [
+     "P058",
+     "P061",
+     "P057"
+    ],
+    "hit": false,
+    "hints_used": []
+   },
+   "wishes_links": {
+    "picks": [
+     "P002",
+     "P004",
+     "P003"
+    ],
+    "hit": false,
+    "hints_used": [
+     "T1",
+     "T2"
+    ]
+   },
+   "all": {
+    "picks": [
+     "P002",
+     "P004",
+     "P003"
+    ],
+    "hit": false,
+    "hints_used": [
+     "T1",
+     "T2"
+    ]
+   }
+  },
+  {
+   "id": "S10",
+   "quick": {
+    "picks": [
+     "P058",
+     "P061",
+     "P057"
+    ],
+    "hit": false,
+    "hints_used": []
+   },
+   "wishes_links": {
+    "picks": [
+     "P002",
+     "P004",
+     "P003"
+    ],
+    "hit": false,
+    "hints_used": [
+     "T1",
+     "T2"
+    ]
+   },
+   "all": {
+    "picks": [
+     "P002",
+     "P004",
+     "P003"
+    ],
+    "hit": false,
+    "hints_used": [
+     "T1",
+     "T2"
+    ]
+   }
+  }
+ ],
+ "ablation_no_giver_interests_hit": {
+  "quick": 0,
+  "wishes_links": 0,
+  "all": 0
+ },
+ "matcher": {
+  "n": 13,
+  "precision_at_3": {
+   "tfidf": 0.462,
+   "keyword": 0.462
+  },
+  "hit_at_3": {
+   "tfidf": 12,
+   "keyword": 12
+  }
+ },
+ "hint_reader": {
+  "n": 15,
+  "exact_match": 12,
+  "expected_tag_found": 15,
+  "rows": [
+   {
+    "id": "W1",
+    "expected": [
+     "photography"
+    ],
+    "got": [
+     "photography"
+    ],
+    "ok": true,
+    "expected_found": true
+   },
+   {
+    "id": "W2",
+    "expected": [
+     "hiking"
+    ],
+    "got": [
+     "hiking"
+    ],
+    "ok": true,
+    "expected_found": true
+   },
+   {
+    "id": "W3",
+    "expected": [
+     "fitness"
+    ],
+    "got": [
+     "fitness"
+    ],
+    "ok": true,
+    "expected_found": true
+   },
+   {
+    "id": "W4",
+    "expected": [
+     "cooking"
+    ],
+    "got": [
+     "cooking"
+    ],
+    "ok": true,
+    "expected_found": true
+   },
+   {
+    "id": "W5",
+    "expected": [
+     "gaming"
+    ],
+    "got": [
+     "brand:Nintendo",
+     "gaming"
+    ],
+    "ok": false,
+    "expected_found": true
+   },
+   {
+    "id": "W6",
+    "expected": [
+     "reading"
+    ],
+    "got": [
+     "reading"
+    ],
+    "ok": true,
+    "expected_found": true
+   },
+   {
+    "id": "W7",
+    "expected": [
+     "beauty"
+    ],
+    "got": [
+     "beauty"
+    ],
+    "ok": true,
+    "expected_found": true
+   },
+   {
+    "id": "W8",
+    "expected": [
+     "art"
+    ],
+    "got": [
+     "art"
+    ],
+    "ok": true,
+    "expected_found": true
+   },
+   {
+    "id": "L1",
+    "expected": [
+     "photography"
+    ],
+    "got": [
+     "brand:Fujifilm",
+     "photography"
+    ],
+    "ok": false,
+    "expected_found": true
+   },
+   {
+    "id": "L2",
+    "expected": [
+     "photography"
+    ],
+    "got": [
+     "photography"
+    ],
+    "ok": true,
+    "expected_found": true
+   },
+   {
+    "id": "L3",
+    "expected": [
+     "photography"
+    ],
+    "got": [
+     "brand:Fujifilm",
+     "photography"
+    ],
+    "ok": false,
+    "expected_found": true
+   },
+   {
+    "id": "L4",
+    "expected": [
+     "photography"
+    ],
+    "got": [
+     "photography"
+    ],
+    "ok": true,
+    "expected_found": true
+   },
+   {
+    "id": "L5",
+    "expected": [
+     "photography"
+    ],
+    "got": [
+     "photography"
+    ],
+    "ok": true,
+    "expected_found": true
+   },
+   {
+    "id": "L6",
+    "expected": [
+     "hiking"
+    ],
+    "got": [
+     "hiking"
+    ],
+    "ok": true,
+    "expected_found": true
+   },
+   {
+    "id": "L7",
+    "expected": [
+     "hiking"
+    ],
+    "got": [
+     "hiking"
+    ],
+    "ok": true,
+    "expected_found": true
+   }
+  ]
+ }
+}

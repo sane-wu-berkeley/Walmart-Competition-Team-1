@@ -48,6 +48,7 @@ async function switchSharing(key) {
 try {
   await page.goto(origin);
   await visible(page.getByText('API demo', { exact: true }));
+  assert.equal(await page.locator('.brand').textContent(), 'Gift Circles demo');
   await reset();
 
   await page.getByLabel('Budget in US dollars').fill('50');
@@ -56,6 +57,8 @@ try {
   assert.equal(await button('photography').getAttribute('aria-pressed'), 'true');
   const first = await findGifts();
   assert.equal(first.body.picks.length, 3);
+  assert.equal(await page.locator('.pick-card').getByText('Sample data', { exact: true }).count(), 3);
+  assert.equal(await page.locator('.pick-card .trending').count(), 0);
   assert.equal(first.body.active_hint_count, 0);
   assert.equal(first.body.eligible_count, 83);
   await visible(page.getByText('Fits an interest in photography', { exact: true }).first());
@@ -65,6 +68,14 @@ try {
   assert(reduced.body.picks.every(pick => pick.product.price <= 35));
   assert(reduced.body.eligible_count < first.body.eligible_count);
   assert.equal(await page.getByLabel('Budget in US dollars').inputValue(), '35');
+
+  await api('notes', () => action('choose', '[data-id="P003"]').click());
+  await visible(page.locator('.order-summary dd').getByText('$35.00', { exact: true }));
+  await visible(page.locator('.order-summary dd').getByText('$15.01', { exact: true }));
+  await button('Use this note').click();
+  await visible(page.locator('.order-summary dd').getByText('$15.01', { exact: true }));
+  await button('Back to gift note').click();
+  await action('back-gifts').click();
 
   await action('hints').first().click();
   await page.getByLabel('Your wish').fill('I would love a camera for film photography.');
@@ -94,7 +105,7 @@ try {
   const shared = await findGifts();
   assert.equal(shared.body.picks[0].product.id, 'P002');
   assert(shared.body.active_hint_count > 0);
-  await visible(page.getByText('From a wish Maya saved', { exact: true }).first());
+  await visible(page.locator('.hint-reason').getByText('From a wish Maya saved', { exact: true }).first());
 
   await action('hints').first().click();
   await switchSharing('social');
@@ -104,12 +115,16 @@ try {
 
   await action('hints').first().click();
   await switchSharing('sharing_enabled');
+  await visible(page.locator('.count-pill').getByText('Paused', { exact: true }));
+  assert.equal(await page.locator('.source-switches input:disabled').count(), 3);
   await action('circle').click();
   const mayaOff = await findGifts();
   assert.deepEqual(mayaOff.request, socialOff.request);
   assert.equal(socialOff.body.picks[0].product.id, 'P002');
   assert.equal(mayaOff.body.picks[0].product.id, 'P016');
   assert.equal(mayaOff.body.active_hint_count, 0);
+  await visible(page.getByRole('heading', { name: 'iClever Kids Headphones', exact: true }));
+  await visible(page.getByText(/15,463\+ shoppers/));
   assert.equal(await page.locator('.shared-tags').count(), 0);
   assert.equal(await page.getByText('From a wish Maya saved', { exact: true }).count(), 0);
   await action('recipient', '[data-id="R2"]').click();
@@ -122,6 +137,7 @@ try {
   await action('circle').click();
   const over = await api('link-match', () => action('match-link', '[data-id="L1"]').click());
   assert.equal(over.body.match.product.id, 'P009');
+  await visible(page.getByRole('heading', { name: 'Link to shelf', exact: true }));
   await visible(page.getByText('Over your $35.00 budget', { exact: true }));
   await api('notes', () => button('Set budget to $79.99 and choose').click());
   await visible(page.locator('.order-summary dd').getByText('$79.99', { exact: true }));
@@ -133,6 +149,7 @@ try {
   assert.equal(gap.body.match, null);
   assert.equal(gap.body.gap_logged, true);
   await visible(page.getByText('No close match in this assortment', { exact: true }));
+  await visible(page.locator('.gap-status.badge.warning'));
   await action('back-gifts').first().click();
 
   await findGifts();
@@ -163,6 +180,9 @@ try {
   assert.equal(order.body.fulfillment.method, 'pickup');
   assert.equal(order.body.id, 'MOCK-1001');
   await visible(page.getByText('MOCK-1001', { exact: true }));
+  await visible(page.getByRole('heading', { name: 'Start a Circle with Maya?', exact: true }));
+  await button('Invite').click();
+  await visible(page.getByText('Demo invitation previewed. No invitation was sent.', { exact: true }));
 
   const [privateView] = await Promise.all([
     page.waitForResponse(r => new URL(r.url()).searchParams.get('actor') === 'recipient'),
@@ -174,6 +194,20 @@ try {
   assert.equal(await page.getByText('MOCK-1001', { exact: true }).count(), 0);
   await reset();
   assert.equal(await page.getByLabel('Budget in US dollars').inputValue(), '50');
+
+  await page.getByRole('textbox', { name: 'Refine your gift search' }).fill('fitness under $35');
+  const trending = await api('recommendations', () => page.getByRole('textbox', { name: 'Refine your gift search' }).press('Enter'));
+  const expectedTrending = trending.body.picks.filter(pick => pick.trend?.corroborated && !pick.trend.illustrative).length;
+  assert(expectedTrending > 0);
+  await visible(page.locator('.pick-card .trending').first());
+  assert.equal(await page.locator('.pick-card .trending').count(), expectedTrending);
+
+  await reset();
+  await action('circle').click();
+  await button('photography').click();
+  await button('hiking').click();
+  await findGifts();
+  await visible(page.locator('.hint-reason').getByText('Maya posts a lot about hiking', { exact: true }).first());
 
   await page.route('**/api/recommendations', route => route.fulfill({
     status: 503, json: { error: 'Simulated Python API failure' },

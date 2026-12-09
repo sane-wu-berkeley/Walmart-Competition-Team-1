@@ -1,7 +1,7 @@
 import { createApi } from './api.js';
 import { CONFIG } from './config.js';
 import { DEMO_TODAY, money, formatDate } from './core.js';
-import { icon, spark, productArt } from './illustrations.js';
+import { icon, productArt } from './illustrations.js';
 
 const $ = selector => document.querySelector(selector);
 const root = $('#app');
@@ -12,6 +12,9 @@ const s = { actor: 'giver', view: 'gift', request: initialRequest(), bootstrap: 
 let api;
 const recipient = () => s.bootstrap?.circle.recipients.find(r => r.id === s.request.recipient_id);
 const name = () => s.request.mode === 'circle' ? recipient()?.name || 'your recipient' : s.request.recipient_name || 'your recipient';
+const reviewCount = new Intl.NumberFormat('en-US');
+const displayName = product => product.id === 'P016' ? 'iClever Kids Headphones' : product.name;
+const hintReason = /^(From a wish |Like the .+ linked$|Matches (?:a shared hint|.+['’]s shared |a link .+ saved$)|.+ posts a lot about )/;
 const sourceName = source => ({ wish: 'From a wish', link: 'From a saved link', social: 'From social', manual: 'Added by you' }[source] || source);
 const busyButton = (label, cls = 'primary') => `<button class="${cls}" ${s.busy ? 'disabled' : ''} type="submit">${s.busy ? '<span class="spinner small"></span> Working…' : label}</button>`;
 function toast(message, error = false) {
@@ -22,7 +25,7 @@ function invalidate() { s.seq++; s.result = null; s.resultRequest = null; s.refi
 async function refresh() { s.bootstrap = await api.bootstrap(s.actor); }
 function navButton(label, action, active, ico) { return `<button class="nav-item ${active ? 'active' : ''}" data-action="${action}" ${active ? 'aria-current="page"' : ''}>${icon(ico)}${label}</button>`; }
 function header() {
-  return `<header class="topbar"><div class="topbar-inner"><a href="#" class="brand" data-action="quick" aria-label="Gift Circles home"><span class="walmart-word">Walmart</span>${spark}<span class="brand-rule"></span><span class="brand-product">Gift Circles</span></a><div class="top-actions"><span class="prototype-label">${CONFIG.mode === 'api' ? 'API demo' : 'Mock demo'}</span><button class="reset-button" data-action="reset" aria-label="Reset demo" title="Reset the sample data">${icon('refresh', 16)}<span>Reset demo</span></button></div></div></header>
+  return `<header class="topbar"><div class="topbar-inner"><a href="#" class="brand" data-action="quick" aria-label="Gift Circles home">Gift Circles demo</a><div class="top-actions"><span class="prototype-label">${CONFIG.mode === 'api' ? 'API demo' : 'Mock demo'}</span><button class="reset-button" data-action="reset" aria-label="Reset demo" title="Reset the sample data">${icon('refresh', 16)}<span>Reset demo</span></button></div></div></header>
   <div class="nav-wrap"><nav class="nav-inner" aria-label="Main navigation"><div class="nav-links">${navButton('Find a gift', 'quick', s.view === 'gift' && s.request.mode === 'quick' && s.actor === 'giver', 'gift')}${navButton('My Circle', 'circle', s.view === 'gift' && s.request.mode === 'circle' && s.actor === 'giver', 'users')}${navButton('Hint board', 'hints', s.actor === 'recipient', 'heart')}</div><div class="view-switch" aria-label="Demo perspective"><button data-action="giver" class="${s.actor === 'giver' ? 'selected' : ''}"><span class="mini-avatar jordan">J</span>Jordan <span class="role">giver</span></button><button data-action="hints" class="${s.actor === 'recipient' ? 'selected' : ''}"><span class="mini-avatar maya">M</span>Maya <span class="role">recipient</span></button></div></nav></div>`;
 }
 function footer() { return `<footer class="footer"><span>Sample assortment · Simulated fulfillment</span><span>Demo date: Dec 10, 2026</span></footer>`; }
@@ -89,19 +92,23 @@ function timing(option) {
 function pickCard(pick) {
   const { product } = pick;
   const earliest = pick.options.reduce((first, option) => option.eta < first.eta ? option : first, pick.fulfillment);
-  const reasons = pick.reasons.filter(reason => !/^(Pickup|Delivery) (ready|arrives)/i.test(reason));
+  const reasons = pick.reasons.filter(reason => !/^(?:Pickup (?:ready|arrives)|Delivery (?:ready|arrives)|Rated )/i.test(reason));
   return `<article class="pick-card">
     <div class="pick-top">
       <div class="product-image">${productArt(product)}</div>
       <div class="pick-details">
-        <h3 title="${esc(product.name)}">${esc(product.name)}</h3>
+        <h3 title="${esc(product.name)}">${esc(displayName(product))}</h3>
         <strong class="price">${money(product.price)}</strong>
         <p class="pick-timing">${esc(timing(earliest))}</p>
       </div>
     </div>
-    ${reasons.length ? `<ul class="pick-reasons">${reasons.map(reason => `<li>${esc(reason)}</li>`).join('')}</ul>` : ''}
+    ${reasons.length ? `<ul class="pick-reasons">${reasons.map(reason => `<li${s.resultRequest.mode === 'circle' && hintReason.test(reason) ? ' class="hint-reason"' : ''}>${esc(reason)}</li>`).join('')}</ul>` : ''}
+    ${product.review_count > 0 ? `<p class="pick-rating">Rated ${esc(product.rating)} by ${reviewCount.format(product.review_count)}+ shoppers</p>` : ''}
     <div class="pick-bottom">
-      ${pick.trend ? `<span class="badge trending" title="${esc(pick.trend.source_note)}">Trending</span>` : ''}
+      <div class="badges">
+        ${product.is_sample ? '<span class="badge">Sample data</span>' : ''}
+        ${pick.trend?.corroborated && !pick.trend.illustrative ? `<span class="badge trending" title="${esc(pick.trend.source_note)}">Trending</span>` : ''}
+      </div>
       <button class="choose-button" data-action="choose" data-id="${esc(product.id)}" title="Choose ${esc(product.name)}" ${s.dirty ? 'disabled' : ''}>Choose</button>
     </div>
   </article>`;
@@ -116,7 +123,7 @@ function hintsView() {
   <div class="panel"><div class="section-title small"><span class="step-badge pale">${icon('link')}</span><div><h2>Save or update a link</h2><p>Paste a saved URL again to change or clear its note.</p></div></div><form data-form="link"><label>Product link<input type="url" name="url" placeholder="https://…" required></label><label class="spaced-label">A little context <span class="muted">optional</span><input name="note" placeholder="Saw this at a party" maxlength="300"></label><div class="panel-form-bottom"><span class="muted">Product details are available for 7 cached URLs.</span>${busyButton('Add link')}</div></form></div>
   <div class="panel"><div class="section-title small"><span class="instagram-mark">${icon('instagram', 24)}</span><div><h2>Connected account</h2><p>Turn shared interests into thoughtful gifts.</p></div></div><div class="account-row"><div><strong>Instagram <span class="sample-label">demo</span></strong><p>${r.social.linked ? `Connected · ${esc(r.social.handle)}` : 'Not connected'}</p></div><button class="secondary small-button" data-action="${r.social.linked ? 'unlink' : 'open-connect'}" ${s.busy ? 'disabled' : ''}>${r.social.linked ? 'Unlink' : 'Connect'}</button></div><p class="fine-print">No real account is connected. Only interest tags are shared with givers.</p></div>
   <div class="panel"><div class="section-title small"><span class="step-badge pale">${icon('lock')}</span><div><h2>Sharing settings</h2></div></div>${switchControl('Share hints with my Circle', 'Turn off to keep all of your hints private.', 'sharing_enabled', r.sharing_enabled)}<div class="source-switches">${switchControl('Wishes and links', '', 'wishes_links', r.sources_enabled.wishes_links, !r.sharing_enabled)}${switchControl('Social interests', '', 'social', r.sources_enabled.social, !r.sharing_enabled || !r.social.linked)}${switchControl('Manually added hints', '', 'manual', r.sources_enabled.manual, !r.sharing_enabled)}</div></div>
-  </section><section class="hint-results"><div class="hint-list-heading"><h2>Your interest tags</h2><span class="count-pill">${r.hint_tags.filter(h => !h.hidden).length} visible</span></div><p class="muted hint-description">Hide a tag to pause it, or delete it to remove it.</p>${!r.sharing_enabled ? '<div class="privacy-notice">' + icon('lock', 18) + 'Sharing is off. Your Circle cannot use these hints.</div>' : ''}${r.hint_tags.length ? r.hint_tags.map(h => `<article class="hint-card ${h.hidden ? 'hidden-hint' : ''}"><div class="hint-card-top"><span class="interest-icon">${icon(h.tag === 'hiking' ? 'leaf' : h.source === 'social' ? 'instagram' : 'camera', 21)}</span><h3>${esc(h.tag.replace('brand:', ''))}</h3><span class="source-badge">${esc(sourceName(h.source))}</span></div><p>${esc(h.evidence)}</p><div class="hint-card-bottom"><span class="hint-status">${h.hidden ? 'Hidden from your Circle' : !r.sharing_enabled ? 'Sharing paused' : h.source === 'social' && !r.sources_enabled.social || ['wish', 'link'].includes(h.source) && !r.sources_enabled.wishes_links || h.source === 'manual' && !r.sources_enabled.manual ? 'Source sharing paused' : 'Ready to share'}</span><button class="text-button" data-action="tag" data-id="${esc(h.id)}" data-value="${h.hidden ? 'show' : 'hide'}" ${s.busy ? 'disabled' : ''}>${h.hidden ? 'Show' : 'Hide'}</button><button class="text-button danger" data-action="tag" data-id="${esc(h.id)}" data-value="delete" ${s.busy ? 'disabled' : ''}>Delete</button></div></article>`).join('') : '<div class="panel empty-state">Your wishes and saved links will appear here as interest tags.</div>'}<div class="hint-tip">${icon('gift', 28)}<div><strong>The gift stays a surprise.</strong><p>Your hint board never shows gifts Jordan is choosing or buying.</p></div></div></section></div>`;
+  </section><section class="hint-results"><div class="hint-list-heading"><h2>Your interest tags</h2><span class="count-pill">${r.sharing_enabled ? `${r.hint_tags.filter(h => !h.hidden).length} visible` : 'Paused'}</span></div><p class="muted hint-description">Hide a tag to pause it, or delete it to remove it.</p>${!r.sharing_enabled ? '<div class="privacy-notice">' + icon('lock', 18) + 'Sharing is off. Your Circle cannot use these hints.</div>' : ''}${r.hint_tags.length ? r.hint_tags.map(h => `<article class="hint-card ${h.hidden ? 'hidden-hint' : ''}"><div class="hint-card-top"><span class="interest-icon">${icon(h.tag === 'hiking' ? 'leaf' : h.source === 'social' ? 'instagram' : 'camera', 21)}</span><h3>${esc(h.tag.replace('brand:', ''))}</h3><span class="source-badge">${esc(sourceName(h.source))}</span></div><p>${esc(h.evidence)}</p><div class="hint-card-bottom"><span class="hint-status">${h.hidden ? 'Hidden from your Circle' : !r.sharing_enabled ? 'Sharing paused' : h.source === 'social' && !r.sources_enabled.social || ['wish', 'link'].includes(h.source) && !r.sources_enabled.wishes_links || h.source === 'manual' && !r.sources_enabled.manual ? 'Source sharing paused' : 'Ready to share'}</span><button class="text-button" data-action="tag" data-id="${esc(h.id)}" data-value="${h.hidden ? 'show' : 'hide'}" ${s.busy ? 'disabled' : ''}>${h.hidden ? 'Show' : 'Hide'}</button><button class="text-button danger" data-action="tag" data-id="${esc(h.id)}" data-value="delete" ${s.busy ? 'disabled' : ''}>Delete</button></div></article>`).join('') : '<div class="panel empty-state">Your wishes and saved links will appear here as interest tags.</div>'}<div class="hint-tip">${icon('gift', 28)}<div><strong>The gift stays a surprise.</strong><p>Your hint board never shows gifts Jordan is choosing or buying.</p></div></div></section></div>`;
 }
 function backButton(label = 'Back to gifts', action = 'back-gifts') { return `<button class="back-button" data-action="${action}">${icon('back', 16)}${label}</button>`; }
 function linkView() {
@@ -128,7 +135,7 @@ function linkView() {
   const viable = product?.stock > 0 && !result.match.previously_gifted && options.length > 0;
   const unavailable = product?.stock <= 0 ? 'Out of stock' : result.match?.previously_gifted
     ? 'Previously gifted' : 'No fulfillment option fits this request';
-  return `${backButton()}${pageHeading('Link to Shelf')}
+  return `${backButton()}${pageHeading('Link to shelf')}
     <div class="link-match-layout">
       <section class="panel inspiration">
         <p class="context-label">Saved by ${esc(name())}</p>
@@ -148,7 +155,7 @@ function linkView() {
           <button class="primary" data-action="choose-link" ${!viable ? 'disabled' : ''}>${over ? `Set budget to ${money(product.price)} and choose` : 'Choose this gift'}</button>`
           : `<h2>${result.metadata_available ? 'No close match in this assortment' : 'This link isn’t in the demo cache'}</h2>
           <p>${result.metadata_available ? 'Try a recommendation or pick another saved link.' : 'The link is saved. Choose a cached link to find a match.'}</p>
-          ${result.gap_logged ? '<p class="gap-status">Assortment gap recorded</p>' : ''}
+          ${result.gap_logged ? '<p class="gap-status badge warning">Assortment gap recorded</p>' : ''}
           <button class="primary" data-action="back-gifts">Explore other gifts</button>`}
       </section>
     </div>`;
@@ -156,11 +163,11 @@ function linkView() {
 function progress(active) { return `<div class="checkout-progress" aria-label="Gift progress">${['Choose a gift', 'Make it personal', 'Checkout'].map((v, i) => `<span class="${i === active ? 'active' : i < active ? 'complete' : ''}">${i < active ? icon('check', 15) : `<i>${i + 1}</i>`}${v}</span>`).join('')}</div>`; }
 function orderSummary() {
   if (!s.selected) return '';
-  const p = s.selected.product;
-  return `<aside class="panel order-summary"><div class="order-image">${productArt(p)}</div><p class="product-category">${esc(p.category)}</p><h2>${esc(p.name)}</h2><strong class="summary-price">${money(p.price)}</strong><div class="summary-rule"></div><dl><div><dt>For</dt><dd>${esc(name())}</dd></div><div><dt>Budget</dt><dd>${money(s.request.budget)}</dd></div><div><dt>Budget remaining</dt><dd>${money(Math.max(0, s.request.budget - p.price))}</dd></div><div><dt>Occasion</dt><dd>${esc(s.request.occasion)}</dd></div><div><dt>Need by</dt><dd>${formatDate(s.request.need_by)}</dd></div></dl></aside>`;
+  const { product: p, request } = s.selected;
+  return `<aside class="panel order-summary"><div class="order-image">${productArt(p)}</div><p class="product-category">${esc(p.category)}</p><h2 title="${esc(p.name)}">${esc(displayName(p))}</h2><strong class="summary-price">${money(p.price)}</strong><div class="summary-rule"></div><dl><div><dt>For</dt><dd>${esc(name())}</dd></div><div><dt>Budget</dt><dd>${money(request.budget)}</dd></div><div><dt>Budget remaining</dt><dd>${money(Math.max(0, request.budget - p.price))}</dd></div><div><dt>Occasion</dt><dd>${esc(request.occasion)}</dd></div><div><dt>Need by</dt><dd>${formatDate(request.need_by)}</dd></div></dl></aside>`;
 }
 function noteView() {
-  const memories = s.request.mode === 'circle' ? recipient()?.memories || [] : [];
+  const memories = s.selected.request.mode === 'circle' ? recipient()?.memories || [] : [];
   return `${backButton()}${progress(1)}${pageHeading(`Write a note for ${esc(name())}`)}<div class="checkout-layout"><section class="panel note-panel" aria-label="Gift note"><div class="field-heading">Choose a tone</div><div class="segmented tones">${['warm', 'funny', 'short'].map(t => `<button data-action="tone" data-value="${t}" class="${s.tone === t ? 'selected' : ''}" ${s.busy ? 'disabled' : ''}>${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div>${memories.some(m => m.giver_approved) ? `<label class="memory-option"><input type="checkbox" id="memory-check" ${s.memory ? 'checked' : ''} ${s.busy ? 'disabled' : ''}><span><strong>Add a shared memory</strong><small>${esc(memories.find(m => m.giver_approved).text)}</small></span></label>` : ''}<div class="draft-label"><label for="note-draft">Your message</label></div><textarea id="note-draft" rows="7" maxlength="2000" placeholder="Write a personal message…">${esc(s.note)}</textarea><div class="note-signature">From ${esc(s.bootstrap.circle.giver.name)}</div><div class="note-actions"><button class="secondary" data-action="regenerate" ${s.busy ? 'disabled' : ''}>${icon('refresh', 16)}Refresh draft</button><button class="primary" data-action="to-checkout" ${s.busy ? 'disabled' : ''}>Use this note</button></div></section>${orderSummary()}</div>`;
 }
 function checkoutView() {
@@ -174,7 +181,7 @@ function confirmationView() {
   return `<div class="confirmation">
     <div class="confirmation-heading"><span class="success-icon">${icon('check', 28)}</span><div><h1>Mock order placed</h1><p class="lead">Gift for ${esc(o.recipient_name)}</p></div></div>
     <div class="confirmation-card panel">
-      <div class="confirmation-product"><div class="product-image">${productArt(o.product)}</div><div><strong>${esc(o.product.name)}</strong><p>${money(o.product.price)}</p></div></div>
+      <div class="confirmation-product"><div class="product-image">${productArt(o.product)}</div><div><strong>${esc(displayName(o.product))}</strong><p>${money(o.product.price)}</p></div></div>
       <dl class="confirmation-details">
         <div><dt>Fulfillment</dt><dd>${esc(timing(o.fulfillment))}</dd></div>
         <div><dt>Demo order number</dt><dd class="confirmation-id">${esc(o.id)}</dd></div>
@@ -182,6 +189,11 @@ function confirmationView() {
       ${o.private_gift ? `<p class="confirmation-privacy">${icon('lock', 18)} This gift is hidden from ${esc(o.recipient_name)}.</p>` : ''}
     </div>
     <p class="fine-print">No payment was taken.</p>
+    ${o.inviteChoice !== 'dismissed' ? `<section class="panel invite-card" id="circle_invite_offer" aria-labelledby="invite-title">
+      <h2 id="invite-title" tabindex="-1">Start a Circle with ${esc(o.recipient_name)}?</h2>
+      <p>${o.inviteChoice === 'previewed' ? 'Demo invitation previewed. No invitation was sent.' : 'Share wish ideas for future occasions and keep the gifts a surprise.'}</p>
+      ${o.inviteChoice === 'previewed' ? '' : '<div class="confirmation-actions"><button class="primary" data-action="invite">Invite</button><button class="secondary" data-action="dismiss-invite">Not now</button></div>'}
+    </section>` : ''}
     <div class="confirmation-actions"><button class="primary" data-action="back-gifts">Find another gift</button><button class="secondary" data-action="circle">Back to my Circle</button></div>
   </div>`;
 }
@@ -202,20 +214,21 @@ async function getPicks() {
   finally { if (seq === s.seq) { s.recommending = false; render(); } }
 }
 async function draft() {
-  const result = await api.note({ mode: s.request.mode, recipient_id: s.request.recipient_id, recipient_name: s.request.recipient_name,
-    occasion: s.request.occasion, tone: s.tone, include_memory: s.memory });
+  const request = s.selected.request;
+  const result = await api.note({ mode: request.mode, recipient_id: request.recipient_id, recipient_name: request.recipient_name,
+    occasion: request.occasion, tone: s.tone, include_memory: s.memory });
   s.note = result.note;
 }
-async function choose(product, options) {
+async function choose(product, options, request) {
   if (!options?.length) return toast('This gift cannot meet your date.', true);
-  options = options.filter(o => s.request.fulfillment === 'either' || s.request.fulfillment === o.method);
+  options = options.filter(o => request.fulfillment === 'either' || request.fulfillment === o.method);
   if (!options.length) return toast('This gift cannot meet your fulfillment preference.', true);
-  s.selected = { product, options, attempt: null }; s.method = options[0].method;
+  s.selected = { product, options, request: { ...request }, attempt: null }; s.method = options[0].method;
   s.tone = 'warm'; s.memory = false; await draft(); s.view = 'note'; window.scrollTo(0, 0);
 }
 async function placeOrder() {
   const payload = {
-    product_id: s.selected.product.id, request: s.request, fulfillment: s.method,
+    product_id: s.selected.product.id, request: s.selected.request, fulfillment: s.method,
     note: s.note, private_gift: s.privateGift,
   };
   const signature = JSON.stringify(payload);
@@ -297,9 +310,9 @@ root.addEventListener('click', async e => {
     return;
   }
   if (action === 'refine') return refine(button.dataset.value);
-  if (action === 'choose') { if (s.dirty) return; const pick = s.result?.picks.find(p => p.product.id === button.dataset.id); if (pick) return run(() => choose(pick.product, pick.options)); }
+  if (action === 'choose') { if (s.dirty) return; const pick = s.result?.picks.find(p => p.product.id === button.dataset.id); if (pick) return run(() => choose(pick.product, pick.options, s.resultRequest)); }
   if (action === 'match-link') return run(async () => { s.match = await api.match({ recipient_id: s.request.recipient_id, link_id: button.dataset.id, request: s.request }); s.view = 'link'; window.scrollTo(0, 0); });
-  if (action === 'choose-link' && s.match?.match) return run(async () => { const p = s.match.match.product; if (p.price > Number(s.request.budget)) { s.request.budget = p.price; s.dirty = !!s.result; } await choose(p, s.match.match.options); });
+  if (action === 'choose-link' && s.match?.match) return run(async () => { const p = s.match.match.product; if (p.price > Number(s.request.budget)) { s.request.budget = p.price; s.dirty = !!s.result; } await choose(p, s.match.match.options, s.request); });
   if (action === 'back-gifts') { s.view = 'gift'; s.selected = null; s.order = null; s.note = ''; render(); window.scrollTo(0, 0); return; }
   if (action === 'tag') return run(async () => { await api.tag({ recipient_id: 'R1', tag_id: button.dataset.id, action: button.dataset.value }, s.actor); invalidate(); await refresh(); toast('Interest tag updated.'); });
   if (action === 'unlink') return run(async () => { await api.connect({ recipient_id: 'R1', connected: false }, s.actor); invalidate(); await refresh(); toast('Demo account unlinked. Social hints removed.'); });
@@ -311,6 +324,12 @@ root.addEventListener('click', async e => {
   if (action === 'to-checkout') { s.view = 'checkout'; render(); window.scrollTo(0, 0); return; }
   if (action === 'back-note') { s.view = 'note'; render(); window.scrollTo(0, 0); return; }
   if (action === 'place-order') return run(placeOrder);
+  if (s.order && (action === 'invite' || action === 'dismiss-invite')) {
+    s.order.inviteChoice = action === 'invite' ? 'previewed' : 'dismissed';
+    render();
+    (action === 'invite' ? $('#invite-title') : $('.confirmation-actions button'))?.focus();
+    return;
+  }
   if (action === 'reset') { if (window.confirm('Reset all sample wishes, links and sharing preferences?')) return run(async () => { await api.reset(); invalidate(); s.actor = 'giver'; s.view = 'gift'; s.request = initialRequest(); await refresh(); toast('Demo reset. Ready for a fresh run.'); }); }
 });
 document.addEventListener('keydown', e => {

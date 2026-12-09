@@ -23,7 +23,6 @@ export function icon(name, size = 20) {
   };
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.gift}</svg>`;
 }
-export const spark = '<svg class="walmart-spark" viewBox="0 0 44 44" aria-hidden="true"><g stroke="currentColor" stroke-width="4.5" stroke-linecap="round"><path d="M22 4v9m0 18v9M6.4 13l7.8 4.5m15.6 9L37.6 31M6.4 31l7.8-4.5m15.6-9 7.8-4.5"/></g></svg>';
 export function productArt(product) {
   const name = product.name.toLowerCase();
   let shape;

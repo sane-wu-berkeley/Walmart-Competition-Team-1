@@ -22,9 +22,14 @@ Open **http://127.0.0.1:5174**. Mock preferences and Python API state are indepe
 2. **0:40–1:25** · Open **My Circle** with Maya selected. Add **Music** alongside **Photography**, keeping the $35 budget and Dec 18 deadline. Click **Find 3 gifts**. The first pick is **ISO 400 Black-and-White 35mm Film** (P002, $14.99). Point out **Using Maya’s shared hints** and the wish-based reason on the film.
 3. **1:25–2:10** · Switch to Maya and turn off **Share hints with my Circle**. Return to **My Circle** and rerun exactly the same search without changing Maya, $35, Dec 18, or the two interests. **iClever HS01 Kids Headphones** (P016, $18.99) now ranks first. Point out **Using only your answers** and the music-based reason. Turn sharing back on before continuing.
 4. **2:10–3:00** · Open the saved **Fujifilm Instax Mini 12** link and show the $79.99 match and budget-change button. Go **Back to gifts** to keep $35. Open the **Paterson Developing Tank** link and show **No close match in this assortment**.
-5. **3:00–4:00** · Return to gifts, click **Find 3 gifts**, and choose **Mini Instant Film Twin Pack** ($19.99). Choose a note tone, optionally add the Big Sur memory, then click **Use this note → Store pickup → Place order (mock)**. Show **Pickup ready Dec 11** and **MOCK-1001**. Switch back to Maya to show the order is private. Finish with **Reset demo**.
+5. **3:00–4:00** · Return to gifts, click **Find 3 gifts**, and choose **Mini Instant Film Twin Pack** ($19.99). Choose a note tone, optionally add the Big Sur memory, then click **Use this note → Store pickup → Place order (mock)**. Show **Pickup ready Dec 11** and **MOCK-1001**. Show the optional **Start a Circle with Maya?** card, then switch back to Maya to show the order is private. Finish with **Reset demo**.
 
 For a separate link-note check, paste the [cached Instax film URL](https://www.bhphotovideo.com/c/product/1171821-REG/fujifilm_16437396_instax_mini_film_twin.html) on Maya's Hint Board, enter “I also like hiking,” and click **Add link**. Save the same URL with an empty note to remove its note-only hiking tag while keeping the page-supported photography tag.
+
+Two optional examples for Q&A:
+
+- For a corroborated **Trending** chip, reset and enter **fitness under $35** in the refinement box. The chip only appears on eligible products matched to a corroborated trend, such as the textured yoga mat.
+- For a **social hint** reason, reset, open **My Circle**, select hiking as the only interest, and find gifts with Maya's social sharing enabled. The hiking picks explain that Maya posts about hiking.
 
 ## Day 2 HTTP sample
 

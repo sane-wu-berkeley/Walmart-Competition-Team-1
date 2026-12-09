@@ -12,7 +12,7 @@ from threading import Lock
 from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
-from service import ranking
+from service import demo_ranking as ranking
 from service.copy.hint_reader import read_hints, read_social
 from service.copy.notes import TEMPLATES, make_note
 
@@ -147,8 +147,19 @@ class Demo:
         if actor == "recipient":
             circle["recipients"] = [project_recipient(self.recipient(MAYA))]
         else:
-            circle["recipients"] = [project_giver(r) for r in self.circle["recipients"]]
+            circle["recipients"] = [self.with_last_gift(project_giver(r), r) for r in self.circle["recipients"]]
         return {"circle": circle, "interests": list(self.interests), "demo_today": self.today.isoformat(), "mode": "api"}
+
+    def with_last_gift(self, projected, recipient):
+        """The giver's own most recent gift to this recipient, so the UI can say it won't be repeated."""
+        history = gift_history(recipient)
+        if history:
+            last = max(history, key=lambda gift: gift["date"])
+            product = next((p for p in self.catalog if p["id"] == last["product_id"]), None)
+            if product:
+                projected["last_gift"] = {"product_id": product["id"], "name": product["name"],
+                                          "occasion": last["occasion"], "date": last["date"]}
+        return projected
 
     def refine(self, body):
         """Apply free-text refinements such as "under $35" or "pickup only" (mirrors the frontend)."""

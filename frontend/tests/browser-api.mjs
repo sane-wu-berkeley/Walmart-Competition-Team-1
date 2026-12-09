@@ -36,7 +36,7 @@ async function reset() {
 
 async function findGifts() {
   const result = await api('recommendations', () => button('Find 3 gifts').click());
-  assert.equal(result.body.ranking_source, 'python-demo-heuristic');
+  assert.equal(result.body.ranking_source, 'ranker');
   await visible(page.locator('.pick-card').first());
   return result;
 }
@@ -101,8 +101,10 @@ try {
   assert(social.body.recipient.hint_tags.some(h => h.source === 'social'));
 
   await action('circle').click();
-  await button('music').click();
+  await button('photography').click();
+  assert.equal(await button('photography').getAttribute('aria-pressed'), 'false');
   const shared = await findGifts();
+  assert.deepEqual(shared.request.interests, []);
   assert.equal(shared.body.picks[0].product.id, 'P002');
   assert(shared.body.active_hint_count > 0);
   await visible(page.locator('.hint-reason').getByText('From a wish Maya saved', { exact: true }).first());
@@ -121,10 +123,10 @@ try {
   const mayaOff = await findGifts();
   assert.deepEqual(mayaOff.request, socialOff.request);
   assert.equal(socialOff.body.picks[0].product.id, 'P002');
-  assert.equal(mayaOff.body.picks[0].product.id, 'P016');
+  assert.equal(mayaOff.body.picks[0].product.id, 'P058');
   assert.equal(mayaOff.body.active_hint_count, 0);
-  await visible(page.getByRole('heading', { name: 'iClever Kids Headphones', exact: true }));
-  await visible(page.getByText(/15,463\+ shoppers/));
+  assert.equal(mayaOff.body.general_fallback, true);
+  await visible(page.getByRole('heading', { name: 'Lip Balm Trio', exact: true }));
   assert.equal(await page.locator('.shared-tags').count(), 0);
   assert.equal(await page.getByText('From a wish Maya saved', { exact: true }).count(), 0);
   await action('recipient', '[data-id="R2"]').click();
@@ -195,7 +197,7 @@ try {
   await reset();
   assert.equal(await page.getByLabel('Budget in US dollars').inputValue(), '50');
 
-  await page.getByRole('textbox', { name: 'Refine your gift search' }).fill('fitness under $35');
+  await page.getByRole('textbox', { name: 'Refine your gift search' }).fill('art under $35');
   const trending = await api('recommendations', () => page.getByRole('textbox', { name: 'Refine your gift search' }).press('Enter'));
   const expectedTrending = trending.body.picks.filter(pick => pick.trend?.corroborated && !pick.trend.illustrative).length;
   assert(expectedTrending > 0);

@@ -211,3 +211,4 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .top-actions { gap: 10px; }
   .checkout-review .order-summary { order: -1; }
 }
+.sharing-banner .last-gift { display: block; margin-top: 6px; color: #344b64; }

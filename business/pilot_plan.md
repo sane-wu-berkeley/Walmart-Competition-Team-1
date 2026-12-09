@@ -37,3 +37,7 @@ The ROI workbook’s base case implies a smaller **+0.20 pp** effect across all 
 - Before launch, verify stable assignment, event coverage and denominator definitions. Review privacy incidents and fulfillment defects during the test.
 - Feed the observed lift across all assigned eligible sessions directly into the realized economics. Remove the adoption multiplier for that conversion calculation. Replace order-rate, margin, return handling and operating assumptions with Walmart data as available.
 - Scripted competition scenarios measure gift relevance and correctness of constraints and consent behavior. The pilot measures conversion and return outcomes. To quantify customer time saved, add an exploratory time-to-pick metric.
+
+## Update (Dec 9): sizing the pilot to the break-even
+
+The ROI model's break-even is a 1.33 pp conversion lift **among feature users** (base case, 1M sessions). At 20% adoption that is about **0.27 pp across all assigned eligible sessions**, which is what this intent-to-treat design measures. Detecting 10.00% vs 10.27% (two-sided 5%, 80% power) needs about **202,000 independent observations per arm** before clustering adjustments. At 5,000 newly eligible shoppers a day across both arms, that is about **81 days (about 12 weeks)**. More Walmart traffic shortens it; recompute with historical volume and clustering before launch. The 28-day, 70,000-per-arm design above can only detect a lift of about 0.5 pp across all sessions (about 2.5 pp among users), nearly double the break-even, so the deck now asks for the 12-week version.

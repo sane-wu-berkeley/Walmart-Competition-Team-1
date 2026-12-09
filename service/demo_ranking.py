@@ -1,10 +1,13 @@
-"""Temporary, deterministic ranker and cached-link matcher for the demo."""
+"""Adapter between the demo API and the evaluated ranker (service/ranking/ranker.py), plus the
+cached-link matcher. Scoring and ordering come from rank(); this module only adds what the UI
+needs: all fulfillment options, grounded reasons and a product-level trend badge."""
 
 from datetime import timedelta
 from math import sqrt
 import re
 
 from service.copy.reasons import make_reasons
+from service.ranking.ranker import rank
 
 SOURCE_WEIGHT = {"wish": 1, "manual": 1, "link": 0.8, "social": 0.6}
 ALIASES = {
@@ -51,51 +54,31 @@ def product_trend(product, trends):
 
 
 def recommend(catalog, trends, request, hints, history, today):
-    weights = {}
-    for hint in hints:
-        tag = hint["tag"]
-        weight = SOURCE_WEIGHT[hint["source"]] * hint["confidence"]
-        weights[tag] = max(weights.get(tag, 0), weight)
-
+    """Rank with the evaluated ranker. Previously gifted items are left out, as checkout refuses them."""
+    candidates = [p for p in catalog if p["id"] not in history]
+    ranked = rank(candidates, {**request, "need_by": request["need_by"].isoformat()}, hints,
+                  history, trends, today.isoformat(), limit=None)
+    by_weight = sorted(hints, key=lambda h: SOURCE_WEIGHT[h["source"]] * h["confidence"], reverse=True)
+    copy_request = {**request, "need_by": request["need_by"].isoformat()}
+    scored = ranked["picks"]
     picks = []
-    for product in catalog:
-        if exclusion(product, request, history):
-            continue
-        available = options(product, request, today)
-        if not available:
-            continue
-        tags = set(product["tags"])
-        terms = tokens(f'{product["name"]} {product["description"]}')
-        matched = {tag for tag in weights if tag in tags or (
-            tag.startswith("brand:") and tag[6:].lower() in terms)}
-        shared = sum(weights[tag] for tag in sorted(matched))
-        manual = tags.intersection(request["interests"])
-        relevant = bool(manual or matched)
-        trend = product_trend(product, trends) if relevant else None
-        score = (3 * shared + 2 * len(manual) + product["rating"] / 50
-                 + 0.1 * (request["occasion"] in product["occasions"])
-                 + 0.15 * (trend["trend_strength"] if trend else 0))
+    for item in scored[:3]:
+        product = item["product"]
+        trend = product_trend(product, trends) if item["score_breakdown"]["interest"] > 0 else None
         pick = {
-            "product": product, "fulfillment": available[0], "options": available,
+            "product": product, "fulfillment": item["fulfillment"], "options": options(product, request, today),
             "trend": trend, "trend_label": "Trending, corroborated" if trend else None,
-            "score": round(score, 6), "relevant": relevant,
+            "score": item["score"], "score_breakdown": item["score_breakdown"],
+            "relevant": item["score_breakdown"]["interest"] > 0,
         }
-        evidence = sorted(
-            (hint for hint in hints if hint["tag"] in matched),
-            key=lambda hint: SOURCE_WEIGHT[hint["source"]] * hint["confidence"],
-            reverse=True,
-        )
-        copy_request = {**request, "need_by": request["need_by"].isoformat(), "interests": sorted(manual)}
-        pick["reasons"] = make_reasons(pick, copy_request, evidence)
+        pick["reasons"] = make_reasons(pick, copy_request, by_weight)
         picks.append(pick)
-
-    picks.sort(key=lambda pick: (-pick["score"], pick["product"]["id"]))
-    matching = [pick for pick in picks if pick["relevant"]]
+    matching = sum(1 for item in scored if item["score_breakdown"]["interest"] > 0)
     return {
-        "picks": (matching or picks)[:3], "eligible_count": len(picks),
-        "matching_count": len(matching), "active_hint_count": len(hints),
-        "general_fallback": bool(picks and not matching),
-        "ranking_source": "python-demo-heuristic", "demo_today": today.isoformat(),
+        "picks": picks, "eligible_count": ranked["eligible_count"],
+        "matching_count": matching, "active_hint_count": len(hints),
+        "general_fallback": bool(scored and not matching),
+        "ranking_source": "ranker", "demo_today": today.isoformat(),
     }
 
 

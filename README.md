@@ -6,7 +6,7 @@ From the repository root in the VS Code terminal:
 python3 -m service.demo
 ```
 
-Open **http://127.0.0.1:5173**. Python serves the team's frontend and all 11 API routes on that origin. The header reads **API demo**. Python 3.10+ and the files in `data/` are sufficient. The demo date is Dec 10, 2026. Stop the server with Ctrl+C. To change the port, run `PORT=5174 python3 -m service.demo`.
+Open **http://127.0.0.1:5173**. Python serves the team's frontend and all 11 API routes on that origin. The header reads **API demo**. Python 3.10+ and the files in `data/` are sufficient for the demo. To run the evaluation (`python3 -m eval.run_eval`) or the data pipeline, first run `pip install -r requirements.txt`. The demo date is Dec 10, 2026. Stop the server with Ctrl+C. To change the port, run `PORT=5174 python3 -m service.demo`.
 
 For the standalone **Mock demo**, with Node 18+:
 

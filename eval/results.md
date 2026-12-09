@@ -82,10 +82,10 @@ A tie. TF-IDF is better on the watercolor example; keyword is better on wireless
 
 | Measure | Result |
 |---|---|
-| Expected tag found | 14 / 15 |
-| Exact match to the label | 11 / 15 |
+| Expected tag found | 15 / 15 |
+| Exact match to the label | 12 / 15 |
 
-Three of the four exact-match misses are extra brand tags (`brand:Nintendo`, `brand:Fujifilm`), which the contract allows but the labels do not list. The one real miss is L6, the Gregory Kiro 20 daypack link, where the reader returns no tag.
+All three exact-match misses are extra brand tags (`brand:Nintendo`, `brand:Fujifilm`), which the contract allows but the labels do not list. Rerun on Dec 9 after the AI and copy hint-matching update; the earlier run found 14 / 15 (L6, the Gregory Kiro 20 daypack link, was missed).
 
 ## Limitations
 

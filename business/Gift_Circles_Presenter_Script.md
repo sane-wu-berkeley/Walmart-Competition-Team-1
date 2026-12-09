@@ -1,81 +1,66 @@
 # Gift Circles presenter script
 
-**Target time:** 4:45, including the live demo. Slide 7 is for Q&A.
+**Target time:** 5:00 for 7 slides, live demo included. Slides 8–13 are an appendix for Q&A only.
+Deck: `business/Gift_Circles_5_Minute_Pitch.pptx` (PDF alongside). The same lines are in each slide's speaker notes.
 
-Before rehearsal, run `python -m service.demo` from the repository root and open `http://127.0.0.1:5173`. The demo setup and screenshot fallback are on slide 3.
+| Slide | Time | Speaker |
+|---|---|---|
+| 1 Cover | 0:00–0:15 | Sane |
+| 2 Problem and gap | 0:15–0:50 | Sane |
+| 3 Live demo | 0:50–2:00 | Jessica narrates, Ruoyu drives |
+| 4 Privacy | 2:00–2:35 | Bevis |
+| 5 How it works and results | 2:35–3:35 | Yashi, then Mehreen |
+| 6 Business case | 3:35–4:20 | Laura |
+| 7 Pilot, roadmap and ask | 4:20–5:00 | Laura, Sane closes |
 
-## Slide 1 · 0:00–0:20 — Opening
+**Before presenting:** from the repo root run `python3 -m service.demo`, open http://127.0.0.1:5173, click **Reset demo**. In **My Circle** set Maya, Graduation, $35, Dec 18, Photography and Music, with sharing on. Keep the backup video ready.
 
-**Say aloud**
+## 1 · Cover · 0:00–0:15 · Sane
 
-Jordan has $50 to buy his niece Maya a graduation gift by December 18. He knows she likes photography. He still has to find something she’d enjoy and make sure she gets it on time. Gift Circles gives him a shortlist inside Sparky.
+Jordan has $50 to buy his niece Maya a graduation gift by December 18. He knows she likes photography, but not what she'd actually want, and it has to arrive in time. Gift Circles is how Sparky helps him finish that job.
 
-## Slide 2 · 0:20–1:00 — Problem and solution
+## 2 · Problem and gap · 0:15–0:50 · Sane
 
-**Say aloud**
+Gifting is hard: in Accenture's 2025 survey, 76% of shoppers reported choice overload and 85% said indecision makes them likely to abandon a cart. And 22% buy at the last minute. Sparky, Target and Amazon all suggest gifts from what the shopper types in. But the person who knows the right gift is the recipient, and today she isn't part of the search. Gift Circles adds her: Quick Start works for anyone, and an optional Circle lets Maya share wishes and links, while the gift stays a surprise.
 
-Buying a gift takes two decisions. What would Maya like, and what can Jordan actually get in time? Quick Start asks for the occasion, budget, deadline and interests. Sparky then explains up to three gifts with pickup or delivery options. If Maya joins a Gift Circle, she can add wishes and links for Jordan to use now or for another occasion. She chooses what to share, can pause sharing at any time, and the gift stays a surprise.
+*Transition:* Let me show you what changes when Jordan uses a hint Maya chose to share.
 
-**Transition**
+## 3 · Live demo · 0:50–2:00 · Jessica narrates, Ruoyu drives
 
-Let me show you what changes when Jordan uses a hint Maya chose to share.
+Here's Jordan's search: graduation, under $35, photography and music, needed by December 18.
 
-## Slide 3 · 1:00–2:10 — Live demo
+[**Find 3 gifts**] With Maya's hints on, the top pick is black-and-white film for $14.99, and the reason says it came from a wish Maya saved. Every pick shows a pickup date before the 18th.
 
-**Presenter cue**
+[Switch to Maya, turn off **Share hints with my Circle**, back to Jordan, same search] Same inputs, but now headphones are first, because only Jordan's answers are used. Maya's choice changed the result, and Jordan never saw her wish text.
 
-Before presenting: Open the local API demo. In My Circle, set Maya, Graduation, $35, Dec 18, Photography and Music. Make sure sharing is on.
+*Backup:* if the browser stalls, stay on slide 3 and point to the two screenshots. Resume the deck by 2:00.
 
-**Say aloud**
+## 4 · Privacy · 2:00–2:35 · Bevis
 
-Here’s Jordan’s search. He’s looking for a graduation gift under $35. He entered photography and music, and he needs the gift by December 18.
+Privacy is built into the data flow, not added later. Maya opts in and can hide any tag or switch all sharing off. Jordan only sees interest tags with their source, like "from Maya's wishes", never her posts or wish text. Consent is applied in one place in our API, and tests check that no raw post or wish text reaches the giver. The purchase never appears on Maya's side.
 
-[Click Find 3 gifts.] With sharing on, the first pick is film for $14.99. The reason says it came from a wish Maya saved.
+Social linking is simulated: the platforms' personal-data APIs need approvals we can't get at a $0 budget, so the pilot starts with wishes and links.
 
-[Switch to Maya. Turn off Share hints with my Circle. Return to Jordan and repeat the same search.] Now headphones are first at $18.99 because Jordan entered music. Both picks show a pickup date. We kept the search the same, so you can see exactly what the sharing choice changes.
+## 5 · How it works and results · 2:35–3:35 · Yashi, then Mehreen
 
-**Backup or Q&A**
+**Yashi:** The prototype first removes anything over budget, out of stock, or not ready by the deadline. Then it scores what's left on the shopper's interests and Maya's approved hints. Every reason on screen is filled from catalog fields and hint sources, so the copy can't invent a price or a claim. It runs offline with templates.
 
-If the browser stalls, stay on slide 3 and point to the two screenshots. Resume the deck by 2:10.
+**Mehreen:** To test relevance, our business lead labeled acceptable gifts for eleven scripted cases before anyone saw ranker output. A rating-only baseline got an acceptable gift in the top three once. Our ranker, with untuned weights, got six of eleven. Zero picks broke a budget, stock or deadline rule, and the empty case correctly returned nothing. The hint reader found the right interest tag in 15 of 15 labeled wishes and links. It's a small scripted test, which is exactly why we're asking for a pilot.
 
-## Slide 4 · 2:10–3:20 — How we built and tested it
+*If asked about 11/11:* the demo uses a simpler rules-based ranker built alongside these demo cases, so it scores 11 of 11. We don't count that as evidence; the untuned ranker is the honest number.
 
-**Say aloud**
+## 6 · Business case · 3:35–4:20 · Laura
 
-The prototype first removes items that are over budget, out of stock, or unavailable by the deadline. It then ranks eligible gifts based on the shopper’s interests and any approved hints. Each pick comes with a reason and a fulfillment option.
+Does an easier search lead to enough extra purchases to pay for itself? In our year-one model at one million eligible gift sessions, the low case loses about $28,000, the base case about $8,200, and the high case gains about $65,000. The number that matters is the break-even: the feature pays for itself if shoppers who use it convert 1.33 percentage points more. That's the threshold the pilot is designed to test.
 
-To test relevance, we defined acceptable gifts in advance for eleven scripted cases. An acceptable gift appeared in the top three once with the rating-only baseline, six times with the offline ranker, and eleven times with the separate rules-based ranker in the live demo. We saw zero budget, stock or deadline violations. A twelfth case with no eligible gifts correctly returned no picks.
+*Backup:* base case = $25,000 incremental gross profit + $1,760 return-handling savings − $35,000 costs = −$8,240. 20% adoption, +1.00 pp lift among users, $50 order, 25% margin. All inputs are labeled assumptions.
 
-These are results from a small scripted test. We still need a pilot to see how actual shoppers use it.
+## 7 · Pilot, roadmap and ask · 4:20–5:00 · Laura, Sane closes
 
-**Backup or Q&A**
+**Laura:** We'd randomly assign eligible gift shoppers to today's Sparky or Sparky with Gift Circles, about 70,000 per arm for 28 days, starting with wishes and links. We'd measure gift-session conversion, and watch returns and on-time fulfillment as guardrails.
 
-If asked about the effect of hints: Each hint configuration scored 1 out of 4 in the smaller test. The demo shows hints can change an individual recommendation.
+**Sane:** If the lift clears 1.33 points, we add approved social linking and trend-ranked picks, and use the assortment gaps we log, like Maya's developing tank, to bring in Marketplace sellers. Our ask today: approve a 28-day pilot inside Sparky. Thank you.
 
-## Slide 5 · 3:20–4:15 — Business case
+## Appendix (Q&A only)
 
-**Say aloud**
-
-The business question is whether that easier search leads to enough additional purchases to cover the cost. In our year-one model, the low case loses about $28,000, the base case loses about $8,200, and the high case gains about $65,200.
-
-The base case assumes one million eligible sessions, twenty percent adoption, and a one-percentage-point conversion lift among shoppers who use the feature. With those assumptions, we estimate about two thousand additional orders. After margin, return-handling savings and incremental costs, the feature breaks even at a lift of 1.33 percentage points among users. That’s the threshold we’d use to interpret the pilot.
-
-**Backup or Q&A**
-
-If asked about the base-case math: $25,000 incremental gross profit + $1,760 return-handling savings − $35,000 incremental costs = −$8,240. These are modeled assumptions.
-
-## Slide 6 · 4:15–4:45 — Pilot and close
-
-**Say aloud**
-
-We’re asking Walmart to pilot Gift Circles inside Sparky, starting with wishes and saved links. We’d randomly assign eligible gift shoppers to the current experience or Gift Circles and compare how many sessions turn into a purchase. We’d also measure time to shortlist, on-time fulfillment and 30-day returns. Those results would tell Walmart whether to scale it. Thank you.
-
-## Slide 7 · Q&A only — Mock checkout
-
-**Presenter cue**
-
-If demonstrating checkout, turn sharing back on, choose the Mini Instant Film Twin Pack, draft a note, select Store pickup and place the mock order.
-
-**Say aloud**
-
-The prototype also goes through checkout. The giver can draft a gift note, choose store pickup and place a mock order. The order confirmation stays on the giver’s side, so Maya can manage her hints and the gift stays a surprise. This prototype uses a sample catalog, simulated fulfillment and synthetic social posts.
+8 Mock checkout · 9 Sparky mockups · 10 Data sources · 11 Evaluation detail · 12 Team · 13 Sources. Answers and owners: `business/qa_sheet.md`.

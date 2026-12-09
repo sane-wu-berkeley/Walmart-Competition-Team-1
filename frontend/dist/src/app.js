@@ -49,6 +49,7 @@ function giftView() {
     <div class="sharing-banner ${usingHints ? '' : 'off'}">${icon(usingHints ? 'heart' : 'lock', 18)}<div>
       <strong>${usingHints ? `Using ${esc(r.name)}’s shared hints` : 'Using only your answers'}</strong>
       ${usingHints ? '' : `<span>${esc(r.name)} isn’t sharing hints for this search.</span>`}
+      ${r.last_gift ? `<span class="last-gift">Your last gift to ${esc(r.name)}: ${esc(r.last_gift.name)} (${esc(r.last_gift.occasion)} ${esc(r.last_gift.date.slice(0, 4))}). Sparky won’t suggest it again.</span>` : ''}
       ${hints.length ? `<div class="shared-tags">${hints.slice(0, 4).map(h => `<span>${esc(h.tag.replace('brand:', ''))}<small>${esc(sourceName(h.source))}</small></span>`).join('')}</div>` : ''}
     </div></div>
   </div>` : ''}

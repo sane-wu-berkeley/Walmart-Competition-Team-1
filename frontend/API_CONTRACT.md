@@ -63,7 +63,7 @@ The backend fixes `demo_today` to the repository fixture and ignores any client-
   "matching_count": 9,
   "active_hint_count": 3,
   "general_fallback": false,
-  "ranking_source": "python-demo-heuristic",
+  "ranking_source": "ranker",
   "demo_today": "2026-12-10"
 }
 ```

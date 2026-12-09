@@ -66,7 +66,7 @@ def trend_for(product, trends):
     return best
 
 
-def rank(products, request, hint_tags, history_ids, trends, today):
+def rank(products, request, hint_tags, history_ids, trends, today, limit=3):
     today_d = date.fromisoformat(today)
     need_by = date.fromisoformat(str(request["need_by"]))
     budget = float(request["budget"])
@@ -121,7 +121,7 @@ def rank(products, request, hint_tags, history_ids, trends, today):
         })
 
     scored.sort(key=lambda s: (-s["score"], s["product"]["id"]))
-    top = scored[:3]
+    top = scored[:limit] if limit else scored
     hints_used = sorted({h for s in top for h in s["_hints"]})
     for s in top:
         del s["_hints"]

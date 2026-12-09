@@ -1,6 +1,6 @@
 # Gift Circles judge Q&A sheet
 
-One owner per question. Keep answers under 30 seconds and point to the appendix slide when it helps.
+One owner per question. Only presenters own questions (Mehreen and xinyi are not presenting). Keep answers under 30 seconds and point to the appendix slide when it helps.
 
 | # | Likely question | Owner | Short answer | Backup |
 |---|---|---|---|---|
@@ -9,9 +9,9 @@ One owner per question. Keep answers under 30 seconds and point to the appendix 
 | 3 | What can the giver see? | Bevis | Interest tags with their source, like "from Maya's wishes", and a short reason. Never posts, captions, wish text from hidden tags, or browsing. Tests check giver responses for raw text. | Slide 4 |
 | 4 | What happens when the recipient unlinks or turns sharing off? | Bevis | Social-derived tags are removed and the next search drops them. With all sharing off, picks match Quick Start exactly (eval case S12). | Slide 11 |
 | 5 | Is the social linking real? What would it take? | Bevis, Laura | No, it uses 20 synthetic posts. Instagram's personal API closed in Dec 2024; TikTok and Pinterest need app review and scoped consent. Real linking needs a platform agreement, consent and revocation, and retention rules, so the pilot starts with wishes and links. | Slide 4, business/sources.md |
-| 6 | How good is the ranker, really? | Mehreen | 6 of 11 pre-labeled cases had an acceptable gift in the top 3, versus 1 of 11 for a rating-only baseline, with zero budget, stock or deadline violations. Weights were not tuned. It's a small scripted test, so the pilot is the real measure. | Slides 5 and 11 |
-| 7 | Why does the demo ranker score 11/11 but you report 6/11? | Mehreen | The demo's rules-based ranker was built alongside these demo cases, so 11/11 isn't independent evidence. We report the untuned ranker. | Slide 11 |
-| 8 | Do the hints actually change recommendations? | Mehreen | Yes. In the demo, turning sharing off moves the top pick from film to headphones. In the eval, with the giver's interest blank, Maya's hints move picks from beauty items to photography products. On the scored cases the giver already typed "photography", so hints didn't change hit@3. | Slide 11 |
+| 6 | How good is the ranker, really? | Yashi | 6 of 11 pre-labeled cases had an acceptable gift in the top 3, versus 1 of 11 for a rating-only baseline, with zero budget, stock or deadline violations. Weights were not tuned. It's a small scripted test, so the pilot is the real measure. | Slides 5 and 11 |
+| 7 | Why does the demo ranker score 11/11 but you report 6/11? | Yashi | The demo's rules-based ranker was built alongside these demo cases, so 11/11 isn't independent evidence. We report the untuned ranker. | Slide 11 |
+| 8 | Do the hints actually change recommendations? | Yashi | Yes. In the demo, turning sharing off moves the top pick from film to headphones. In the eval, with the giver's interest blank, Maya's hints move picks from beauty items to photography products. On the scored cases the giver already typed "photography", so hints didn't change hit@3. | Slide 11 |
 | 9 | Could the AI make up facts in the reasons or gift note? | Yashi | Reasons and notes are filled from templates using only catalog fields and approved hints, offline by default. An optional LLM path falls back to the template on any error or any number or brand not in the input. | — |
 | 10 | Where does the data come from? | Sane | Product names, prices and ratings from a public Amazon dataset on Hugging Face, plus curated items; US Google Trends and Wikimedia pageviews for trends; 7 hand-cached product pages. Stock, fulfillment and Maya's posts are simulated and labeled. | Slide 10 |
 | 11 | How do you handle trends from other sites? | Sane | Trends are matched to catalog products by text similarity. If nothing is close, we log an assortment gap, like Maya's film-developing tank, which becomes a Marketplace sourcing signal. | Slides 7 and 10 |

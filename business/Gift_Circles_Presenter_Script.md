@@ -1,5 +1,7 @@
 # Gift Circles presenter script
 
+Presenting: Sane, Jessica, Ruoyu, Bevis, Yashi and Laura. Mehreen and xinyi built parts of the work but are not presenting.
+
 **Target time:** 5:00 for 7 slides, live demo included. Slides 8–13 are an appendix for Q&A only.
 Deck: `business/Gift_Circles_5_Minute_Pitch.pptx` (PDF alongside). The same lines are in each slide's speaker notes.
 
@@ -9,7 +11,7 @@ Deck: `business/Gift_Circles_5_Minute_Pitch.pptx` (PDF alongside). The same line
 | 2 Problem and gap | 0:15–0:50 | Sane |
 | 3 Live demo | 0:50–2:00 | Jessica narrates, Ruoyu drives |
 | 4 Privacy | 2:00–2:35 | Bevis |
-| 5 How it works and results | 2:35–3:35 | Yashi, then Mehreen |
+| 5 How it works and results | 2:35–3:35 | Yashi |
 | 6 Business case | 3:35–4:20 | Laura |
 | 7 Pilot, roadmap and ask | 4:20–5:00 | Laura, Sane closes |
 
@@ -41,11 +43,11 @@ Privacy is built into the data flow, not added later. Maya opts in and can hide 
 
 Social linking is simulated: the platforms' personal-data APIs need approvals we can't get at a $0 budget, so the pilot starts with wishes and links.
 
-## 5 · How it works and results · 2:35–3:35 · Yashi, then Mehreen
+## 5 · How it works and results · 2:35–3:35 · Yashi
 
-**Yashi:** The prototype first removes anything over budget, out of stock, or not ready by the deadline. Then it scores what's left on the shopper's interests and Maya's approved hints. Every reason on screen is filled from catalog fields and hint sources, so the copy can't invent a price or a claim. It runs offline with templates.
+The prototype first removes anything over budget, out of stock, or not ready by the deadline. Then it scores what's left on the shopper's interests and Maya's approved hints. Every reason on screen is filled from catalog fields and hint sources, so the copy can't invent a price or a claim. It runs offline with templates.
 
-**Mehreen:** To test relevance, our business lead labeled acceptable gifts for eleven scripted cases before anyone saw ranker output. A rating-only baseline got an acceptable gift in the top three once. Our ranker, with untuned weights, got six of eleven. Zero picks broke a budget, stock or deadline rule, and the empty case correctly returned nothing. The hint reader found the right interest tag in 15 of 15 labeled wishes and links. It's a small scripted test, which is exactly why we're asking for a pilot.
+To test relevance, our business lead labeled acceptable gifts for eleven scripted cases before anyone saw ranker output. A rating-only baseline got an acceptable gift in the top three once. Our ranker, with untuned weights, got six of eleven. Zero picks broke a budget, stock or deadline rule, and the empty case correctly returned nothing. The hint reader found the right interest tag in 15 of 15 labeled wishes and links. It's a small scripted test, which is exactly why we're asking for a pilot.
 
 *If asked about 11/11:* the demo uses a simpler rules-based ranker built alongside these demo cases, so it scores 11 of 11. We don't count that as evidence; the untuned ranker is the honest number.
 

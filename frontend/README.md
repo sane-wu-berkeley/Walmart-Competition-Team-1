@@ -45,15 +45,11 @@ The static output is `frontend/dist/`. For hosting, serve that folder. Source us
 
 All timing uses a fixed demo date, **2026-12-10**, aligned with `data/demo_cases.json`; the default need-by date is **2026-12-18**. These dates can be changed together in `src/core.js` and `src/app.js` when preparing a new walkthrough. They are not today's real date.
 
-## Backend handoff
+## Python API mode
 
-`src/api.js` is the only UI service boundary. `src/config.js` currently sets `mode: 'mock'`. The mock facade and HTTP adapter have the same method names. See **API_CONTRACT.md** for the proposed endpoints and payloads; they are new handoff proposals, not claims that the existing repository implements them.
+Run `python3 -m service.demo` from the repository root. The Python server serves this frontend and the API together. The header shows **API demo**. The Node command above runs the standalone **Mock demo**.
 
-The current recommender is a transparent frontend demo heuristic. It first checks stock, budget, fulfillment and prior gifts, then scores explicit interests and authorized hints. Link matching is lexical. These do not replace Mehreen's final weighted ranker / TF-IDF implementation, and their results are not evaluation evidence.
-
-Yashi's existing Python functions remain the team's authoritative backend copy components. This mock uses the same supplied note templates, adds a short first-sentence variant, and implements phrase-aware local hint extraction to make the UI operable. Discuss the extra short tone and final source/evidence formatting before switching to the backend.
-
-Change config to `mode: 'api'` only after agreeing the contract. API mode shows request failures and never silently substitutes mock data. The backend must enforce actor authorization, source consent, hidden-tag rules, private order isolation and purchase validation. The Jordan/Maya switch and local storage are **demo state, not production access control**. No real social feed is fetched or stored.
+See [the repository README](../README.md) for the walkthrough, sample request and browser verification, and [the API contract](API_CONTRACT.md) for the methods and demo role rules.
 
 ## Data and provenance
 

@@ -75,6 +75,22 @@ class DemoHttpTests(unittest.TestCase):
         self.call("recommendations", {**self.request, "need_by": "2026-02-30"}, status=400)
         self.call("recommendations", {**self.request, "budget": "50"}, status=400)
 
+    def test_free_text_refinement(self):
+        base = self.find(mode="quick", budget=60)
+        refined = self.find(mode="quick", budget=60, refine_text="Under $35 please")
+        explicit = self.find(mode="quick", budget=35)
+        self.assertEqual(refined["applied_request"]["budget"], 35)
+        self.assertLess(refined["eligible_count"], base["eligible_count"])
+        self.assertEqual(refined["eligible_count"], explicit["eligible_count"])
+        self.assertEqual([p["product"]["id"] for p in refined["picks"]],
+                         [p["product"]["id"] for p in explicit["picks"]])
+        self.assertTrue(all(p["product"]["price"] <= 35 for p in refined["picks"]))
+        pickup = self.find(mode="quick", refine_text="pickup only")
+        self.assertEqual(pickup["applied_request"]["fulfillment"], "pickup")
+        self.assertTrue(all(p["fulfillment"]["method"] == "pickup" for p in pickup["picks"]))
+        self.assertNotIn("applied_request", self.find(mode="quick"))
+        self.call("recommendations", {**self.request, "refine_text": "something nice"}, status=400)
+
     def test_wish_hint_fixtures_and_multiword_synonym(self):
         for fixture in load("fixtures/hint_reader"):
             if "wish" not in fixture:

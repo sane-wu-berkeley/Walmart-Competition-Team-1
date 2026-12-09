@@ -15,7 +15,7 @@ Deck: `business/Gift_Circles_5_Minute_Pitch.pptx` (PDF alongside). The same line
 | 6 Business case | 3:35–4:20 | Laura |
 | 7 Pilot, roadmap and ask | 4:20–5:00 | Laura, Sane closes |
 
-**Before presenting:** from the repo root run `python3 -m service.demo`, open http://127.0.0.1:5173, click **Reset demo**. Open **My Circle** with Maya selected, click **Photography** to clear it so no interests are selected, set the budget to $35 and Need by to Dec 18. Sharing on. Keep the backup video ready.
+**Before presenting:** from the repo root run `python3 -m service.demo`, open http://127.0.0.1:5173, click **Reset demo**. Open **My Circle** with Maya selected, click **Photography** to clear it so no interests are selected, set the budget to $35 and Need by to Dec 18. Sharing on. Keep the backup video ready (`media/gift_circles_backup_demo.mp4`). Run sheet with timings: `docs/rehearsal_checklist.md`.
 
 ## 1 · Cover · 0:00–0:15 · Sane
 

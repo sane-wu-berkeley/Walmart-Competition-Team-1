@@ -25,6 +25,6 @@ What changed for each item in `docs/judge_review.md`.
 ## Nice to have
 
 - Shim deleted (see 1).
-- Deck PDF exported. **Backup video: still with the team.**
-- Rehearsal with a second driver: still with the team.
+- Deck PDF exported. Backup video recorded: `media/gift_circles_backup_demo.mp4`.
+- Rehearsal with a second driver: on the run sheet in `docs/rehearsal_checklist.md`; the team still has to do it.
 - Slides, script, Q&A and `eval/results.md` numbers checked against each other.

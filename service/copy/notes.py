@@ -1,6 +1,12 @@
 from __future__ import annotations
 import json
+import os
 from pathlib import Path
+
+USE_LLM = os.getenv("USE_LLM", "false").lower() == "true"
+
+# LLM integration is optional and not implemented.
+# Gift notes currently use offline templates in all modes.
 
 with open(Path(__file__).with_name("templates.json"), encoding="utf-8") as f:
     TEMPLATES = json.load(f)

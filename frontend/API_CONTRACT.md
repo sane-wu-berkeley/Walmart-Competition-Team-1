@@ -21,6 +21,8 @@ The Python API runs with `python3 -m service.demo` from the repository root. Suc
 
 `mode`: quick/circle. `fulfillment`: either/pickup/delivery. Interests: 0–3 known interest names. In quick mode, optional `recipient_name` is caller-provided. In circle mode, derive recipient identity and permissions on the server.
 
+Optional `refine_text` (up to 300 chars, recommendations only): free text such as "under $35", "pickup only", "delivery only" or an interest name. The server applies it on top of the request fields, the same way the frontend chat box does, and returns `applied_request: {budget, fulfillment, interests}`. Text with no recognizable refinement returns 400.
+
 ## Routes
 
 | Method / path | Request | Success |

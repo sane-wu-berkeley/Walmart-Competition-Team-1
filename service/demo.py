@@ -150,9 +150,35 @@ class Demo:
             circle["recipients"] = [project_giver(r) for r in self.circle["recipients"]]
         return {"circle": circle, "interests": list(self.interests), "demo_today": self.today.isoformat(), "mode": "api"}
 
+    def refine(self, body):
+        """Apply free-text refinements such as "under $35" or "pickup only" (mirrors the frontend)."""
+        value = body.get("refine_text")
+        if value is None or value == "":
+            return body
+        t = text(value, "Refinement", 300).lower()
+        body, changed = dict(body), False
+        amount = (re.search(r"(?:under|below|budget(?:\s+of)?|less than)\s*\$?\s*(\d+(?:\.\d+)?)", t)
+                  or re.search(r"\$(\d+(?:\.\d+)?)", t))
+        if amount and float(amount[1]) > 0:
+            number = float(amount[1])
+            body["budget"], changed = (int(number) if number.is_integer() else number), True
+        if "delivery" in t:
+            body["fulfillment"], changed = "delivery", True
+        elif re.search(r"pickup|pick up", t):
+            body["fulfillment"], changed = "pickup", True
+        elif re.search(r"either|any method", t):
+            body["fulfillment"], changed = "either", True
+        mentioned = [tag for tag in self.interests if re.search(rf"\b{re.escape(tag)}\b", t)]
+        if mentioned:
+            body["interests"], changed = mentioned[:3], True
+        if not changed:
+            raise ApiError("Try \u201cunder $35\u201d, \u201cdelivery only\u201d, \u201cpickup only\u201d, or an interest such as photography.")
+        return body
+
     def request(self, body):
         if not isinstance(body, dict):
             raise ApiError("Provide gift details.")
+        body = self.refine(body)
         mode = choice(body.get("mode", "quick"), MODES, "search mode")
         recipient = self.recipient(body.get("recipient_id")) if mode == "circle" else None
         budget = body.get("budget")
@@ -181,7 +207,11 @@ class Demo:
     def recommend(self, body):
         request, recipient = self.request(body)
         history = {gift["product_id"] for gift in gift_history(recipient)}
-        return ranking.recommend(self.catalog, self.trends, request, visible_hints(recipient), history, self.today)
+        result = ranking.recommend(self.catalog, self.trends, request, visible_hints(recipient), history, self.today)
+        if body.get("refine_text"):
+            result["applied_request"] = {"budget": request["budget"], "fulfillment": request["fulfillment"],
+                                         "interests": request["interests"]}
+        return result
 
     def add_tags(self, recipient, value, source, source_id):
         existing = {(tag["source"], tag["source_id"], tag["tag"]) for tag in recipient["hint_tags"]}

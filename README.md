@@ -18,7 +18,7 @@ Open **http://127.0.0.1:5174**. Mock preferences and Python API state are indepe
 
 ## Demo walkthrough
 
-The pitch is 5 minutes and the live demo gets 70 seconds of it (slide 3, steps 2–3 below). Steps 1, 4 and 5 are for rehearsal and Q&A.
+The pitch is 5 minutes and the live demo gets 70 seconds of it (slide 3, steps 2–3 below). Steps 1, 4 and 5 are for rehearsal and Q&A. A captioned backup recording of this flow is at `media/gift_circles_backup_demo.mp4` (re-record with `node frontend/tests/record-demo.mjs` while the demo runs); the rehearsal run sheet is `docs/rehearsal_checklist.md`.
 
 1. **0:00–0:40** · Start with **Reset demo**. As Jordan, select Maya, Graduation, $50, Dec 18, and photography. Click **Find 3 gifts**, then **Under $35**.
 2. **0:40–1:25** · Open **My Circle** with Maya selected. Click **Photography** to clear it, so no interests are selected (Jordan doesn't know what Maya likes), keeping the $35 budget and Dec 18 deadline. Click **Find 3 gifts**. The first pick is **ISO 400 Black-and-White 35mm Film** (P002, $14.99). Point out **Using Maya’s shared hints**, the wish-based reason on the film, and the line **Your last gift to Maya: Compact Camera Tripod (holiday 2025). Sparky won’t suggest it again.**

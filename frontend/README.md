@@ -68,6 +68,3 @@ The trend badge is shown only for a relevant topic with `corroborated: true` and
 - `tests/prototype.test.mjs`: meaningful policy, filtering and checkout checks using the actual supplied data.
 - `scripts/dev.mjs`, `scripts/build.mjs`: dependency-free local server and static build.
 
-## Integrate into the team repository
-
-Copy only the `frontend/` folder into the current repository, retaining all existing `data/`, `service/`, `pipeline/` and `design/` work. The frontend carries a demo snapshot in its own `data/` folder so it runs independently. Replace that snapshot or the API adapter during integration. Do not copy any preview hosting identity or Git metadata from a hosted preview into the team repository.

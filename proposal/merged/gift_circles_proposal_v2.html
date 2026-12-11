@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Walmart Gift Circles proposal v2</title>
+<style>
+@page { size: letter; margin: 0.55in 0.6in 0.6in 0.6in; }
+body { font-family: Inter, "Liberation Sans", sans-serif; font-size: 9.6pt; line-height: 1.42; color: #1d2430; margin: 0; }
+.kicker { color: #0B4F9C; font-weight: 700; font-size: 7.5pt; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 4pt; }
+h1 { font-size: 24pt; margin: 0 0 6pt; color: #111827; letter-spacing: -.01em; }
+.sub { font-size: 11.5pt; margin: 0 0 10pt; color: #374151; }
+h2 { color: #0B4F9C; font-size: 13pt; margin: 13pt 0 4pt; }
+p { margin: 0 0 6pt; }
+.box { background: #EEF4FB; border-radius: 6px; padding: 8pt 11pt; margin: 6pt 0 8pt; }
+table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; font-size: 8.7pt; }
+th { background: #0B4F9C; color: #fff; text-align: left; padding: 4pt 6pt; }
+td { padding: 4pt 6pt; border-bottom: 1px solid #DDE3EA; vertical-align: top; }
+tr:nth-child(even) td { background: #F6F8FB; }
+.formula { background: #EEF4FB; padding: 6pt 10pt; border-radius: 6px; margin: 4pt 0 8pt; }
+.refs { font-size: 7.4pt; color: #4b5563; margin-top: 8pt; }
+.refs a { color: #0B4F9C; }
+.new { display:inline-block; background:#FFC220; color:#1d2430; font-size:6.8pt; font-weight:700; border-radius:3px; padding:0 4pt; margin-left:3pt; vertical-align:1px; }
+.page { page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+</style></head><body>
+
+<div class="page">
+<div class="kicker">Walmart Gift Concierge case competition</div>
+<h1>Walmart Gift Circles</h1>
+<p class="sub">A Sparky gifting experience that works for solo shoppers and gets more personal when friends and family choose to share hints, wish links and a linked social profile.</p>
+<div class="box"><b>Five-day prototype for a team of eight.</b> Show one shopper going from Quick Start to a mock purchase, then demonstrate how an opted-in recipient profile, built from saved wishes, dropped links and a linked social account, changes the recommendations for the same gift occasion.</div>
+
+<h2>1. The problem</h2>
+<p>Givers have to work out what someone wants, sort through products, stay within budget, check arrival dates, and write a personal message. Recipients need a simple way to share hints while keeping the final gift a surprise.</p>
+<table><tr><th style="width:24%">Pain point</th><th>Survey evidence</th></tr>
+<tr><td>Choice overload</td><td>In 2025, 76% reported feeling overwhelmed by too many choices and 85% said frustration or indecision made them likely to abandon their cart. [1]</td></tr>
+<tr><td>Deadline pressure</td><td>22% of shoppers surveyed said they wait until the last minute to buy holiday presents. [2]</td></tr>
+<tr><td>Returns</td><td>Merchants expected 17% of holiday sales to be returned in 2025, an industry estimate across holiday sales. [3]</td></tr></table>
+
+<h2>2. The customer experience</h2>
+<p><b>Quick Start.</b> Select a recipient or relationship, an occasion such as a birthday, graduation, or holiday, a budget, a need-by date, and one to three interests. Get up to three explained picks with eligible pickup or delivery. Refine the list with a request such as "under $35." After mock checkout, offer an optional invitation to start a Circle.</p>
+<p><b>Gift Circles.</b> Invite friends or family to share interests, saved ideas, favorite brands, and occasion dates. Use a shared hint thread and a giver-only gift selection to preserve the surprise. A message draft can use a memory the giver chooses to share.</p>
+<p><b>Hint board.</b><span class="new">NEW</span> Recipients save wishes in their own words ("I want to get back into film photography") or drop a link to anything they like, on Walmart or elsewhere. Sparky reads each wish and each page's title and description and turns them into hint tags, shown with their source. Each hint can be edited, hidden or deleted.</p>
+<p><b>Linked social profile.</b><span class="new">NEW</span> A recipient can connect their own social account. Sparky derives interest tags from their posts and likes. Givers see only the derived tags and why they were inferred, never raw posts. The recipient can remove any tag or unlink the account, which deletes everything derived from it.</p>
+<p><b>What this adds to Sparky.</b> Walmart already describes gifts suggested by interest, age range, and budget, with local availability. Gift Circles adds persistent, recipient-controlled hints from wishes, links and social signals, reminders for future occasions, and private gift selection. [4]</p>
+<div class="refs">[1] <a href="https://www.accenture.com/en/insights/consulting/consumer-holiday-research">Accenture, 2025 Holiday Shopping Survey</a> &nbsp; [2] <a href="https://www.surveymonkey.com/curiosity/holiday-shopping-trends-statistics/">SurveyMonkey, 2025 Holiday Shopping Trends</a><br>[3] <a href="https://a-us.storyblok.com/f/1021220/x/6e22cae2b7/2025-retail-returns-landscape.pdf#page=23">NRF and Happy Returns, 2025 Retail Returns Landscape, p. 23</a> &nbsp; [4] <a href="https://corporate.walmart.com/news/2026/10/sparky-shopping-assistant-expansion">Walmart, Sparky Makes Holiday Magic Real, October 2026</a></div>
+</div>
+
+<div class="page">
+<div class="kicker">Prototype and analytics</div>
+<h1>What we will build</h1>
+<h2>3. How the prototype works</h2>
+<p>One mock storefront connects a Sparky-style panel to a lightweight Python service with seeded Circle profiles and a sample catalog. Quick Start uses giver-entered interests. Circle mode uses the same ranking logic and adds only hint tags from sources the recipient has switched on.</p>
+<p><b>Turn hints into tags.</b><span class="new">NEW</span> Wishes, link pages and social posts all pass through one hint reader. For a link, the service fetches the page's title and description (Open Graph tags); if the site blocks the request, it falls back to the words in the URL and the recipient's own note. The reader keeps catalog-relevant keywords (TF-IDF against product tags), maps them to the shared interest list, and stores each tag with its source and a confidence. A free LLM may summarize a long wish, but only tags that match the interest list are kept.</p>
+<p><b>Filter, then rank.</b> Remove items that exceed the budget or lack a stock and fulfillment option by the need-by date. Rank the remaining products by interest match (now including hint tags, weighted by source: a recipient's own wish counts more than an inferred social tag), rating and value, and category-relevant trend strength, with a penalty for prior gifts where mock history is available. If fewer than three items qualify, show the eligible picks and offer to revise the inputs.</p>
+<p><b>Run a text-matching model.</b> Fit TF-IDF on sample product names, categories, and descriptions. Use cosine similarity to match an off-Walmart trend, or an off-Walmart link the recipient dropped, to eligible catalog products. Compare it with simple keyword or category matching. Label low-quality matches as a possible Marketplace assortment gap for the pitch.</p>
+<p><b>Generate grounded copy.</b> Create one-line reasons from the ranker's product attributes and the hint that drove the pick ("Matches a wish Maya saved"), with templates as the default. If an LLM is available, use it for wording or a gift-note draft using only approved fields. Product details and fulfillment estimates come from the sample catalog.</p>
+
+<h2>4. Data and privacy</h2>
+<p><b>Catalog and profiles.</b> Start with 80 to 120 synthetic products and two fictional recipients. Include price, rating, product tags, stock, fulfillment estimate, occasions, shared hints, saved wishes, 5 to 8 dropped links, a synthetic social feed of about 20 posts, and a small sample of gift history. Label sample inventory, ETAs and social posts in the demo.</p>
+<p><b>Trend inputs.</b> Try cached Google Trends and Wikimedia Pageviews snapshots for a few topics, recording the source, region where available, and time window. Label an input as corroborated only when both sources support it. Use clearly marked illustrative inputs if comparable data are unavailable by Day 2.</p>
+<p><b>Consent.</b> Quick Start uses the giver's answers. In Circle mode, the service applies the recipient's per-source switches (wishes and links, linked social) before ranking and only exposes derived tags. Demonstrate unlinking social, deleting a hint, and keeping the selected gift private. Only the recipient can link their own account; a giver cannot link someone else's. Account-level permissions and expiry belong in a production pilot.</p>
+</div>
+
+<div class="page">
+<div class="kicker">Prototype and analytics</div>
+<h2 style="margin-top:0">Social linking at a $0 budget</h2>
+<p>Major platforms no longer give a student team free, same-week access to personal accounts, so the prototype shows the full consent flow on a mock "Connect account" screen backed by synthetic posts. The pitch presents real OAuth linking as a pilot step that Walmart would negotiate as a platform partner.</p>
+<table><tr><th style="width:17%">Platform</th><th>Access today</th><th style="width:27%">Use in prototype</th></tr>
+<tr><td>Instagram</td><td>Basic Display API for personal accounts shut down on Dec 4, 2024; the remaining API serves business and creator accounts. [5]</td><td>Mock connect screen, synthetic posts</td></tr>
+<tr><td>TikTok</td><td>Display API reads a user's profile and videos only after approval for Login Kit and the API products. [6]</td><td>Mock connect screen, synthetic posts</td></tr>
+<tr><td>Pinterest</td><td>Trial access requires app approval and a hosted privacy policy; new apps may be denied non-business pinner data. [7]</td><td>Pinterest board links accepted as hint links</td></tr>
+<tr><td>Reddit</td><td>Free tier of 100 queries per minute for approved non-commercial apps; new access requests closed Oct 31, 2026. [8]</td><td>Not used</td></tr>
+<tr><td>Bluesky</td><td>Public posts can be read without a key through the open AT Protocol API (to be tested on Day 1).</td><td>Optional live link, only for a teammate's own public test account</td></tr></table>
+
+<h2>5. What we can show in four minutes</h2>
+<p>Use a $50 budget and fixed need-by date. Start with a giver's Quick Start request for a graduation gift. Switch to the recipient's side: she saves a wish, drops a link to an instant camera she saw elsewhere, and connects her social account; her hint board fills with tags and their sources. Back on the giver's side, show how the picks change and why. Unlink the social account and rerun. Show the dropped link matched to an eligible Walmart product, then draft a note and finish with mock pickup and an optional Circle invitation.</p>
+<div class="refs">[5] <a href="https://techcrunch.com/2024/12/06/instagram-locks-out-developers-of-third-party-consumer-apps">TechCrunch, Instagram locks out developers of third-party consumer apps, Dec 2024</a><br>
+[6] <a href="https://developers.tiktok.com/doc/display-api-get-started/">TikTok for Developers, Display API: Get started</a><br>
+[7] <a href="https://developers.pinterest.com/docs/key-concepts/access-tiers/">Pinterest Developers, Access tiers</a><br>
+[8] <a href="https://data365.co/blog/reddit-api-pricing">Data365, Reddit API Pricing 2026</a> (secondary source; confirm on Reddit's own pages)</div>
+</div>
+
+<div class="page">
+<div class="kicker">Business impact and validation</div>
+<h1>How we will measure value</h1>
+<h2>6. Profit and return savings</h2>
+<p>Gift Circles could improve purchase conversion and bring shoppers back for future occasions. Pickup and delivery options could help shoppers meet deadlines. Gifts chosen from a recipient's own wishes and links could be returned less often. Unmatched trends and unmatched dropped links could inform Marketplace assortment. Treat these as hypotheses in the pitch.</p>
+<div class="formula">Incremental gross profit = eligible gift sessions × adoption × conversion lift among users × average order value × gross margin<br>
+Return handling savings = feature orders × baseline order return rate × relative return-rate reduction × avoidable cost per return<br>
+Net benefit = incremental gross profit + return handling savings − incremental operating costs − build cost</div>
+<p>Use low, base, and high assumptions over the same period. Conversion lift is an absolute percentage-point change. Estimate operating costs for inference, hosting, link reading, and maintenance. Use a Walmart order-level baseline if available and treat the NRF holiday estimate as industry context. Count avoided return handling once and keep the margin calculation consistent with return assumptions.</p>
+<p>For a randomized pilot, use the observed lift across all assigned eligible sessions and drop the adoption multiplier. Report net benefit in dollars and ROI as net benefit divided by total incremental cost.</p>
+<h2>7. Five-day validation and future A/B test</h2>
+<p><b>Competition validation.</b> Run 8 to 12 scripted gifting scenarios through the same catalog using standard filters and the personalized ranker, with and without hint-board and social tags. Predefine acceptable gifts per scenario and compare how often at least one acceptable result appears in the top three. Check budget, stock, arrival date, consent, unlinking, and the no-eligible-item case. On a separate small set of labeled trend and link examples, compare precision@3 for the text model and the keyword or category baseline, and check how many dropped links produce at least one correct tag.</p>
+<p><b>Walmart pilot.</b> Randomly assign eligible shoppers with gift intent to the existing Sparky gifting experience or Sparky with Quick Start and Gift Circles. Keep each shopper in the same group across sessions. Track gift-session conversion as the primary metric, with 30-day order return rate and on-time fulfillment as guardrails. Track the share of recipients who add a wish, a link or a social account as an adoption metric. Use observed differences to update the profit model.</p>
+<h2>8. What the prototype can establish</h2>
+<p>Report ranking quality on the scripted examples, the accuracy of tags read from links, and whether the flow respects the constraints and consent switches. Shopper time savings, conversion, adoption, and returns remain pilot hypotheses. The competition plan uses scripted cases and synthetic social data and requires no participant recruiting.</p>
+</div>
+
+<div class="page">
+<div class="kicker">Delivery plan</div>
+<h1>Eight roles, five days</h1>
+<table><tr><th style="width:20%">Owner</th><th>What they deliver</th><th style="width:20%">First handoff</th></tr>
+<tr><td>1. Product lead</td><td>Lock the demo scope and script. Run check-ins and own the final deck and rehearsal. Owns the team GitHub repository and invites collaborators.</td><td>Day 1 demo flow</td></tr>
+<tr><td>2. UX designer</td><td>Sketch Quick Start, Circle hints, the hint board, the social connect and consent screens, picks, and checkout.</td><td>Day 1 screen flow</td></tr>
+<tr><td>3. Frontend builder</td><td>Build the mock screens, including the recipient hint board and connect flow, and connect inputs, results, and toggles to the service.</td><td>Day 2 screen shell</td></tr>
+<tr><td>4. Backend builder</td><td>Build a lightweight service and seeded Circle state. Add hint, link and social endpoints. Apply per-source sharing rules and support mock checkout.</td><td>Day 2 sample response</td></tr>
+<tr><td>5. AI and copy</td><td>Write the hint reader that turns wishes, link pages and posts into tags, plus pick explanations and gift-note drafts. Check that copy uses only provided facts.</td><td>Day 2 copy templates and hint reader</td></tr>
+<tr><td>6. Data and trends</td><td>Create the sample catalog, profiles, synthetic social feeds and cached link pages with the modeling lead. Prepare labeled trend snapshots.</td><td>Day 2 catalog, social and trend files</td></tr>
+<tr><td>7. Modeling and evaluation</td><td>Run the ranker with hint-tag weights and the TF-IDF matcher. Compare against baselines and report results.</td><td>Day 2 ranker, Day 4 results</td></tr>
+<tr><td>8. Business and validation</td><td>Verify evidence, define scenarios, build profit assumptions, and draft the Walmart pilot plan.</td><td>Day 2 scenarios, Day 4 model</td></tr></table>
+<h2>9. Daily milestones</h2>
+<table><tr><th style="width:18%">Day</th><th>Milestone</th></tr>
+<tr><td>1 · Align</td><td>Agree on one demo journey, screen sketches, data fields, and sample responses. Everyone can clone, branch and push to the team repository.</td></tr>
+<tr><td>2 · Build</td><td>Complete catalog, profiles, synthetic social feeds, cached link pages, hint reader, first ranker, UI shell, sample service response, and ROI outline.</td></tr>
+<tr><td>3 · Connect</td><td>Run Quick Start and Circle ranking from the UI. Add the hint board, social connect and unlink, consent switches, a trend or link match, and mock checkout.</td></tr>
+<tr><td>4 · Validate</td><td>Run scenarios and baseline comparisons, fix demo defects, finish profit assumptions, and record a backup demo.</td></tr>
+<tr><td>5 · Present</td><td>Rehearse the live demo and Q&amp;A. Finalize the deck and submit.</td></tr></table>
+<h2>10. Scope and fallback</h2>
+<p><b>Build</b> the shared ranking flow, seeded Circle hints, the hint board with saved wishes and dropped links, a mock social connect with synthetic posts, per-source consent switches, private gift selection, a templated gift note, and mock checkout. <b>Show as a mockup</b> the invitation, reminder feed, full Circle chat, recipient swap, and Marketplace leads. <b>Reserve for a Walmart pilot</b> production Sparky integration, real social OAuth through platform partnerships, payments, live inventory, and real customer data. If integration slips, call the Python ranker from a single local app and use cached trend inputs, cached link pages and note templates.</p>
+</div>
+</body></html>

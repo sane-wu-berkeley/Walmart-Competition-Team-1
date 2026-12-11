@@ -1,0 +1,137 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.6in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{wblue}{HTML}{0B4F9C}
+\definecolor{wyel}{HTML}{F2B705}
+\definecolor{lgray}{HTML}{F2F4F7}
+
+\titleformat{\section}{\normalsize\bfseries\color{wblue}}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+\setlist{nosep,leftmargin=1.1em,topsep=1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\pagestyle{plain}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries\color{wblue} Walmart Gift Circles, powered by Sparky}\\[2pt]
+{\small Project proposal \,|\, Walmart Gift Concierge case competition \,|\, Team of 8 \,|\, Draft, \today}
+\end{center}
+\vspace{-4pt}
+
+\section{Problem}
+Gifting is a high-effort, high-anxiety purchase. Shoppers must guess what someone wants, search a huge assortment, stay in budget, check that it arrives on time, and write a message, and today's gift finders reset to zero every visit. The core gap is \textbf{information}: the giver doesn't know what the recipient wants, and the recipient has no safe way to hint. Walmart's brief asks for one guided experience covering recipient input, trend-ranked picks, refinement, memory with privacy controls, a personal message, and on-time delivery, plus equivalents for off-Walmart trends and marketplace expansion.
+
+\section{Solution and key features}
+\textbf{Gift Circles} are invite-only friend and family groups inside the Walmart app, where \textbf{Sparky} (Walmart's assistant) acts as a gift concierge with shared, consented context.
+\begin{itemize}
+\item \textbf{Circle chat with a surprise lock.} Built-in giver/recipient chat for hints and saved items; once a giver commits to an item it is hidden from the recipient. Ideas are shared, purchases stay private.
+\item \textbf{Opt-in recipient profile.} Interests, saved items, favorite brands, eligible Walmart searches and purchases, optionally linked social likes, each with its own toggle and a one-tap clear.
+\item \textbf{Occasion reminders and ``Your Circle Wants''.} Proactive feed before birthdays or Mother's Day, built from the recipient's opted-in signals, upcoming dates and live trends.
+\item \textbf{3 explained picks.} Shopper sets budget and need-by date; Sparky returns three picks, each with a one-line ``why'' (interest match, trend, rating, arrives by date) and pickup/delivery option. Refine by chat (``cheaper'', ``more outdoorsy'').
+\item \textbf{Trend-to-shelf matcher.} An off-Walmart viral item is matched to the closest in-stock Walmart equivalent; unmatched demand becomes a \textbf{Marketplace seller lead}.
+\item \textbf{Memory-based note.} Sparky drafts the gift note from a shared memory in the giver's own style; past gifts are remembered to avoid repeats.
+\item \textbf{Stretch: recipient swap.} Recipient can change size or color before it ships, without seeing the price.
+\end{itemize}
+
+\section{How it works (architecture)}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize, node distance=3mm and 5mm,
+  b/.style={draw=wblue, fill=lgray, rounded corners=2pt, align=center, minimum height=8mm, inner sep=2pt},
+  a/.style={-{Stealth[length=1.6mm]}, wblue, thick}]
+\node[b, text width=27mm] (ui) {Mock storefront +\\Sparky-style panel\\(React)};
+\node[b, text width=24mm, right=of ui] (api) {API / orchestrator\\(FastAPI)};
+\node[b, text width=32mm, right=of api, yshift=6mm] (circ) {Circles, chat, memory,\\consent store (SQL)};
+\node[b, text width=32mm, right=of api, yshift=-6mm] (llm) {LLM: intent, reasons,\\note drafting};
+\node[b, text width=30mm, right=of circ, yshift=-6mm] (rank) {Ranker + trend-to-shelf\\matcher (embeddings)};
+\node[b, text width=30mm, right=of rank] (data) {Synthetic catalog \& users;\\Google Trends, Wikimedia,\\Reddit/YouTube signals};
+\draw[a] (ui) -- (api); \draw[a] (api) -- (circ); \draw[a] (api) -- (llm);
+\draw[a] (circ) -- (rank); \draw[a] (llm) -- (rank); \draw[a] (data) -- (rank);
+\end{tikzpicture}
+\end{center}
+\vspace{-3pt}
+Each candidate item within budget is scored as
+$S = w_1\,\text{InterestMatch} + w_2\,\text{TrendMomentum} + w_3\,\text{Rating\&Value} + w_4\,\text{OnTime} - w_5\,\text{RepeatPenalty}$,
+where \emph{OnTime} is a hard filter on the need-by date and \emph{TrendMomentum} only counts categories the recipient likes. The LLM explains, refines and writes; it never sees data the recipient hasn't opted into. Pitched as a \textbf{new Sparky skill}: Sparky has no public API, so we prototype a Sparky-style panel on our own mock storefront (no real Walmart logos) that reuses the cart, registry and fulfillment flows conceptually.
+
+\section{Data and feasibility}
+\begin{itemize}
+\item \textbf{Real:} Google Trends (official RSS/CSV, no key) and Wikimedia Pageviews (open API) for trend momentum; Reddit/YouTube public APIs if time allows. A trend counts only if corroborated by at least 2 sources; we cite source, region and time window.
+\item \textbf{Synthetic:} product catalog (about 500 SKUs with price, rating, category, store stock, delivery ETA), 2 recipient profiles, giver histories and chats. No personal data is collected.
+\item \textbf{Not feasible in time:} TikTok/Instagram data and scraping walmart.com (terms and access blocks); we mock these with labeled sample data.
+\end{itemize}
+
+\section{Privacy by design}
+Recipient data is \textbf{opt-in per source} (profile, saved items, searches, social) with visible toggles, ``clear all'' and an expiry. Givers see derived hints (``loves trail running, size M''), never raw searches. Purchases are hidden from the recipient by the surprise lock. Kids' and sensitive categories are excluded from inference.
+
+\section{Business impact}
+\begin{itemize}
+\item \textbf{Revenue:} higher conversion on gift sessions and a larger basket (gift + wrap + card); proactive reminders pull purchases forward from competitors.
+\item \textbf{Stickiness:} circles are a network effect; each new recipient invited is a new Walmart account and a future giver.
+\item \textbf{Assortment:} matcher gaps become ranked Marketplace seller leads backed by demand evidence.
+\item \textbf{Fulfillment advantage:} need-by filtering turns Walmart's store pickup and fast delivery into the deciding reason to buy.
+\end{itemize}
+ROI model (business lead to source inputs): incremental revenue $=$ gift sessions $\times$ adoption $\times$ $\Delta$conversion $\times$ AOV, with low/base/high scenarios; costs are LLM inference per session plus build. All uplift figures are \emph{assumptions} until validated.
+
+\section{Demo and validation plan}
+\textbf{Live demo (about 4 min):} one circle, two fictional recipients (e.g. Mom, a crafter; Brother, into fitness), same occasion, \$50 budget and need-by date. Sparky returns visibly different picks, one viral off-Walmart item is mapped to a Walmart equivalent, the giver picks a gift, Sparky drafts the note, and the item is checked out with pickup. Privacy toggle flipped live changes the picks.
+
+\textbf{Validation:} (1) timed within-subject test with 10--15 participants, Gift Circles vs. a standard filter-based gift finder: time to a confident choice, clicks, satisfaction (1--5), pick acceptance; (2) matcher precision@3 on 30 hand-labeled viral items; (3) trend signals cross-checked across sources.
+
+\section{Why customers would choose this}
+Today's gift finders are anonymous filter pages; retailer wish lists are static; chat apps hold hints but can't buy anything. Gift Circles is the only place where the \textbf{hint, the trend, the in-stock item, the note and the delivery date} meet in one conversation, so the more a family uses it, the better and faster it gets.
+
+\section{Risks and mitigations}
+\begin{itemize}
+\item \textbf{Privacy backlash:} opt-in per source, derived hints only, easy clear; we test the consent screen in the user study.
+\item \textbf{Cold start (recipient not on Walmart):} fall back to giver-entered interests plus trends; invite link onboards the recipient.
+\item \textbf{LLM errors or bad picks:} LLM only explains items the ranker returned from the catalog; no invented products or prices.
+\item \textbf{Integration with Sparky:} no public API, so we pitch a skill spec (inputs, outputs, data contracts) Walmart could plug in.
+\end{itemize}
+
+\section{Scope}
+\textbf{In scope:} circles, chat with surprise lock, opt-in profile and toggles, reminders, 3-pick ranking, refinement, trend-to-shelf matcher, note drafting, mock checkout with pickup/delivery choice. \\
+\textbf{Out of scope:} real Walmart integration or payments, live TikTok/Instagram data, real customer data, production security review, the swap feature beyond a mockup.
+
+\section{Team split (8 people)}
+\rowcolors{2}{lgray}{white}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+\textbf{Role} & \textbf{Owns} & \textbf{Deliverable} \\
+\midrule
+1. Product lead & Scope, story, rubric checklist, weekly integration, demo script & Demo script, final deck owner \\
+2. UX designer & User journey, Figma flows, Sparky-style panel and mock storefront look & Clickable Figma, UI assets \\
+3. Frontend eng. & React storefront, Sparky panel, circle chat, profile toggles & Working front end \\
+4. Backend eng. & API, circles/chat/memory/consent DB, mock cart and checkout & API + seeded database \\
+5. AI/LLM eng. & Sparky prompts, intent parsing, pick explanations, note drafting & LLM service + prompt tests \\
+6. Data eng. (trends) & Google Trends + Wikimedia (+Reddit) pipeline, category mapping, corroboration & Trend feed, sourced data notes \\
+7. Data scientist & Synthetic catalog/users, ranker weights, trend-to-shelf matcher, metrics & Ranker, matcher, precision@3 \\
+8. Business strategist & Market sizing, ROI scenarios, competitor scan, Marketplace leads, validation study & ROI model, user test results \\
+\bottomrule
+\end{tabularx}
+\rowcolors{1}{white}{white}
+
+Pairs share load and cover for each other: 2+3 (experience), 4+5 (Sparky brain), 6+7 (data and ranking), 1+8 (story and impact). Everyone presents their slice in one dry run.
+
+\textbf{Rough timeline} (\emph{assumption: deadline unknown, planned as 4 weeks; compress proportionally}):
+\begin{itemize}
+\item \textbf{Week 1:} lock scope and demo script; Figma flows; data schema; trend pipeline v1; synthetic catalog; ROI skeleton.
+\item \textbf{Week 2:} core build: chat, profile, ranker, LLM picks and notes; matcher v1. \textit{Milestone: end-to-end happy path.}
+\item \textbf{Week 3:} polish UI, privacy toggles, reminders feed; run timed user test and matcher evaluation; fill ROI with sourced inputs.
+\item \textbf{Week 4:} executive deck (``so what'' first), backup demo video, two full rehearsals, Q\&A on risks.
+\end{itemize}
+
+\end{document}
